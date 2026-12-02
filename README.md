@@ -1,0 +1,155 @@
+# BeRKN — закон РФ для твоего онлайн-сервиса
+
+Ты запускаешь сайт, SaaS или Telegram-бота в России. Если сервис собирает хотя бы почту или Telegram ID, ты
+оператор персональных данных (ПД — любые сведения о человеке) — самозанятый, ИП или компания, неважно.
+BeRKN — набор скиллов и агентов для Claude Code (и Codex, Cursor), который проверяет твой проект по закону:
+находит нарушения в коде и на сайте, составляет план, после твоего «ок» исправляет код и готовит черновики
+документов, а потом проверяет, что всё закрыто.
+
+> **Не юридическая консультация.** BeRKN собирает факты и черновики. Документы перед запуском покажи юристу.
+> Спорное помечено [спорно], не сверенное с первоисточником — [не проверено]. Нормы и штрафы — на 02.12.2026.
+
+## Зачем
+
+Несколько штрафов для ИП и компаний (КоАП, на 02.12.2026; полная таблица — [knowledge/fines.md](knowledge/fines.md)):
+
+| Нарушение | Статья | Штраф |
+|---|---|---|
+| Обработка данных без согласия | 13.11 ч. 1 | ИП 50–100 тыс. ₽, компания 150–300 тыс. ₽ |
+| Вход через Google, Apple и другие иностранные сервисы | 13.55 | компания 500–700 тыс. ₽ |
+| База с данными россиян за рубежом | 13.11 ч. 8 | 1–6 млн ₽ |
+| Не сообщил в РКН об утечке | 13.11 ч. 11 | 1–3 млн ₽ |
+| Утечка | 13.11 ч. 12–15 | от 3 млн ₽ до оборотного штрафа |
+
+## Установка
+
+### 1. Claude Code — одной командой
+
+```
+/plugin marketplace add mo184-daniil/BeRKN
+/plugin install berkn@berkn
+```
+
+Команда — `/berkn:berkn` (у плагинов перед именем скилла стоит имя плагина). Можно и просто написать
+«проверь проект по РКН».
+
+### 2. Claude Code — вручную
+
+Скачай репозиторий рядом с проектом и скопируй папки. Из корня своего проекта:
+
+bash:
+
+```bash
+git clone https://github.com/mo184-daniil/BeRKN ../BeRKN
+mkdir -p .claude/agents .claude/skills .claude/berkn
+cp ../BeRKN/agents/*.md .claude/agents/
+cp -r ../BeRKN/skills/* .claude/skills/
+cp -r ../BeRKN/knowledge ../BeRKN/scripts .claude/berkn/
+```
+
+PowerShell:
+
+```powershell
+git clone https://github.com/mo184-daniil/BeRKN ..\BeRKN
+New-Item -ItemType Directory -Force .claude\agents, .claude\skills, .claude\berkn | Out-Null
+Copy-Item ..\BeRKN\agents\*.md .claude\agents\
+Copy-Item ..\BeRKN\skills\* .claude\skills\ -Recurse
+Copy-Item ..\BeRKN\knowledge, ..\BeRKN\scripts .claude\berkn\ -Recurse
+```
+
+Для всех проектов сразу — то же самое, но в `~/.claude/` вместо `.claude/`. Команда — `/berkn`.
+
+### 3. Codex и Cursor
+
+Оба читают скиллы из `.agents/skills/`, а правила — из `AGENTS.md` в корне проекта.
+
+bash:
+
+```bash
+git clone https://github.com/mo184-daniil/BeRKN ../BeRKN
+mkdir -p .agents/skills .agents/berkn
+cp -r ../BeRKN/skills/* .agents/skills/
+cp -r ../BeRKN/knowledge ../BeRKN/scripts .agents/berkn/
+cp ../BeRKN/AGENTS.md ./AGENTS.md
+```
+
+PowerShell:
+
+```powershell
+git clone https://github.com/mo184-daniil/BeRKN ..\BeRKN
+New-Item -ItemType Directory -Force .agents\skills, .agents\berkn | Out-Null
+Copy-Item ..\BeRKN\skills\* .agents\skills\ -Recurse
+Copy-Item ..\BeRKN\knowledge, ..\BeRKN\scripts .agents\berkn\ -Recurse
+Copy-Item ..\BeRKN\AGENTS.md .\AGENTS.md
+```
+
+Уже есть свой `AGENTS.md` — не затирай его, допиши содержимое BeRKN в конец.
+
+## Как пользоваться
+
+Скажи ИИ одно из:
+
+- `/berkn` — пройти всё по шагам;
+- «проверь проект по РКН, ничего не меняя»;
+- «можно ли оставить вход через Google?»;
+- «шлю тексты клиентов в ChatGPT — это законно?»;
+- «сделай политику конфиденциальности по моему коду»;
+- «я делаю Telegram-бота с Mini App — что нужно по закону?»;
+- «проверь, что исправлено».
+
+Что будет:
+
+| Этап | Что | Где результат |
+|---|---|---|
+| 0 | Скрипт `scripts/rkn_scan.py` ищет по коду и сайту без ИИ, бесплатно | `.berkn/scan-<дата>.md` |
+| 1 | Аудит по чек-листу: карта данных, что нарушено и где | `.berkn/report-<дата>.md` |
+| 3 | План: строки А — исправит агент, С — делаешь сам, Ю — решает юрист | `.berkn/plan.md` |
+| — | **Стоп: ждёт твоё «ок»** — «ок» (все строки А) или «ок А1, А3» (только эти) | |
+| 4 | Правки в коде и черновики документов | код, `.berkn/drafts/` |
+| 5 | Повторная проверка исправленного | `.berkn/report-<дата>.md` |
+
+Добавь `.berkn/` в `.gitignore`, если репозиторий публичный: там карта данных и найденные дыры.
+
+Скрипт можно запустить и сам, без ИИ (Python 3.10+, ничего ставить не нужно):
+
+```
+python scripts/rkn_scan.py путь/к/проекту
+python scripts/rkn_scan.py путь/к/проекту --url https://твой-сайт.ru --out .berkn/scan.md
+```
+
+## Что внутри
+
+```
+BeRKN/
+  skills/berkn/          главный скилл: ведёт по этапам, стоп перед правками
+  skills/berkn-audit/    этапы 0–1: скрипт и аудит
+  skills/berkn-plan/     этап 3: план
+  skills/berkn-fix/      этап 4: правки в коде
+  skills/berkn-docs/     этап 4: черновики документов
+  skills/berkn-recheck/  этап 5: повторная проверка
+  agents/                rkn-auditor (только чтение), rkn-fixer (код), rkn-docs (документы) — для Claude Code
+  knowledge/checklist/   чек-лист: индекс + 8 групп (регистрация, оплата, реклама, вход, данные за рубежом,
+                         утечка, ИИ-сервисы, Telegram-бот / Mini App)
+  knowledge/templates/   шаблоны документов с плейсхолдерами
+  knowledge/             штрафы, карта данных, как исправлять, реклама, форматы, источники норм
+  scripts/rkn_scan.py    бесплатная проверка без ИИ
+```
+
+## Чего BeRKN не делает
+
+- Не подаёт уведомления в РКН, не подтверждает домен на Госуслугах, не заключает договоры — это делаешь ты.
+  BeRKN готовит черновик полей.
+- Не просит паспорт, ИНН, ФИО. В документах — плейсхолдеры `{{ИНН}}`, их заполняешь ты.
+- Не открывает `.env` и файлы с ключами, не выгружает данные пользователей из базы.
+- Не коммитит, не деплоит, не ставит пакеты.
+- Не заменяет юриста.
+- Не ищет уязвимости и не атакует сайт — это BeSecurity. Правила площадок и SEO — BeSEO.
+
+## Источники
+
+- Нормы и штрафы — [knowledge/law-sources.md](knowledge/law-sources.md).
+- Рилсы и репозитории, из которых собрано, — [SOURCES.md](SOURCES.md).
+- Чужие части и лицензии — [THIRD_PARTY.md](THIRD_PARTY.md).
+
+Лицензия — MIT, [LICENSE](LICENSE).
+

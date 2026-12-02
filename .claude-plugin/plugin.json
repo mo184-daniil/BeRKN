@@ -1,0 +1,12 @@
+{
+  "name": "berkn",
+  "displayName": "BeRKN",
+  "version": "0.1.0",
+  "description": "Закон РФ для онлайн-сервиса: персональные данные (152-ФЗ), база в России, согласия и политика, вход только российскими способами (КоАП 13.55), оплата и автопродление, реклама, Telegram-бот. Скрипт, аудит, план, правки после «ок», повторная проверка. Не юридическая консультация.",
+  "author": {
+    "name": "mo184-daniil"
+  },
+  "repository": "https://github.com/mo184-daniil/BeRKN",
+  "license": "MIT",
+  "keywords": ["152-fz", "rkn", "personal-data", "privacy", "russia", "compliance", "telegram-bot", "ads-law"]
+}
