@@ -116,14 +116,28 @@ What happens:
 
 Row letters А, С, Ю are Cyrillic.
 
-Add `.berkn/` to `.gitignore` if the repository is public: it holds the data map and the holes found.
+Statuses in the report: ✓ in place · ~ partly · ✗ missing or a violation · ? can't be checked from here · — not relevant.
+
+The `.berkn/` folder is created at the root of the working copy where the agent is open (in a git worktree — in the
+worktree, not in the main copy). It gets a `.gitignore` with a single `*` right away: the data map and the holes found
+stay out of git, and the repository itself is not changed. Prefer something else — add `.berkn/` to
+`.git/info/exclude` (only on your machine) or to the project's `.gitignore`.
 
 You can also run the script yourself, without AI (Python 3.10+, nothing to install):
 
 ```
 python scripts/rkn_scan.py path/to/project
 python scripts/rkn_scan.py path/to/project --url https://your-site.ru --out .berkn/scan.md
+python scripts/rkn_scan.py path/to/project --exclude drafts --exclude "content/old/*"
 ```
+
+- By default the script skips documentation, test and notes folders (`docs`, `tests`, `notes` …) and `.md` notes
+  outside page folders — otherwise a third of the findings are false. What was skipped is listed at the top of the
+  output. Your own exclusions — `--exclude` or a `.berkn/ignore` file; to scan everything — `--no-default-excludes`.
+- Document pages built by code (`/legal/[slug]`) are marked "built dynamically". A single-page app (SPA) is empty
+  without JavaScript — the script says so: "не видно без JS" (not visible without JS).
+- On Windows Cyrillic doesn't break and progress shows right away: no need for `PYTHONIOENCODING` or `python -u`. The
+  exit code is 0 even with findings — a finding is not a script failure.
 
 ## What's inside
 
