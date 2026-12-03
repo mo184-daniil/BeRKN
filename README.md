@@ -111,19 +111,28 @@ Copy-Item ..\BeRKN\AGENTS.md .\AGENTS.md
 | 5 | Повторная проверка исправленного | `.berkn/report-<дата>.md` |
 
 Статусы в отчёте: ✓ есть · ~ частично · ✗ нет или нарушение · ? не проверить отсюда · — не относится.
+У скрипта свои пометки: ✗ — скорее всего нарушение · ! — проверь глазами · i — для карты данных.
 
 Папка `.berkn/` создаётся в корне той рабочей копии, где открыт агент (в git worktree — в нём, а не в главной копии).
 Внутри сразу лежит `.gitignore` со строкой `*`: карта данных и найденные дыры в git не попадут, а сам репозиторий
 не меняется. Хочешь иначе — допиши `.berkn/` в `.git/info/exclude` (только у тебя) или в `.gitignore` проекта.
 
-Скрипт можно запустить и сам, без ИИ (Python 3.10+, ничего ставить не нужно):
+Скрипт можно запустить и сам, без ИИ (Python 3.10+, ничего ставить не нужно). Где он лежит:
+- скачал репозиторий — `scripts/rkn_scan.py` в его папке;
+- поставил плагином — `~/.claude/plugins/cache/berkn/berkn/<версия>/scripts/rkn_scan.py` (в Windows
+  `%USERPROFILE%\.claude\plugins\cache\berkn\berkn\<версия>\scripts\rkn_scan.py`);
+- скопировал вручную — `scripts/` рядом с папкой `knowledge/`.
 
 ```
-python scripts/rkn_scan.py путь/к/проекту
-python scripts/rkn_scan.py путь/к/проекту --url https://твой-сайт.ru --out .berkn/scan.md
-python scripts/rkn_scan.py путь/к/проекту --exclude drafts --exclude "content/old/*"
+python путь/к/rkn_scan.py путь/к/проекту
+python путь/к/rkn_scan.py путь/к/проекту --url https://сайт.ru --url https://сайт.com --out .berkn/scan.md
+python путь/к/rkn_scan.py путь/к/проекту --url https://сайт.ru --page /api/auth/methods
+python путь/к/rkn_scan.py путь/к/проекту --exclude drafts --exclude "content/old/*"
 ```
 
+- `--url` — только свой сайт, только GET и HEAD (без входа и форм); сайтов несколько — `--url` на каждый. С `--url`
+  проверка идёт 1–3 минуты. `--page` — ещё одна публичная страница или публичный адрес API на каждом сайте.
+- В PowerShell 5.1 не добавляй `2>&1`: ход работы идёт в stderr, и каждая строка станет красной «ошибкой».
 - Папки документации, тестов и заметок (`docs`, `tests`, `notes` …) и заметки `.md` вне страниц скрипт по умолчанию
   не сканирует — иначе треть находок ложные. Что пропущено — в начале вывода. Свои исключения — `--exclude` или файл
   `.berkn/ignore`, вернуть всё — `--no-default-excludes`.

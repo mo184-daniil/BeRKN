@@ -117,20 +117,29 @@ What happens:
 Row letters А, С, Ю are Cyrillic.
 
 Statuses in the report: ✓ in place · ~ partly · ✗ missing or a violation · ? can't be checked from here · — not relevant.
+The script has its own marks: ✗ — most likely a violation · ! — check by eye · i — for the data map.
 
 The `.berkn/` folder is created at the root of the working copy where the agent is open (in a git worktree — in the
 worktree, not in the main copy). It gets a `.gitignore` with a single `*` right away: the data map and the holes found
 stay out of git, and the repository itself is not changed. Prefer something else — add `.berkn/` to
 `.git/info/exclude` (only on your machine) or to the project's `.gitignore`.
 
-You can also run the script yourself, without AI (Python 3.10+, nothing to install):
+You can also run the script yourself, without AI (Python 3.10+, nothing to install). Where it is:
+- cloned the repository — `scripts/rkn_scan.py` in its folder;
+- installed as a plugin — `~/.claude/plugins/cache/berkn/berkn/<version>/scripts/rkn_scan.py` (on Windows
+  `%USERPROFILE%\.claude\plugins\cache\berkn\berkn\<version>\scripts\rkn_scan.py`);
+- copied by hand — `scripts/` next to the `knowledge/` folder.
 
 ```
-python scripts/rkn_scan.py path/to/project
-python scripts/rkn_scan.py path/to/project --url https://your-site.ru --out .berkn/scan.md
-python scripts/rkn_scan.py path/to/project --exclude drafts --exclude "content/old/*"
+python path/to/rkn_scan.py path/to/project
+python path/to/rkn_scan.py path/to/project --url https://site.ru --url https://site.com --out .berkn/scan.md
+python path/to/rkn_scan.py path/to/project --url https://site.ru --page /api/auth/methods
+python path/to/rkn_scan.py path/to/project --exclude drafts --exclude "content/old/*"
 ```
 
+- `--url` — only your own site, only GET and HEAD (no login, no forms); several sites — one `--url` each. With
+  `--url` the check takes 1–3 minutes. `--page` — one more public page or public API address on every site.
+- In PowerShell 5.1 don't add `2>&1`: progress goes to stderr, and every line would turn into a red "error".
 - By default the script skips documentation, test and notes folders (`docs`, `tests`, `notes` …) and `.md` notes
   outside page folders — otherwise a third of the findings are false. What was skipped is listed at the top of the
   output. Your own exclusions — `--exclude` or a `.berkn/ignore` file; to scan everything — `--no-default-excludes`.

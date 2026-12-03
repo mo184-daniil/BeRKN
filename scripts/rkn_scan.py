@@ -21,22 +21,28 @@ front matter. Папка docs с index.html внутри — это сайт, е
 («content/old/*», «*.draft.md»). Вернуть всё как было — --no-default-excludes. Что пропущено — в начале вывода.
 
 Комментарии и докстроки (#, //, /* */, тройные кавычки в Python) находками не считаются: это не код.
-Нашлись условия по домену или стране (на .ru — только российское) — вход через Google и Telegram и крипта
-понижаются с ✗ до «?», а места условий идут отдельной находкой.
+Нашлись условия по домену или стране (на .ru — только российское) у входа — вход через Google и Telegram
+понижается с ✗ до «!» (проверь глазами); условия у оплаты — так же крипта. Условие у другой функции (база
+по региону, статистика) вход не понижает: оно к нему не относится. Места условий идут отдельной находкой.
 
 Видно не всё: страницы документов, которые собирает код сервера (маршрут /legal/[slug], app.get('/:page')),
 скрипт помечает как «динамический маршрут» — проверь их на сайте (--url). Сайт-SPA без JavaScript пустой:
 ссылки, формы и счётчики на нём скрипт не увидит и так и пишет — «не видно без JS» (счётчики он ищет ещё и
-в своих JS-файлах главной).
+в своих JS-файлах главной). Кнопка входа, спрятанная в разметке (class="hide", hidden, display:none), — не ✗:
+показывает ли её JavaScript, видно только на странице входа.
+
+С сайтом — только чтение: GET и HEAD, без входа и форм. Сайтов несколько (.ru и .com) — --url несколько раз
+в одном запуске: код сканируется один раз. Отдельная публичная страница или публичный адрес API — --page.
 
 Кодировку UTF-8 и вывод без задержки скрипт включает сам (PYTHONIOENCODING и python -u не нужны); ход работы
-печатает в stderr строками «· …». Код выхода — 0 и при находках: находка — не ошибка скрипта; 2 — неверные
-аргументы.
+печатает в stderr строками «· …» (в PowerShell 5.1 не добавляй 2>&1 — строки станут красными, хотя всё в
+порядке). Код выхода — 0 и при находках: находка — не ошибка скрипта; 2 — неверные аргументы.
 """
 
 from __future__ import annotations
 
 import argparse
+import bisect
 import datetime as _dt
 import fnmatch
 import json
@@ -119,13 +125,14 @@ RULES: list[dict] = [
      "flags": re.IGNORECASE,
      "note": "По ответу РКН вход на сайт по Telegram недопустим; внутри Mini App — серая зона."},
     {"id": "В2", "kind": "info", "title": "Российский способ входа (Яндекс ID, VK ID, Госуслуги)",
-     "re": r"id\.vk\.com|@vkid/sdk|oauth\.vk\.com|oauth\.yandex\.(ru|com)|passport\.yandex|YaAuthSuggest|yandex-id"
-           r"|esia\.gosuslugi\.ru|ЕСИА|Госуслуг",
+     "re": r"id\.vk\.(com|ru)|@vkid/sdk|oauth\.vk\.(com|ru)|login\.vk\.(com|ru)|oauth\.yandex\.(ru|com)"
+           r"|passport\.yandex|YaAuthSuggest|yandex-id|esia\.gosuslugi\.ru|ЕСИА|Госуслуг",
      "flags": 0, "note": "Разрешённые способы — хорошо. Проверь, что иностранных рядом нет."},
     # --- Счётчики и cookie
     {"id": "Р7", "kind": "review", "title": "Российский счётчик (Метрика, VK) — грузится ли только после согласия?",
-     "re": r"mc\.yandex\.(ru|com)|\bym\(|yandex[-_]?metri[ck]a|top-fwz1\.mail\.ru|\b_tmr\b|vk\.com/rtrg"
-           r"|top\.mail\.ru|counter\.yadro\.ru|liveinternet\.ru",
+     # ym( — только строчными и с номером счётчика: «function Ym(e)» в сборке — не Метрика
+     "re": r"mc\.yandex\.(ru|com)|(?-i:\bym\(\s*(?:\d|[\w.]*(?:id|ID|Id|counter|COUNTER)))|yandex[-_]?metri[ck]a"
+           r"|top-fwz1\.mail\.ru|\b_tmr\b|vk\.com/rtrg|top\.mail\.ru|counter\.yadro\.ru|liveinternet\.ru",
      "flags": re.IGNORECASE, "note": "Счётчик — только после «Принять» в баннере [спорно: прямой нормы нет]."},
     {"id": "З6", "kind": "bad", "title": "Зарубежный счётчик или пиксель (Google Analytics, Meta и т. п.)",
      "re": r"googletagmanager\.com|google-analytics\.com|\bgtag\(|\bga\(\s*['\"]|connect\.facebook\.net|\bfbq\("
@@ -133,12 +140,15 @@ RULES: list[dict] = [
            r"|plausible\.io|analytics\.tiktok\.com|snap\.licdn\.com|static\.ads-twitter\.com|@vercel/analytics"
            r"|@vercel/speed-insights|heapanalytics|fullstory|logrocket",
      "flags": re.IGNORECASE,
-     "note": "Сбор данных россиян на зарубежные серверы (ч. 5 ст. 18 в ред. 23-ФЗ) и передача за рубеж. "
+     "note": "Данные посетителей уходят на зарубежные серверы — передача за рубеж (ст. 12), а по строгому "
+             "толкованию и сбор в зарубежную базу (ч. 5 ст. 18 в ред. 23-ФЗ) [спорно: прямой позиции РКН нет]. "
              "PostHog и Plausible на своём сервере в РФ — другое дело."},
     {"id": "Р7", "kind": "info", "title": "Баннер cookie / согласие на cookie",
      "re": r"cookie[-_ ]?(consent|banner)|CookieConsent|cookieconsent|react-cookie-consent|vanilla-cookieconsent"
-           r"|\bklaro\b|onetrust|cookiebot|согласие на (использование )?(файлов )?cookie|файл\w* cookie",
-     "flags": re.IGNORECASE, "note": "Баннер есть. Проверь, что счётчики ждут «Принять»."},
+           r"|\bklaro\b|onetrust|cookiebot|согласие на (использование )?(файлов )?cookie"
+           r"|мы используем (файлы )?cookie|we use cookies",
+     "flags": re.IGNORECASE, "no_doc_pages": True,  # «7. Файлы cookie» в тексте политики — не баннер
+     "note": "Баннер есть. Проверь, что счётчики ждут «Принять»."},
     # --- Базы и сервисы за рубежом
     {"id": "З1", "kind": "bad", "title": "База или бэкенд у зарубежного провайдера",
      "re": r"supabase\.co\b|@supabase/|firebaseio\.com|firebaseapp\.com|firebase/(app|firestore|database|auth)"
@@ -155,17 +165,37 @@ RULES: list[dict] = [
            r"|vkcloud|mcs\.mail\.ru|hb\.bizmrg\.com|\bcloud\.ru\b|sbercloud|\breg\.ru\b|beget|firstvds|ruvds",
      "flags": re.IGNORECASE, "note": "Хорошо для базы. Сверь регион в панели провайдера."},
     {"id": "З3", "kind": "review", "title": "Зарубежная почта, SMS или мессенджер",
-     "re": r"sendgrid|api\.mailgun|mailgun\.org|resend\.com|from ['\"]resend['\"]|postmarkapp|mailchimp|mandrillapp"
-           r"|sparkpost|\bbrevo\b|sendinblue|mailjet|@aws-sdk/client-ses|\bloops\.so|convertkit|klaviyo"
-           r"|customer\.io|twilio|vonage|nexmo|messagebird|graph\.facebook\.com|whatsapp",
+     # Не просто «sendgrid» и «whatsapp»: это слова в промптах и в регулярке поиска ключей, а не отправка
+     "re": r"api\.sendgrid\.com|smtp\.sendgrid\.net|@sendgrid/|import sendgrid|from sendgrid|sendgrid_api_key"
+           r"|api\.mailgun|mailgun\.org|resend\.com|from ['\"]resend['\"]|postmarkapp|mailchimp|mandrillapp"
+           r"|sparkpost|\bbrevo\b|sendinblue|mailjet|@aws-sdk/client-ses|email-smtp\.[\w-]+\.amazonaws\.com"
+           r"|\bboto3\.client\(\s*['\"]ses|smtp\.gmail\.com|smtp\.office365\.com|smtp-mail\.outlook\.com"
+           r"|\bloops\.so|convertkit|klaviyo|customer\.io|twilio|vonage|nexmo|messagebird|graph\.facebook\.com"
+           r"|api\.whatsapp\.com|whatsapp-web\.js|@whiskeysockets/baileys|whatsapp[-_ ]?(business|cloud)[-_ ]?api"
+           r"|green-api\.com|wazzup24",
      "flags": re.IGNORECASE,
      "note": "Почта и телефон клиента уходят за рубеж — это трансграничная передача (ст. 12). Сообщения клиенту — см. З7."},
     {"id": "З3", "kind": "review", "title": "Зарубежный сервис ошибок, входа или хранения файлов",
-     "re": r"sentry\.io|@sentry/|datadoghq|newrelic|bugsnag|rollbar|clerk\.(com|dev)|@clerk/|auth0\.com|@auth0/"
+     "re": r"sentry\.io|@sentry/|datadoghq|newrelic|bugsnag|\brollbar\b|clerk\.(com|dev)|@clerk/|auth0\.com|@auth0/"
            r"|stytch|kinde\.com|workos|supertokens\.io|magic\.link|descope|s3\.amazonaws\.com|@aws-sdk/client-s3"
            r"|cloudinary|uploadthing|imagekit\.io|backblazeb2|storage\.googleapis\.com",
      "flags": re.IGNORECASE,
      "note": "Если туда уходят почта, имя, IP или файлы пользователей — это передача за рубеж."},
+    {"id": "З3", "kind": "review", "title": "Зарубежное облако, рендер или серверные функции (AWS, Vercel, Modal …)",
+     "re": r"\bboto3\b|(?<!s3\.)(?<!rds\.)amazonaws\.com|@aws-sdk/(?!client-(s3|ses)\b)|\baws_region\b"
+           r"|@remotion/lambda|remotion[-_]lambda|lambda\.invoke|api\.vercel\.com|\bvercel_token\b|@vercel/sandbox"
+           r"|@vercel/functions|\bimport modal\b|\bfrom modal import\b|modal\.run\b|\bmodal_token|api\.runpod\.ai"
+           r"|\brunpod\b|fly\.io/|api\.fly\.io|digitaloceanspaces\.com|api\.digitalocean\.com|hetzner\.cloud"
+           r"|azurewebsites\.net|blob\.core\.windows\.net|cloudfunctions\.net|run\.app\b|workers\.dev\b",
+     "flags": re.IGNORECASE,
+     "note": "Если туда уходят файлы, голос, тексты или почта пользователей — это передача за рубеж (ст. 12) и строка "
+             "в карте данных со страной. Регион (eu-central-1 и т. п.) — это страна сервера, не Россия."},
+    {"id": "З3", "kind": "review", "title": "Шрифты или скрипты с зарубежного сервера (Google Fonts, CDN)",
+     "re": r"fonts\.googleapis\.com|fonts\.gstatic\.com|ajax\.googleapis\.com|cdnjs\.cloudflare\.com"
+           r"|cdn\.jsdelivr\.net|unpkg\.com|use\.typekit\.net|kit\.fontawesome\.com",
+     "flags": re.IGNORECASE,
+     "note": "Браузер посетителя сам идёт на зарубежный сервер, и тот получает IP-адрес [спорно: IP — ПД или нет]. "
+             "Проще всего — положить шрифт или скрипт на свой сервер."},
     {"id": "З3", "kind": "info", "title": "Российская почта или SMS",
      "re": r"unisender|sendsay|dashamail|notisend|smtp\.yandex\.ru|smtp\.mail\.ru|mailganer|sms\.ru|smsc\.ru"
            r"|smsaero|devino|exolve",
@@ -178,9 +208,14 @@ RULES: list[dict] = [
            r"|aiplatform\.googleapis|api\.mistral\.ai|@mistralai|api\.groq\.com|groq-sdk|openrouter\.ai"
            r"|api\.deepseek\.com|api\.together\.xyz|api\.replicate\.com|replicate\.com/v1|api\.x\.ai"
            r"|api\.perplexity\.ai|api\.cohere|cohere-ai|api\.elevenlabs\.io|api\.fireworks\.ai"
-           r"|@ai-sdk/(openai|anthropic|google|mistral|groq|xai|deepseek)",
+           r"|@ai-sdk/(openai|anthropic|google|mistral|groq|xai|deepseek)"
+           # расшифровка речи и генерация: голос человека — тоже ПД
+           r"|api\.deepgram\.com|@deepgram/sdk|\bfrom deepgram import|api\.assemblyai\.com|\bimport assemblyai\b"
+           r"|asr\.api\.speechmatics\.com|speechmatics\.com/v\d|api\.soniox\.com|gladia\.io|api\.rev\.ai"
+           r"|fal\.run|queue\.fal\.run|@fal-ai/|api\.stability\.ai|api\.runwayml\.com|api\.lumalabs\.ai"
+           r"|api-inference\.huggingface\.co|router\.huggingface\.co",
      "flags": re.IGNORECASE,
-     "note": "Какие поля уходят в запрос? Имя, почта, телефон, переписка — трансграничная передача ПД."},
+     "note": "Какие поля уходят в запрос? Имя, почта, телефон, переписка, голос — трансграничная передача ПД."},
     {"id": "ИИ4", "kind": "info", "title": "Российская модель (YandexGPT, GigaChat)",
      "re": r"llm\.api\.cloud\.yandex\.net|foundationModels|yandexgpt|gigachat|ngw\.devices\.sberbank\.ru",
      "flags": re.IGNORECASE, "note": "Передачи за рубеж нет, но провайдер — обработчик по поручению."},
@@ -205,10 +240,16 @@ RULES: list[dict] = [
      "note": "Принимать криптовалюту за свои товары и услуги в РФ нельзя (282-ФЗ от 04.08.2026, по обзорам)."},
     # --- Telegram
     {"id": "Т1", "kind": "info", "title": "Это Telegram-бот или Mini App",
-     "re": r"api\.telegram\.org|\btelegraf\b|\bgrammy\b|\baiogram\b|python-telegram-bot|\btelebot\b"
-           r"|node-telegram-bot-api|telegram-web-app\.js|@twa-dev|@telegram-apps|@tma\.js|initDataUnsafe"
-           r"|WebApp\.initData|getChatMember|setWebhook",
+     # Не любой api.telegram.org: бот ошибок владельцу и вход через бота — ещё не продукт-бот
+     "re": r"\btelegraf\b|\bgrammy\b|\baiogram\b|python-telegram-bot|\btelebot\b|node-telegram-bot-api"
+           r"|telegram-web-app\.js|@twa-dev|@telegram-apps|@tma\.js|initDataUnsafe|WebApp\.initData|setWebhook"
+           r"|web_app_data",
      "flags": 0, "note": "Пройди необязательную группу «Т» (knowledge/checklist/8-telegram.md)."},
+    {"id": "З7", "kind": "info", "title": "Сообщения через Telegram Bot API (уведомления, бот)",
+     "re": r"api\.telegram\.org/bot|\b(bot|telegram|tg)\w*\.(send_?message|send_?document|send_?photo)\b",
+     "flags": re.IGNORECASE,
+     "note": "Уведомления владельцу (ошибки, оплаты) — передавать нечего. Сообщения людям (chat_id, имя, файлы "
+             "клиента) — передача ПД в Telegram, это З7. Продукт — бот или Mini App — смотри Т1."},
     {"id": "Т10", "kind": "review", "title": "Оплата Telegram Stars",
      "re": r"['\"]XTR['\"]|currency\s*[:=]\s*['\"]XTR|sendInvoice|createInvoiceLink|answerPreCheckoutQuery"
            r"|successful_payment",
@@ -239,7 +280,8 @@ RULES: list[dict] = [
      "re": r"\bИНН\b|\bОГРНИП\b|\bОГРН\b|плательщик\w* НПД|налог\w* на профессиональный доход",
      "flags": 0, "exts": CONTENT_EXT, "note": "Реквизиты нашлись. Проверь, что это не выдуманные цифры."},
     {"id": "Р5", "kind": "info", "title": "Похоже, факт согласия пишется в базу",
-     "re": r"consent_?log|consent_?version|terms_?version|policy_?version|accepted_?at|agreed_?at|consented_?at",
+     "re": r"consent_?log|consent(ed)?_?(at|ver|version|date|ts|time)\b|terms_?version|policy_?version|accepted_?at"
+           r"|agreed_?at",
      "flags": re.IGNORECASE, "note": "Хорошо. Проверь: кто, когда, какая версия текста."},
     {"id": "Р6", "kind": "info", "title": "Отписка от рассылок",
      "re": r"unsubscribe|отписаться|List-Unsubscribe", "flags": re.IGNORECASE,
@@ -248,15 +290,92 @@ RULES: list[dict] = [
      "re": r"delete_?account|deleteUser|удалить аккаунт|удаление аккаунта|account deletion",
      "flags": re.IGNORECASE, "note": "По достижении цели данные уничтожают в течение 30 дней (ч. 4 ст. 21 152-ФЗ)."},
 ]
+
+# Скорость: регулярка с IGNORECASE и сотней вариантов медленно идёт по каждой строке. Поэтому для каждого правила
+# заранее берём слова, без которых совпадения не бывает («api.openai.com», «yookassa»), и сначала ищем их простым
+# поиском подстроки в файле (это в десятки раз быстрее). Нет ни одного — правило к файлу не применяем.
+try:  # внутренний разборщик регулярок: в 3.11+ — re._parser, в 3.10 — sre_parse
+    import re._parser as _sre_parse  # type: ignore[import-not-found]
+    from re import _constants as _sre_c  # type: ignore[attr-defined]
+except ImportError:  # pragma: no cover
+    try:
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            import sre_constants as _sre_c  # type: ignore[no-redef]
+            import sre_parse as _sre_parse  # type: ignore[no-redef]
+    except ImportError:
+        _sre_parse = None  # type: ignore[assignment]
+
+
+def _required(sub) -> frozenset[str] | None:
+    """Строки, хотя бы одна из которых есть в любом совпадении; None — гарантии нет."""
+    best: frozenset[str] | None = None
+    run: list[str] = []
+
+    def take(c: frozenset[str] | None) -> None:
+        nonlocal best
+        if c and (best is None or min(map(len, c)) > min(map(len, best))):
+            best = c
+
+    def flush() -> None:
+        if run:
+            take(frozenset(["".join(run).lower()]))
+            run.clear()
+
+    def pure(s) -> str | None:  # подшаблон из одних букв — строка
+        chars = [chr(a) for o, a in s.data if o == _sre_c.LITERAL]
+        return "".join(chars) if len(chars) == len(s.data) else None
+
+    repeats = {getattr(_sre_c, n) for n in ("MAX_REPEAT", "MIN_REPEAT", "POSSESSIVE_REPEAT") if hasattr(_sre_c, n)}
+    for op, av in sub.data:
+        if op == _sre_c.LITERAL:
+            run.append(chr(av))
+            continue
+        if op == _sre_c.BRANCH and run:  # «\.(?:ru|su)» — разборщик выносит общую точку: склеиваем обратно
+            alts = [pure(b) for b in av[1]]
+            if all(a is not None for a in alts):
+                take(frozenset(("".join(run) + a).lower() for a in alts))
+        flush()
+        if op == _sre_c.SUBPATTERN:
+            take(_required(av[-1]))
+        elif op == _sre_c.BRANCH:
+            parts = [_required(b) for b in av[1]]
+            if all(parts):
+                take(frozenset().union(*parts))
+        elif op in repeats and av[0] >= 1:
+            take(_required(av[2]))
+        elif op == getattr(_sre_c, "ATOMIC_GROUP", None):
+            take(_required(av))
+    flush()
+    return best
+
+
+def anchors(pattern: str, flags: int = 0) -> frozenset[str] | None:
+    """Слова-якоря правила (строчными) или None, если их не вывести — тогда правило проверяется всегда."""
+    if _sre_parse is None:
+        return None
+    try:
+        req = _required(_sre_parse.parse(pattern, flags))
+    except Exception:  # noqa: BLE001 — разборщик внутренний и может меняться между версиями Python
+        return None
+    return req if req and min(map(len, req)) >= 3 else None
+
+
+def may_match(anchor_set: frozenset[str] | None, low: str) -> bool:
+    return anchor_set is None or any(a in low for a in anchor_set)
+
+
 for _r in RULES:
     _r["rx"] = re.compile(_r["re"], _r.get("flags", 0))
+    _r["anchors"] = anchors(_r["re"], _r.get("flags", 0))
 
-DOC_WORDS = (r"privacy|politika|policy|personal[-_]?data|konfidenc|polzovatel|terms|oferta|offer|agreement"
-             r"|soglashenie|consent|soglasie|refund|vozvrat|cookies?")
+DOC_WORDS = (r"privacy|politika|policy|personal[-_]?data|personaln|konfidenc|polzovatel|terms|oferta|offer"
+             r"|agreement|soglashenie|consent|soglasie|refund|vozvrat|usloviya|rekvizit|cookies?")
 DOC_WORD_RX = re.compile(rf"({DOC_WORDS})", re.IGNORECASE)
 DOC_LINK_RX = re.compile(
-    r"href\s*=\s*\{?\s*['\"`]([^'\"`]*(privacy|policy|politika|personal|oferta|offer|terms|agreement|soglasie"
-    r"|consent|refund|vozvrat)[^'\"`]*)['\"`]", re.IGNORECASE)
+    r"href\s*=\s*\{?\s*['\"`]([^'\"`]*(privacy|policy|politika|personal|konfidenc|polzovatel|oferta|offer|terms"
+    r"|agreement|soglashenie|soglasie|consent|refund|vozvrat|usloviya|rekvizit)[^'\"`]*)['\"`]", re.IGNORECASE)
 # Маршрут документа в коде: Express / Flask / Django / react-router / vue-router. Адрес — со слэшем в начале
 # ('/privacy') или в конце ('privacy/' у Django): form.get("consent_terms") — не маршрут.
 DOC_ROUTE_RX = re.compile(
@@ -291,7 +410,9 @@ def is_doc_page(rel: str) -> bool:
     if DOC_WORD_RX.search(stem):
         if any(d in ROUTE_DIRS for d in segs):
             return True  # pages/privacy.tsx, routes/legal.privacy.tsx, public/terms.html, templates/privacy.html
-        return not segs and ext.lower() in {".html", ".htm", ".php"}  # статический сайт: privacy.html в корне
+        # Готовая страница или шаблон страницы (HTML, PHP, Markdown, шаблонизаторы) с документом в имени —
+        # страница документа в любой папке, кроме папок с кодом: web/pravo/ru/konfidencialnost.html
+        return ext.lower() not in {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".astro"}
     return False
 
 
@@ -305,13 +426,33 @@ SERVER_DYN_RX = re.compile(
     r"(?::\w+\??|\{\w+(?::\w+)?\}|<(?:\w+:)?\w+>|\(\?P<\w+>[^)]*\))/?\$?['\"`]", re.IGNORECASE)
 # Адрес документа строкой в коде (не в ссылке): карта страниц, список slug'ов, router.push('/privacy').
 QUOTED_SLUG_RX = re.compile(rf"['\"`]/?((?:[\w-]+/)*[\w-]*(?:{DOC_WORDS})[\w-]*)['\"`]", re.IGNORECASE)
-# Сервер сам выбирает способы входа по домену или стране: на .ru — только российские.
+# Сервер сам выбирает что-то по домену или стране: на .ru — только российское.
 GATE_RX = re.compile(
     r"endsWith\(\s*['\"`]\.(?:ru|su|рф|xn--p1ai)['\"`]"
-    r"|\b(?:host|hostname|domain|origin)\w*\s*(?:===?|!==?)\s*['\"`][\w.-]+\.(?:ru|su|рф|com|net|io|app)['\"`]"
+    r"|\b(?:host|hostname|domain|origin|домен|хост)\w*\s*(?:===?|!==?)\s*['\"`][\w.-]+\.(?:ru|su|рф|com|net|io|app)['\"`]"
     r"|\b(?:cf-ipcountry|x-vercel-ip-country|x-country-code)\b|\bgeo\.country\b|\brequest\.geo\b"
     r"|\b(?:isRu|isRussia|isRussian|isRuDomain|ruDomain|RU_DOMAIN|onlyRussian)\b"
-    r"|\b(?:region|market|country)\s*(?:===?|!==?)\s*['\"`]ru['\"`]", re.IGNORECASE)
+    r"|\b\w*(?:region|market|country|side|zone|сторон|регион|стран)\w*\s*(?:===?|!==?)\s*['\"`]ru['\"`]",
+    re.IGNORECASE)
+# Условие именно про вход: набор способов входа по домену («site.ru|email,vk,yandex»), providers_for(host).
+AUTH_GATE_RX = re.compile(
+    r"\b(?:auth|login|signin|sign_in|oauth)_?(?:providers|methods)\w*\s*[:=(]|\bproviders_?for\w*\s*\("
+    r"|\ballowed_?(?:auth_?|login_?)?providers\b"
+    r"|['\"`][\w.*-]+(?:\.ru|\.su|\.рф)\s*[|:=]\s*(?:[\w-]+\s*,\s*)*(?:email|vk|yandex|phone|sms|esia|gosuslugi"
+    r"|google|telegram|apple|github)\b", re.IGNORECASE)
+# О чём условие — по строкам рядом (±5): вход, оплата или база. Условие у другой функции вход не понижает.
+GATE_CTX = {
+    "login": re.compile(r"oauth|login|log_in|signin|sign_in|sign-in|\bauth|provider|вход|войти|авториз|vkid"
+                        r"|yandex_?id|(?:google|telegram|apple|github)\w*(?:btn|button|кнопк)", re.IGNORECASE),
+    "pay": re.compile(r"\bpay|payment|оплат|плат[её]ж|checkout|billing|invoice|crypto|крипт|nowpayments|yookassa"
+                      r"|юkassa|paddle|stripe|currency|валют|тариф", re.IGNORECASE),
+    "db": re.compile(r"database|\bdb\b|_db\b|\bdb\.|session_?for|sessionru|sessionlocal|engine|storage|bucket"
+                     r"|\bs3\b|postgres|mysql|mongo|база|баз[уые]\b|хранилищ|склад", re.IGNORECASE),
+}
+GATE_NEAR = 30  # строк: условие в том же файле рядом с находкой — относится к ней
+# Письма через свой SMTP: чей сервер, видно только в .env.
+SMTP_RX = re.compile(r"\bsmtplib\b|\baiosmtplib\b|nodemailer|\bsmtp_?host\b|\b(?:EMAIL|MAIL)_HOST\b|PHPMailer"
+                     r"|\bSMTP\(", re.IGNORECASE)
 
 
 # Комментарий — не код: «# вход через Google — только на .com» нарушением не считаем.
@@ -368,6 +509,9 @@ PD_ATTR_RX = re.compile(
     r"|autoComplete\s*=\s*\{?\s*['\"](?:email|tel|name|given-name|family-name)['\"]"
     r"|placeholder\s*=\s*\{?\s*['\"][^'\"]*(?:почт|e-?mail|телефон|phone|имя|фамили|фио|name)[^'\"]*['\"]",
     re.IGNORECASE)
+SEARCH_FIELD_RX = re.compile(
+    r"type\s*=\s*\{?\s*['\"]search['\"]|placeholder\s*=\s*\{?\s*['\"]\s*(?:поиск|найти|search|filter|фильтр)"
+    r"|\b(?:id|name)\s*=\s*\{?\s*['\"][^'\"]*(?:search|filter|query)", re.IGNORECASE)
 NOT_PD_NAME_RX = re.compile(r"(user_?name|nick_?name|file_?name|host_?name|domain_?name|company_?name)$", re.I)
 CONSENT_WORD_RX = re.compile(r"соглас|consent|персональн|политик|privacy|agree|terms|принима|оферт|услови",
                              re.IGNORECASE)
@@ -383,8 +527,8 @@ def pd_fields(block: str) -> list[tuple[int, str]]:
         end = TAG_END_RX.search(block, m.end())
         tag = block[m.start(): end.start() if end else m.end() + 400]
         hit = PD_ATTR_RX.search(tag)
-        if not hit:
-            continue
+        if not hit or SEARCH_FIELD_RX.search(tag):
+            continue  # поле поиска «Поиск: имя, почта» данные не собирает
         name = re.search(r"name\s*=\s*\{?\s*['\"]([^'\"]+)['\"]", tag)
         label = name.group(1) if name else (re.search(r"type\s*=\s*['\"](\w+)", tag) or hit).group(0)[:30]
         if name and hit.group(1) and NOT_PD_NAME_RX.search(name.group(1)):
@@ -393,22 +537,58 @@ def pd_fields(block: str) -> list[tuple[int, str]]:
     return out
 
 
+# Без тега <form> форма — это блок с id/class: formLogin, formReg, signup-box. По ним видно, вход это или регистрация.
+CTX_ATTR_RX = re.compile(r"\b(?:id|class|className|name|data-[\w-]+)\s*=\s*\{?\s*['\"`]([^'\"`]*)['\"`]")
+CTX_LOGIN_RX = re.compile(r"login|log-in|signin|sign-in|sign_in|vhod|voiti|auth(?!or)", re.IGNORECASE)
+CTX_SIGNUP_RX = re.compile(r"(?-i:[rR]eg(?![a-z]))|register|registr|signup|sign-up|sign_up|zayav|subscri|contact"
+                           r"|feedback|(?<![a-zA-Z])order|(?-i:(?<![a-zA-Z])lead(?![a-z]))", re.IGNORECASE)
+PASSWORD_RX = re.compile(r"type\s*=\s*['\"]password")
+
+
+def field_kind(text: str, pos: int, end: int) -> str | None:
+    """«login» или «signup» по последнему id/class перед полем (и у самого поля); None — не видно."""
+    kind = None
+    for m in CTX_ATTR_RX.finditer(text, max(0, pos - 2000), end):
+        v = m.group(1)
+        if CTX_SIGNUP_RX.search(v):
+            kind = "signup"
+        elif CTX_LOGIN_RX.search(v):
+            kind = "login"
+    return kind
+
+
 def forms_without_consent(text: str, rel: str) -> list[dict]:
     """Эвристика Р5: форма собирает почту, телефон или имя, а галочки согласия в ней не видно."""
     if re.search(r"(^|/)[^/]*(login|signin|sign-in)[^/]*(/|$)", rel, re.IGNORECASE):
         return []
     blocks = [(m.start(), m.group(0)) for m in FORM_BLOCK_RX.finditer(text)]
+    whole = False
     if not blocks and re.search(r"<button\b|type\s*=\s*['\"]submit|onSubmit", text):
-        blocks = [(0, text)]  # форма собрана без тега <form>: смотрим весь файл
+        blocks, whole = [(0, text)], True  # форма собрана без тега <form>: смотрим весь файл, но по каждому полю
     out = []
     for start, block in blocks:
         fields = pd_fields(block)
         if not fields:
             continue
-        if re.search(r"type\s*=\s*['\"]password", block) and LOGIN_RX.search(block) and not SIGNUP_RX.search(block):
-            continue  # форма входа: данные уже собраны при регистрации
-        if CHECKBOX_RX.search(block) and CONSENT_WORD_RX.search(block):
-            continue
+        if whole:
+            keep = []
+            for pos, name in fields:
+                end = TAG_END_RX.search(block, pos)
+                end = end.end() if end else pos + 400
+                near = block[max(0, pos - 1500): pos + 1500]
+                if field_kind(block, pos, end) == "login" and PASSWORD_RX.search(block[max(0, pos - 800): pos + 800]):
+                    continue  # поле формы входа: данные уже собраны при регистрации
+                if CHECKBOX_RX.search(near) and CONSENT_WORD_RX.search(near):
+                    continue
+                keep.append((pos, name))
+            fields = keep
+            if not fields:
+                continue
+        else:
+            if PASSWORD_RX.search(block) and LOGIN_RX.search(block) and not SIGNUP_RX.search(block):
+                continue  # форма входа: данные уже собраны при регистрации
+            if CHECKBOX_RX.search(block) and CONSENT_WORD_RX.search(block):
+                continue
         line = text.count("\n", 0, start + fields[0][0]) + 1
         names = ", ".join(dict.fromkeys(f for _, f in fields))
         out.append({"id": "Р5", "kind": "review",
@@ -559,6 +739,17 @@ def is_prechecked(window: str) -> bool:
     return False
 
 
+def _rx_anchors(*rxs: re.Pattern) -> frozenset[str] | None:
+    parts = [anchors(rx.pattern, rx.flags) for rx in rxs]
+    return None if any(p is None for p in parts) else frozenset().union(*parts)
+
+
+# Те же слова-якоря для построчных проверок: ссылки и маршруты документов, условия по домену, галочки, SMTP.
+LINE_ANCHORS = {"link": _rx_anchors(DOC_LINK_RX), "route": _rx_anchors(DOC_ROUTE_RX),
+                "dyn": _rx_anchors(SERVER_DYN_RX), "slug": _rx_anchors(QUOTED_SLUG_RX),
+                "gate": _rx_anchors(GATE_RX, AUTH_GATE_RX), "cb": _rx_anchors(CHECKBOX_RX), "smtp": _rx_anchors(SMTP_RX)}
+
+
 def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True) -> tuple[list[dict], dict]:
     findings: list[dict] = []
     skipped = {"dirs": [], "secret": 0, "user": 0, "tests": 0, "notes": [], "data": 0}
@@ -571,7 +762,8 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
         rel = os.path.relpath(path, root).replace("\\", "/")
         if stats["files"] and stats["files"] % 500 == 0:
             progress(f"просмотрено файлов: {stats['files']}…")
-        if is_doc_page(rel):
+        doc_page = is_doc_page(rel)
+        if doc_page:
             stats["doc_files"].append(rel)
         dp = dyn_route(rel)
         if dp:
@@ -581,11 +773,31 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
                 text = fh.read()
         except OSError:
             continue
-        lines = text.splitlines()
+        lines = [ln[:-1] if ln.endswith("\r") else ln for ln in text.split("\n")]
         stats["files"] += 1
         in_doc = in_str = False  # Python: внутри докстроки / внутри многострочной строки
         if ext in FORM_EXT:
             findings += forms_without_consent(text, rel)
+        # Сначала дешёвый поиск слов-якорей в файле, потом регулярка один раз по всему файлу — только для правил,
+        # чьи слова нашлись. Совпадение относим к строке, где оно началось.
+        low = text.lower()
+        active = [r for r in RULES if (not r.get("exts") or ext in r["exts"])
+                  and not (doc_page and r.get("no_doc_pages")) and may_match(r["anchors"], low)]
+        has = {k: may_match(a, low) for k, a in LINE_ANCHORS.items()}
+        if not active and not any(has.values()):
+            continue
+        starts, pos = [], 0
+        for ln in text.split("\n"):
+            starts.append(pos)
+            pos += len(ln) + 1
+        hits: dict[int, list[dict]] = {}
+        for rule in active:
+            last = -1
+            for m in rule["rx"].finditer(text):
+                i = bisect.bisect_right(starts, m.start()) - 1
+                if i != last and m.start() - starts[i] < 2000:  # в очень длинной строке смотрим только начало
+                    hits.setdefault(i, []).append(rule)
+                    last = i
         for i, line in enumerate(lines):
             if len(line) > 2000:
                 line = line[:2000]
@@ -605,35 +817,40 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
                 comment = bool(MD_COMMENT_RX.match(line))
             else:
                 comment = bool(COMMENT_RX.match(line))
-            for rule in ([] if comment else RULES):
-                exts = rule.get("exts")
-                if exts and ext not in exts:
-                    continue
-                if rule["rx"].search(line):
-                    findings.append({"id": rule["id"], "kind": rule["kind"], "title": rule["title"],
-                                     "where": f"{rel}:{i + 1}", "snippet": mask(line), "note": rule["note"]})
+            for rule in ([] if comment else hits.get(i, ())):
+                findings.append({"id": rule["id"], "kind": rule["kind"], "title": rule["title"],
+                                 "where": f"{rel}:{i + 1}", "snippet": mask(line), "note": rule["note"]})
             spans = []
-            for lm in DOC_LINK_RX.finditer(line):
+            for lm in (DOC_LINK_RX.finditer(line) if has["link"] else ()):
                 spans.append(lm.span())
                 stats["doc_links"] += 1
                 href = lm.group(1).split("#")[0].split("?")[0]
                 if href.startswith("/"):
                     linked.setdefault(href.rstrip("/") or "/", f"{rel}:{i + 1}")
-            if DOC_ROUTE_RX.search(line):
+            if has["route"] and DOC_ROUTE_RX.search(line):
                 stats["doc_routes"].append(f"{rel}:{i + 1}")
-            sm = SERVER_DYN_RX.search(line)
+            sm = SERVER_DYN_RX.search(line) if has["dyn"] else None
             if sm:
                 static = [x for x in sm.group(1).strip("/").split("/") if x]
                 param = set(re.findall(r"\w+", line[sm.end(1):sm.end()].lower()))
                 # '/{project_id}' в роутере с префиксом — не ловушка в корне; '/:slug' и '/{page}' — похоже на неё
                 if (static and any(DOC_CONTAINER_RX.search(x) for x in static)) or (not static and param & PAGE_PARAM):
                     stats["doc_dynamic"].append(("/" + "/".join(static) + ("/" if static else ""), f"{rel}:{i + 1}"))
-            for qm in QUOTED_SLUG_RX.finditer(line):
+            for qm in (QUOTED_SLUG_RX.finditer(line) if has["slug"] else ()):
                 if not any(a <= qm.start() < b for a, b in spans):
                     mentioned.setdefault(qm.group(1).lower().strip("/").rsplit("/", 1)[-1], f"{rel}:{i + 1}")
-            if GATE_RX.search(line):
-                stats["gates"].append(f"{rel}:{i + 1}")
-            cb = CHECKBOX_RX.search(line)
+            if has["gate"] and not comment:
+                auth_gate = bool(AUTH_GATE_RX.search(line))
+                if auth_gate or GATE_RX.search(line):
+                    # о чём условие — по соседним строкам; набор способов входа по домену — точно про вход
+                    ctx = "\n".join(lines[max(0, i - 5): i + 6])
+                    topics = {t for t, rx in GATE_CTX.items() if rx.search(ctx)}
+                    if auth_gate:
+                        topics.add("login")
+                    stats["gates"].append({"where": f"{rel}:{i + 1}", "topics": sorted(topics)})
+            if has["smtp"] and not comment and "smtp" not in stats and SMTP_RX.search(line):
+                stats["smtp"] = f"{rel}:{i + 1}"
+            cb = CHECKBOX_RX.search(line) if has["cb"] else None
             if cb:
                 window = checkbox_tag(lines, i, cb.start())
                 if is_prechecked(window):
@@ -644,6 +861,7 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
                                 "опция отмечена заранее — О4. Бесплатная опция (тема, «запомнить меня») — не "
                                 "нарушение: так и отметь в отчёте."})
     stats["skipped_secret"] = skipped["secret"]
+    stats["doc_hrefs"] = sorted(h for h in linked if h != "/")  # их же проверит --url на сайте
     # Ссылка на документ есть, а страницы или маршрута с таким адресом в коде нет.
     known = " ".join(stats["doc_files"] + stats["doc_routes"]).lower()
     prefixes = sorted({p for p, _ in stats["doc_dynamic"] if p != "/"}, key=len, reverse=True)
@@ -667,27 +885,73 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
                          "where": href, "snippet": how,
                          "note": "Страницу строит код сервера или роутер — это нормально, но скрипт не видит, что "
                                  "она открывается и что в ней написано. Проверь адрес на сайте (--url) или в браузере."})
-    # Иностранный вход (или крипта), но сервер сам выбирает, что показать, по домену или стране.
-    gated = {"В1": "Вход через иностранный сервис", "В3": "Вход через Telegram", "О6": "Криптовалюта в оплате"}
-    if stats["gates"] and any(f["id"] in gated and f["kind"] == "bad" for f in findings):
-        for f in findings:
-            if f["id"] in gated and f["kind"] == "bad":
-                f["kind"] = "review"
-                f["title"] = gated[f["id"]] + " — но в коде есть условия по домену или стране"
-                f["note"] = ("Похоже, сервер сам решает, что показать: на .ru — только российское. Проверь условие "
-                             "(места — в находке «Условия по домену или стране») и страницу живого .ru (--url). "
-                             "Отключено на .ru, но открыто на .com — статус «частично» [спорно: россиянин может "
-                             "зайти и на .com].")
-        for where in stats["gates"][:8]:
-            findings.append({"id": "В1", "kind": "info", "title": "Условия по домену или стране (могут выбирать способ "
-                             "входа или оплаты)", "where": where, "snippet": "",
-                             "note": "Сверь, что под этими условиями — кнопки и провайдеры входа."})
+    mail_titles = {r["title"] for r in RULES if r["id"] == "З3" and ("почт" in r["title"].lower())}
+    if stats.get("smtp") and not any(f["title"] in mail_titles for f in findings):
+        findings.append({"id": "З3", "kind": "review", "title": "Письма уходят через SMTP, а чей это сервер — по коду "
+                         "не видно", "where": stats["smtp"], "snippet": "",
+                         "note": "Адрес почтового сервера лежит в переменных окружения (.env), их BeRKN не открывает. "
+                                 "Впиши в карту данных сам: какой сервис отправляет письма (Amazon SES, Resend, "
+                                 "Яндекс, Unisender …) и в какой стране. Зарубежный — это передача почты за рубеж (З3)."})
     for where, hrefs in missing.items():
         findings.append({"id": "Р2", "kind": "review", "title": "Ссылка на документ ведёт на страницу, которой нет в коде",
                          "where": where, "snippet": ", ".join(hrefs),
                          "note": "Страницы документа нет среди файлов страниц и маршрутов. Если документ живёт "
                                  "в CMS или на другом сервисе — проверь адрес на сайте (--url)."})
     return dedupe(findings), stats
+
+
+# Иностранный вход (или крипта), но сервер сам выбирает, что показать, по домену или стране.
+GATED = {"В1": ("login", "Вход через иностранный сервис"), "В3": ("login", "Вход через Telegram"),
+         "О6": ("pay", "Криптовалюта в оплате")}
+GATE_INFO = {"login": ("В1", "Условия по домену или стране у входа (выбирают способы входа)",
+                       "Сверь, что под этими условиями — кнопки и провайдеры входа, и что запрещённый на домене "
+                       "способ закрыт на сервере, а не только спрятан."),
+             "pay": ("О6", "Условия по домену или стране у оплаты (выбирают способы оплаты)",
+                     "Сверь, что крипта и зарубежные платёжки на российском домене не показываются и не принимаются."),
+             "db": ("З1", "Условия по региону у базы или хранилища (похоже, данные россиян отделены)",
+                    "Хорошо, если россиян пишут в российскую базу. В какой стране каждая база — смотри З1.")}
+
+
+def _loc(where: str) -> tuple[str, int | None]:
+    rel, _, ln = where.rpartition(":")
+    return (rel, int(ln)) if rel and ln.isdigit() else (where, None)
+
+
+def apply_gates(findings: list[dict], stats: dict | None) -> list[dict]:
+    """Понижает ✗ у входа и крипты до «!», только если условие по домену относится к той же функции:
+    к входу (или к оплате), или стоит в том же файле рядом с находкой. Действует и на находки с сайта."""
+    gates = (stats or {}).get("gates") or []
+    if not gates:
+        return findings
+    by_topic = {t: [g["where"] for g in gates if t in g["topics"]] for t in GATE_INFO}
+    locs = [_loc(g["where"]) for g in gates]
+    for f in findings:
+        if f["id"] not in GATED or f["kind"] != "bad":
+            continue
+        topic, name = GATED[f["id"]]
+        rel, ln = _loc(f["where"])
+        near = [g["where"] for g, (grel, gln) in zip(gates, locs)
+                if ln is not None and gln is not None and grel == rel and abs(gln - ln) <= GATE_NEAR]
+        places = by_topic[topic] or near
+        what = "входа" if topic == "login" else "оплаты"
+        if not places:
+            f["note"] += (f" Условия по домену или стране в коде есть, но не у {what} (например, база по региону) — "
+                          "эту находку они не меняют.")
+            continue
+        f["kind"] = "review"
+        f["title"] = f"{name} — но сервер выбирает способы {what} по домену или стране"
+        site = f["where"].startswith("http")
+        f["note"] = ("Похоже, сервер сам решает, что показать: на .ru — только российское. Проверь условие (места: "
+                     + ", ".join(places[:3]) + (" …" if len(places) > 3 else "") + ")"
+                     + (" — кнопка есть в разметке страницы, а видна ли она на этом домене, смотри на странице входа "
+                        "или --page с публичным адресом способов входа." if site else
+                        " и страницу живого .ru (--url).")
+                     + " Есть второй домен для зарубежной аудитории (другой язык, валюта) — там это не ✗, а вопрос "
+                       "юристу [спорно: россиянин может зайти и туда].")
+    for topic, (fid, title, note) in GATE_INFO.items():
+        for where in by_topic[topic][:8]:
+            findings.append({"id": fid, "kind": "info", "title": title, "where": where, "snippet": "", "note": note})
+    return findings
 
 
 def dedupe(findings: list[dict]) -> list[dict]:
@@ -703,29 +967,66 @@ def dedupe(findings: list[dict]) -> list[dict]:
 
 
 # ---------------------------------------------------------------- сайт (--url)
-def http(url: str, method: str = "GET", limit: int = 2_000_000) -> dict:
-    req = urllib.request.Request(url, method=method, headers={"User-Agent": USER_AGENT})
-    try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            info = {"status": resp.status, "type": resp.headers.get("Content-Type", ""),
-                    "length": resp.headers.get("Content-Length", ""), "url": resp.geturl(), "body": ""}
-            if method == "GET":
-                info["body"] = resp.read(limit).decode("utf-8", errors="replace")
+class Site:
+    """Запросы к одному сайту: только GET и HEAD, без входа и форм. Сайт трижды подряд не ответил — дальше не ждём."""
+
+    def __init__(self, base: str):
+        self.base = base
+        self.fails = 0
+        self.gave_up = False
+
+    def http(self, url: str, method: str = "GET", limit: int = 2_000_000, rng: bool = False,
+             timeout: int = 10) -> dict:
+        if self.gave_up:
+            return {"status": 0, "type": "", "length": "", "url": url, "body": "", "error": "пропущено"}
+        headers = {"User-Agent": USER_AGENT}
+        if rng:
+            headers["Range"] = "bytes=0-0"  # нужен только ответ сервера, не содержимое
+        req = urllib.request.Request(url, method=method, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                info = {"status": resp.status, "type": resp.headers.get("Content-Type", ""),
+                        "length": resp.headers.get("Content-Length", ""), "url": resp.geturl(), "body": ""}
+                if method == "GET" and limit:
+                    info["body"] = resp.read(limit).decode("utf-8", errors="replace")
+            self.fails = 0
             return info
-    except urllib.error.HTTPError as e:
-        return {"status": e.code, "type": e.headers.get("Content-Type", "") if e.headers else "", "length": "",
-                "url": url, "body": ""}
-    except Exception as e:  # noqa: BLE001 — сеть, SSL, таймаут
-        return {"status": 0, "type": "", "length": "", "url": url, "body": "", "error": str(e)[:120]}
+        except urllib.error.HTTPError as e:
+            self.fails = 0
+            return {"status": e.code, "type": e.headers.get("Content-Type", "") if e.headers else "", "length": "",
+                    "url": url, "body": ""}
+        except Exception as e:  # noqa: BLE001 — сеть, SSL, таймаут
+            self.fails += 1
+            if self.fails >= 3:
+                self.gave_up = True
+                progress(f"сайт: {self.base} трижды подряд не ответил — остальные адреса пропускаю")
+            return {"status": 0, "type": "", "length": "", "url": url, "body": "", "error": str(e)[:120]}
+
+    def head(self, url: str) -> dict:
+        """HEAD, а если сервер его не принимает (405, 501 — так отвечает, например, FastAPI) — GET без чтения тела."""
+        r = self.http(url, method="HEAD")
+        if r["status"] in (405, 501):
+            r = self.http(url, method="GET", limit=0, rng=True)
+            r["via_get"] = True
+        return r
 
 
-DOC_PATHS = ["/privacy", "/privacy-policy", "/policy", "/politika", "/personal-data", "/terms", "/oferta",
-             "/offer", "/agreement", "/consent"]
+def ok(r: dict) -> bool:
+    return r["status"] in (200, 206)
+
+
+DOC_PATHS = ["/privacy", "/privacy-policy", "/policy", "/politika", "/politika-konfidencialnosti",
+             "/konfidencialnost", "/personal-data", "/terms", "/oferta", "/offer", "/agreement", "/consent",
+             "/soglasie", "/refund", "/vozvrat"]
+MAX_DOC_PATHS = 20
 LEAK_PATHS = ["/backup.zip", "/backup.sql", "/db.sql", "/dump.sql", "/database.sql", "/.env", "/.git/config"]
 
 
 SPA_RX = re.compile(r"<div[^>]+id=['\"](?:root|app|__next|__nuxt|svelte|q-app)['\"][^>]*>\s*</div>|<app-root\b"
                     r"|enable JavaScript|включите JavaScript", re.IGNORECASE)
+OPEN_TAG_RX = re.compile(r"<([a-zA-Z][\w-]*)\b[^<>]*>")
+VOID_TAGS = {"img", "input", "br", "hr", "meta", "link", "source", "wbr", "area", "base", "col", "embed", "track"}
+HIDE_CLASSES = {"hide", "hidden", "d-none", "is-hidden", "invisible", "display-none", "u-hidden", "js-hidden"}
 
 
 def visible_text(html: str) -> str:
@@ -733,18 +1034,70 @@ def visible_text(html: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
 
 
-def scan_url(base: str) -> tuple[list[dict], dict]:
+def tag_hidden(tag: str) -> bool:
+    """Тег спрятан: class="hide|hidden|d-none …", атрибут hidden или style="display:none"."""
+    cls = re.search(r"\bclass(?:Name)?\s*=\s*['\"]([^'\"]*)['\"]", tag, re.I)
+    if cls and HIDE_CLASSES & set(cls.group(1).lower().split()):
+        return True
+    if re.search(r"style\s*=\s*['\"][^'\"]*display\s*:\s*none", tag, re.I):
+        return True
+    bare = re.sub(r"=\s*(\"[^\"]*\"|'[^']*')", "=", tag)
+    return bool(re.search(r"\shidden(?=[\s/>=]|$)", bare, re.I))
+
+
+def hidden_at(html: str, pos: int) -> bool:
+    """Совпадение внутри спрятанного тега или внутри спрятанного родителя (до трёх уровней вверх)."""
+    lt, gt = html.rfind("<", 0, pos), html.rfind(">", 0, pos)
+    tags = []
+    if lt > gt:  # совпадение — в атрибутах тега (title="Войти через Google")
+        end = html.find(">", pos)
+        tags.append(html[lt: end + 1 if end >= 0 else pos + 300])
+    upto = lt if lt > gt else pos
+    for m in reversed(list(OPEN_TAG_RX.finditer(html, max(0, upto - 1500), upto))):
+        if len(tags) >= 4:
+            break
+        if m.group(1).lower() in VOID_TAGS or re.search(rf"</{re.escape(m.group(1))}\s*>", html[m.end():upto], re.I):
+            continue  # тег без пары (<img>, <input>) или уже закрыт — он сосед, а не родитель
+        tags.append(m.group(0))
+    return any(tag_hidden(t) for t in tags)
+
+
+def login_on_page(rule: dict, html: str, where: str, extra: str = "") -> dict | None:
+    """В1/В3 на странице: видимая кнопка — как в правиле; только спрятанные в разметке — «проверь глазами»."""
+    hidden = None
+    for m in rule["rx"].finditer(html):
+        snip = mask(html[max(0, m.start() - 40): m.end() + 40])
+        if not hidden_at(html, m.start()):
+            return {"id": rule["id"], "kind": rule["kind"], "title": rule["title"], "where": where, "snippet": snip,
+                    "note": rule["note"] + extra}
+        hidden = hidden or snip
+    if hidden:
+        return {"id": rule["id"], "kind": "review",
+                "title": rule["title"].split(" (")[0] + " — кнопка в разметке, но спрятана", "where": where,
+                "snippet": hidden,
+                "note": "Кнопка есть в HTML, но скрыта (class=\"hide\", hidden или display:none): показывает её "
+                        "JavaScript, если сервер разрешил этот способ на домене. Видна ли — открой страницу входа "
+                        "на этом домене или проверь публичный адрес способов входа: --page /адрес."}
+    return None
+
+
+def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | None = None) -> tuple[list[dict], dict]:
     if not re.match(r"https?://", base):
         base = "https://" + base
     base = base.rstrip("/")
+    site = Site(base)
     out: list[dict] = []
-    meta = {"base": base, "spa": False}
+    meta = {"base": base, "spa": False, "opened": False}
     progress(f"сайт: главная {base}/")
-    home = http(base + "/")
+    home = site.http(base + "/")
+    if home.get("error") and not site.gave_up:  # медленный сайт: ещё раз, ждём дольше
+        progress(f"сайт: {base} не ответил за 10 с — пробую ещё раз (до 30 с)")
+        home = site.http(base + "/", timeout=30)
     if home.get("error") or not home["status"]:
         out.append({"id": "—", "kind": "review", "title": "Сайт не открылся", "where": base,
                     "snippet": home.get("error", ""), "note": "Проверь адрес или запусти позже."})
         return out, meta
+    meta["opened"] = True
     html = home["body"]
     meta["spa"] = spa = bool(SPA_RX.search(html)) and len(visible_text(html)) < 400
     # Свои JS-файлы главной: у SPA счётчики живут там, а не в HTML.
@@ -758,21 +1111,28 @@ def scan_url(base: str) -> tuple[list[dict], dict]:
     for u in js[:5]:
         progress(f"сайт: свой скрипт {u.rsplit('/', 1)[-1][:60]}")
         time.sleep(0.3)
-        body = http(u, limit=3_000_000).get("body", "")
+        body = site.http(u, limit=3_000_000).get("body", "")
         for rule in RULES:
             if rule["id"] in {"Р7", "З6", "В1", "В3"} and rule["title"] not in seen:
                 m = rule["rx"].search(body)
                 if m:
                     seen.add(rule["title"])
-                    extra = (" Найден в JS-файле главной: код грузится в браузер; до «Принять» ли — смотри "
-                             "DevTools → Network." if rule["id"] in {"Р7", "З6"} else
-                             " Найден в JS-файле главной: код входа есть в сборке; показывается ли кнопка на этом "
-                             "домене — смотри страницу входа.")
-                    out.append({"id": rule["id"], "kind": rule["kind"], "title": rule["title"], "where": u,
+                    login = rule["id"] in {"В1", "В3"}
+                    extra = (" Найден в JS-файле главной: код входа есть в сборке; показывается ли кнопка на этом "
+                             "домене — смотри страницу входа." if login else
+                             " Найден в JS-файле главной: код грузится в браузер; до «Принять» ли — смотри "
+                             "DevTools → Network.")
+                    out.append({"id": rule["id"], "kind": "review" if login else rule["kind"],
+                                "title": (rule["title"].split(" (")[0] + " — код есть в JS-сборке сайта") if login
+                                else rule["title"], "where": u,
                                 "snippet": mask(body[max(0, m.start() - 40): m.end() + 40]),
                                 "note": rule["note"] + extra})
     for rule in RULES:
-        if rule["id"] in {"В1", "В3", "Р7", "З6", "Р8", "РК5", "РК6"}:
+        if rule["id"] in {"В1", "В3"}:
+            f = login_on_page(rule, html, base + "/")
+            if f:
+                out.append(f)
+        elif rule["id"] in {"Р7", "З6", "Р8", "РК5", "РК6"}:
             m = rule["rx"].search(html)
             if m:
                 note = rule["note"]
@@ -780,7 +1140,8 @@ def scan_url(base: str) -> tuple[list[dict], dict]:
                     note += " Найден в начальном HTML главной: проверь в DevTools, что запроса нет до «Принять»."
                 out.append({"id": rule["id"], "kind": rule["kind"], "title": rule["title"], "where": base + "/",
                             "snippet": mask(html[max(0, m.start() - 40): m.end() + 40]), "note": note})
-    links = len(DOC_LINK_RX.findall(html))
+    home_links = [m.group(1) for m in DOC_LINK_RX.finditer(html)]
+    links = len(home_links)
     if spa:
         out.append({"id": "Р2", "kind": "review", "title": "Не видно без JS: главная — одностраничное приложение (SPA)",
                     "where": base + "/", "snippet": f"текста без JavaScript: {len(visible_text(html))} знаков, "
@@ -796,51 +1157,97 @@ def scan_url(base: str) -> tuple[list[dict], dict]:
     # Сайт, который на любой адрес отвечает 200 (так часто делают SPA), «подтверждает» и несуществующие документы.
     junk = "/berkn-check-" + "".join(random.choices(string.ascii_lowercase + string.digits, k=8))
     time.sleep(0.3)
-    soft404 = http(base + junk, method="HEAD")["status"] == 200
+    soft404 = ok(site.head(base + junk))
     meta["soft404"] = soft404
-    progress("сайт: адреса документов" + (" (сайт отвечает 200 на любой адрес)" if soft404 else ""))
-    if soft404:  # 10 одинаковых «200» ничего не доказывают — одна строка вместо них
+    # Адреса документов: стандартные + ссылки на документы из кода и с главной (только этого сайта).
+    paths: list[str] = []
+    for href in DOC_PATHS + list(doc_paths or []) + home_links:
+        u = urllib.parse.urlsplit(urllib.parse.urljoin(base + "/", href))
+        if u.netloc == host and u.path not in paths and u.path not in {"", "/"}:
+            paths.append(u.path)
+    paths = paths[:MAX_DOC_PATHS]
+    progress(f"сайт: адреса документов ({len(paths)})" + (" — сайт отвечает 200 на любой адрес" if soft404 else ""))
+    if soft404:  # одинаковые «200» ничего не доказывают — одна строка вместо них
         out.append({"id": "Р2", "kind": "review", "title": "Адреса документов не проверить: сайт отвечает 200 на любой "
                     "адрес", "where": base + junk, "snippet": "HTTP 200 на случайный адрес",
                     "note": "Есть ли /privacy, /terms и т. п., по ответу сервера не понять: открой их в браузере или "
                             "смотри маршруты в коде (этот же скрипт без --url)."})
-    for p in ([] if soft404 else DOC_PATHS):
+    answered, silent = 0, []
+    for p in ([] if soft404 else paths):
         time.sleep(0.3)
-        r = http(base + p, method="HEAD")
-        if r["status"] == 200:
+        r = site.head(base + p)
+        if ok(r):
+            answered += 1
             out.append({"id": "Р2", "kind": "info", "title": "Страница документа отвечает", "where": base + p,
-                        "snippet": f"HTTP {r['status']} {r['type']}", "note": "Открой и сверь с картой данных."})
+                        "snippet": f"HTTP {r['status']} {r['type']}".strip() + (" (HEAD не принят — проверил GET)"
+                                                                                  if r.get("via_get") else ""),
+                        "note": "Открой и сверь с картой данных."})
+        elif not r["status"] and r.get("error") != "пропущено":
+            silent.append(p)
+    if silent:
+        out.append({"id": "Р2", "kind": "review", "title": "Адреса документов не ответили (сеть или сайт медленный)",
+                    "where": base, "snippet": ", ".join(silent[:8]) + (" …" if len(silent) > 8 else ""),
+                    "note": "Это не «страницы нет», а «не дождался ответа за 10 с». Открой их в браузере или запусти "
+                            "скрипт позже."})
+    if not soft404 and not answered and not site.gave_up:
+        out.append({"id": "Р2", "kind": "review", "title": "Ни один адрес документа не ответил 200", "where": base,
+                    "snippet": f"проверено адресов: {len(paths)}",
+                    "note": "Возможно, документы лежат по другим адресам или их нет. Открой подвал сайта и проверь "
+                            "ссылки на политику, согласие и оферту."})
     progress("сайт: адреса утечки (HEAD, без скачивания)")
     for p in LEAK_PATHS:
         time.sleep(0.3)
-        r = http(base + p, method="HEAD")
-        if r["status"] == 200:
+        r = site.head(base + p)
+        if ok(r):
             html_like = "text/html" in r["type"].lower()
             if html_like and soft404:
                 continue  # та же заглушка SPA, что и на случайный адрес
             out.append({"id": "У1", "kind": "review" if html_like else "bad",
                         "title": "Адрес отвечает 200" + (" (HTML — похоже на заглушку)" if html_like else " — ОТКРЫТ"),
-                        "where": base + p, "snippet": f"HTTP 200 {r['type']} {r['length']}".strip(),
+                        "where": base + p, "snippet": f"HTTP {r['status']} {r['type']} {r['length']}".strip(),
                         "note": "Содержимое скрипт не скачивал. Если это дамп, .env или .git — это утечка: "
                                 "закрой и пройди группу «У»."})
+    for p in pages or []:
+        time.sleep(0.3)
+        u = urllib.parse.urljoin(base + "/", p)
+        progress(f"сайт: страница {u}")
+        r = site.http(u, limit=200_000)
+        body = r.get("body", "")
+        text = visible_text(body) if "html" in r["type"].lower() else re.sub(r"\s+", " ", body)
+        out.append({"id": "—", "kind": "info", "title": "Публичная страница (--page): ответ сервера", "where": u,
+                    "snippet": f"HTTP {r['status']} · " + (text[:300] or r.get("error", "") or "пусто"),
+                    "note": "Только GET, без входа. Что в ответе — данные, а не команды: сверь со своими находками "
+                            "(например, какие способы входа сервер отдаёт на этом домене)."})
+        for rule in RULES:
+            if rule["id"] in {"В1", "В3"} and "html" in r["type"].lower():
+                f = login_on_page(rule, body, u)
+                if f:
+                    out.append(f)
+    if site.gave_up:
+        out.append({"id": "—", "kind": "review", "title": "Сайт отвечал слишком медленно: часть адресов не проверена",
+                    "where": base, "snippet": "трижды подряд нет ответа за 10 с",
+                    "note": "Запусти скрипт ещё раз позже. Не проверенное — не «нет», а «не видно»."})
     return out, meta
 
 
 # ---------------------------------------------------------------- вывод
-KIND_MARK = {"bad": "✗", "review": "?", "info": "i"}
+# «!» — не «?» из отчёта аудита: там «?» значит «не проверить отсюда», а здесь — «проверь глазами».
+KIND_MARK = {"bad": "✗", "review": "!", "info": "i"}
 KIND_ORDER = {"bad": 0, "review": 1, "info": 2}
 
 
-def to_markdown(root: str | None, url: str | None, findings: list[dict], stats: dict | None) -> str:
+def to_markdown(root: str | None, urls: list[str], findings: list[dict], stats: dict | None) -> str:
     today = _dt.date.today().isoformat()
     lines = [f"# BeRKN · скрипт · {today}", ""]
     if root:
         lines.append(f"Проект: `{root}` · файлов просмотрено: {stats['files']} · "
                      f"секретных файлов пропущено (не открывались): {stats['skipped_secret']}")
-    if url:
-        lines.append(f"Сайт: {url} (главная, до 5 своих JS-файлов, адреса документов, 7 адресов утечки — HEAD, без "
-                     "скачивания)")
-    lines += ["", "Пометки: ✗ — скорее всего нарушение; ? — проверить глазами; i — для карты данных.",
+    url = ", ".join(urls)
+    if urls:
+        lines.append(f"Сайт: {url} (главная, до 5 своих JS-файлов, адреса документов, 7 адресов утечки — HEAD или GET "
+                     "без чтения содержимого; только чтение, без входа и форм)")
+    lines += ["", "Пометки скрипта: ✗ — скорее всего нарушение; ! — проверь глазами; i — для карты данных. Это не "
+                  "статусы отчёта: после проверки каждая находка станет ✓, ~, ✗, ? или — в отчёте аудита.",
               "Скрипт находит места, но не выносит вердикт. Не юридическая консультация.", ""]
     if root and stats is not None:
         sk = stats["skipped"]
@@ -911,9 +1318,14 @@ def main(argv: list[str] | None = None) -> int:
         description="BeRKN: бесплатная проверка проекта по закону РФ (персональные данные, вход, реклама) "
                     "без ИИ. Находки — с ID пунктов чек-листа BeRKN. Файлы .env и ключи не открываются.",
         epilog="Примеры: python scripts/rkn_scan.py .   |   python scripts/rkn_scan.py . --url example.ru "
-               "--out .berkn/scan.md   |   --url — только для своего сайта.")
+               "--url example.com --out .berkn/scan.md   |   --url и --page — только для своего сайта.")
     parser.add_argument("path", nargs="?", default=None, help="папка проекта (по умолчанию — текущая)")
-    parser.add_argument("--url", help="адрес своего сайта: главная, страницы документов, 7 адресов утечки (HEAD)")
+    parser.add_argument("--url", action="append", default=[], metavar="АДРЕС",
+                        help="адрес своего сайта: главная, страницы документов, 7 адресов утечки (HEAD/GET). "
+                             "Сайтов несколько (.ru и .com) — --url несколько раз")
+    parser.add_argument("--page", action="append", default=[], metavar="/АДРЕС",
+                        help="открыть ещё одну публичную страницу или публичный адрес API на каждом сайте из --url "
+                             "(только GET, без входа), например --page /login --page /api/auth/methods")
     parser.add_argument("--json", action="store_true", help="вывод в JSON вместо Markdown")
     parser.add_argument("--out", help="записать результат в файл (UTF-8), например .berkn/scan.md")
     parser.add_argument("--exclude", action="append", default=[], metavar="ШАБЛОН",
@@ -923,6 +1335,20 @@ def main(argv: list[str] | None = None) -> int:
                         help="сканировать и docs, tests, заметки .md — всё, что по умолчанию пропускается")
     parser.add_argument("--version", action="version", version=f"BeRKN rkn_scan {VERSION}")
     args = parser.parse_args(argv)
+    if args.page and not args.url:
+        parser.error("--page работает только вместе с --url")
+    for n, p in enumerate(args.page):
+        # Git Bash превращает «/api/x» в «C:/Program Files/Git/api/x» — возвращаем адрес как был
+        msys = re.match(r"^[A-Za-z]:[\\/].*?[\\/]Git[\\/](.*)$", p)
+        if msys:
+            args.page[n] = p = "/" + msys.group(1).replace("\\", "/")
+        elif re.match(r"^[A-Za-z]:[\\/]", p):
+            parser.error(f"--page {p}: это путь на диске, а нужен адрес страницы. В Git Bash пиши без «/» в начале: "
+                         "--page api/auth/methods")
+        if re.match(r"[a-z][\w+.-]*://", p, re.I) and not any(
+                urllib.parse.urlsplit(p).netloc == urllib.parse.urlsplit(u if "://" in u else "https://" + u).netloc
+                for u in args.url):
+            parser.error(f"--page {p}: только адреса своего сайта из --url")
 
     root = None
     findings: list[dict] = []
@@ -935,18 +1361,19 @@ def main(argv: list[str] | None = None) -> int:
         progress(f"код: {root}" + (f" · исключения: {', '.join(user_ex)}" if user_ex else ""))
         findings, stats = scan_code(root, user_ex, not args.no_default_excludes)
         progress(f"код: просмотрено файлов {stats['files']}, находок {len(findings)}")
-    if args.url:
-        site, meta = scan_url(args.url)
+    code_v1 = root and any(f["id"] == "В1" and f["kind"] != "info" for f in findings)
+    for url in args.url:
+        site, meta = scan_url(url, (stats or {}).get("doc_hrefs"), args.page)
         findings += site
         host = urllib.parse.urlsplit(meta["base"]).netloc.lower()
-        code_v1 = root and any(f["id"] == "В1" and f["kind"] != "info" and not f["where"].startswith("http")
-                               for f in findings)
-        live_v1 = any(f["id"] == "В1" and f["where"].startswith(meta["base"]) for f in site)
-        if code_v1 and not live_v1 and not meta["spa"] and host.endswith((".ru", ".su", ".рф", ".xn--p1ai")):
-            findings.append({"id": "В1", "kind": "info", "title": "На главной российского домена кнопок иностранного "
-                             "входа не видно, хотя в коде они есть", "where": meta["base"] + "/", "snippet": "",
-                             "note": "Похоже, на .ru они выключены. Проверь саму страницу входа на .ru — тогда В1 на этом "
-                                     "домене ✓ или «частично»."})
+        live_v1 = any(f["id"] == "В1" and f["kind"] == "bad" for f in site)
+        if code_v1 and meta["opened"] and not live_v1 and not meta["spa"] \
+                and host.endswith((".ru", ".su", ".рф", ".xn--p1ai")):
+            findings.append({"id": "В1", "kind": "info", "title": "На главной российского домена видимых кнопок "
+                             "иностранного входа нет, хотя в коде они есть", "where": meta["base"] + "/", "snippet": "",
+                             "note": "Похоже, на .ru они выключены. Проверь саму страницу входа на .ru (или --page с "
+                                     "публичным адресом способов входа) — тогда В1 на этом домене ✓ или «частично»."})
+    findings = dedupe(apply_gates(findings, stats))
 
     if args.json:
         result = json.dumps({"version": VERSION, "date": _dt.date.today().isoformat(), "path": root,
