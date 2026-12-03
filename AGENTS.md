@@ -46,3 +46,8 @@ BeRKN проверяет онлайн-сервис (сайт, SaaS, Telegram-б�
   Новое правило скрипта — с тем же ID.
 - Команды «Как проверить» — для PowerShell и bash.
 - Рилсы — только кодом со ссылкой в `SOURCES.md`, без расшифровок.
+- Тесты — перед каждым коммитом: `python -m unittest discover -s tests -v` (Python 3.10+, без pip и интернета,
+  ~10 с). Там скрипт на заготовках `tests/fixtures/` и на локальном сайте 127.0.0.1, правила шаблонов документов
+  и ссылки в .md (отдельно — `python tests/check_links.py`). Новое правило или исправленная ложная находка в
+  скрипте — заготовка в `tests/fixtures/` и проверка в `tests/test_scan_code.py`. На GitHub те же тесты идут при
+  push и pull request (`.github/workflows/tests.yml`: Ubuntu и Windows, Python 3.10 и 3.12).

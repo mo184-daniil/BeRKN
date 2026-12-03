@@ -500,6 +500,8 @@ def dyn_route(rel: str) -> str | None:
 # Формы, которые собирают персональные данные, и галочка согласия рядом.
 FORM_EXT = {".tsx", ".jsx", ".js", ".ts", ".vue", ".svelte", ".astro", ".html", ".htm", ".php", ".erb", ".ejs",
             ".hbs", ".njk", ".twig", ".liquid"}
+# Разметка: здесь кнопка входа может быть спрятана (class="hide", hidden, display:none) — как на странице сайта.
+MARKUP_EXT = FORM_EXT - {".js", ".ts"}
 FORM_BLOCK_RX = re.compile(r"<(form|Form)\b.*?</\1\s*>", re.S)
 FIELD_START_RX = re.compile(r"<(?:input|Input|TextField|TextInput|textarea|Textarea)\b")
 PD_ATTR_RX = re.compile(
@@ -791,13 +793,19 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             starts.append(pos)
             pos += len(ln) + 1
         hits: dict[int, list[dict]] = {}
+        hidden: set[tuple[int, str]] = set()  # (строка, правило): кнопка входа в разметке, но спрятана
         for rule in active:
             last = -1
+            markup = rule["id"] in {"В1", "В3"} and ext in MARKUP_EXT
             for m in rule["rx"].finditer(text):
                 i = bisect.bisect_right(starts, m.start()) - 1
                 if i != last and m.start() - starts[i] < 2000:  # в очень длинной строке смотрим только начало
                     hits.setdefault(i, []).append(rule)
                     last = i
+                    if markup and hidden_at(text, m.start()):
+                        hidden.add((i, rule["title"]))
+                elif i == last and (i, rule["title"]) in hidden and not hidden_at(text, m.start()):
+                    hidden.discard((i, rule["title"]))  # в той же строке есть и видимая кнопка
         for i, line in enumerate(lines):
             if len(line) > 2000:
                 line = line[:2000]
@@ -818,6 +826,10 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             else:
                 comment = bool(COMMENT_RX.match(line))
             for rule in ([] if comment else hits.get(i, ())):
+                if (i, rule["title"]) in hidden:  # как на сайте: спрятанная кнопка — «!», а не ✗
+                    findings.append({"id": rule["id"], "kind": "review", "title": hidden_title(rule),
+                                     "where": f"{rel}:{i + 1}", "snippet": mask(line), "note": HIDDEN_NOTE})
+                    continue
                 findings.append({"id": rule["id"], "kind": rule["kind"], "title": rule["title"],
                                  "where": f"{rel}:{i + 1}", "snippet": mask(line), "note": rule["note"]})
             spans = []
@@ -1062,6 +1074,15 @@ def hidden_at(html: str, pos: int) -> bool:
     return any(tag_hidden(t) for t in tags)
 
 
+HIDDEN_NOTE = ("Кнопка есть в HTML, но скрыта (class=\"hide\", hidden или display:none): показывает её JavaScript, "
+               "если сервер разрешил этот способ на домене. Видна ли — открой страницу входа на этом домене или "
+               "проверь публичный адрес способов входа: --page /адрес.")
+
+
+def hidden_title(rule: dict) -> str:
+    return rule["title"].split(" (")[0] + " — кнопка в разметке, но спрятана"
+
+
 def login_on_page(rule: dict, html: str, where: str, extra: str = "") -> dict | None:
     """В1/В3 на странице: видимая кнопка — как в правиле; только спрятанные в разметке — «проверь глазами»."""
     hidden = None
@@ -1072,12 +1093,8 @@ def login_on_page(rule: dict, html: str, where: str, extra: str = "") -> dict | 
                     "note": rule["note"] + extra}
         hidden = hidden or snip
     if hidden:
-        return {"id": rule["id"], "kind": "review",
-                "title": rule["title"].split(" (")[0] + " — кнопка в разметке, но спрятана", "where": where,
-                "snippet": hidden,
-                "note": "Кнопка есть в HTML, но скрыта (class=\"hide\", hidden или display:none): показывает её "
-                        "JavaScript, если сервер разрешил этот способ на домене. Видна ли — открой страницу входа "
-                        "на этом домене или проверь публичный адрес способов входа: --page /адрес."}
+        return {"id": rule["id"], "kind": "review", "title": hidden_title(rule), "where": where, "snippet": hidden,
+                "note": HIDDEN_NOTE}
     return None
 
 
@@ -1191,7 +1208,8 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
                             "скрипт позже."})
     if not soft404 and not answered and not site.gave_up:
         out.append({"id": "Р2", "kind": "review", "title": "Ни один адрес документа не ответил 200", "where": base,
-                    "snippet": f"проверено адресов: {len(paths)}",
+                    "snippet": f"проверено адресов: {len(paths)}"  # не дождался ответа — это не «нет»
+                               + (f", из них не ответили (не «нет»): {', '.join(silent[:8])}" if silent else ""),
                     "note": "Возможно, документы лежат по другим адресам или их нет. Открой подвал сайта и проверь "
                             "ссылки на политику, согласие и оферту."})
     progress("сайт: адреса утечки (HEAD, без скачивания)")

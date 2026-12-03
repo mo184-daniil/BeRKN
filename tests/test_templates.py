@@ -1,0 +1,181 @@
+"""Шаблоны документов (knowledge/templates/*.md) — по правилам из knowledge/templates/README.md."""
+
+from __future__ import annotations
+
+import glob
+import os
+import re
+import unittest
+
+from _helpers import ROOT
+
+TEMPLATES = os.path.join(ROOT, "knowledge", "templates")
+README = os.path.join(TEMPLATES, "README.md")
+# Правило 11: документы для посетителей — на «вы» или безлично. Остальные — для владельца, им «ты» можно.
+VISITOR_DOCS = {"privacy-policy.md", "consent-pd.md", "consent-ads.md", "terms-offer.md", "refund-rules.md"}
+OWNER_DOCS = {"leak-plan.md", "rkn-notice-fields.md"}
+
+MARKER_RX = re.compile(r"\*\*\[ЕСЛИ [^\[\]\n]+\]\*\*")
+ITEM_RX = re.compile(r"(?<![\w-])[А-ЯЁ]{1,2}\d{1,2}(?![\w-])")  # пункт чек-листа: З1, В3, Р7
+STOP_RX = re.compile(r"НЕ ПУБЛИКОВАТЬ|НЕ ПОДАВАТЬ")
+HEADING_RX = re.compile(r"^#{1,6} ", re.M)
+CODE_RX = re.compile(r"`[^`\n]*`")
+
+
+def read(path: str) -> str:
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
+def templates(with_readme: bool = False) -> dict[str, str]:
+    out = {}
+    for path in sorted(glob.glob(os.path.join(TEMPLATES, "*.md"))):
+        name = os.path.basename(path)
+        if with_readme or name != "README.md":
+            out[name] = read(path)
+    return out
+
+
+def line_no(text: str, pos: int) -> int:
+    return text.count("\n", 0, pos) + 1
+
+
+def rule7_items() -> set[str]:
+    """Пункты, утверждения о которых стоят вариантами (правило 7 README): «… report-*.md` (З1, З2, …)»."""
+    m = re.search(r"report-\*\.md`\s*\(([^)]*)\)", read(README))
+    if not m:
+        raise AssertionError("в README шаблонов не нашёл список пунктов правила 7")
+    return set(ITEM_RX.findall(m.group(1)))
+
+
+def variants(text: str) -> list[tuple[int, str, str]]:
+    """(позиция, пометка, текст варианта): от пометки до следующей пометки или пустой строки."""
+    out = []
+    marks = list(MARKER_RX.finditer(text))
+    for n, m in enumerate(marks):
+        end = marks[n + 1].start() if n + 1 < len(marks) else len(text)
+        blank = re.search(r"\n[ \t]*\n", text[m.end():end])
+        out.append((m.start(), m.group(0), text[m.end(): m.end() + blank.start() if blank else end]))
+    return out
+
+
+def section_of(text: str, pos: int) -> str:
+    starts = [0] + [h.start() for h in HEADING_RX.finditer(text)] + [len(text)]
+    for a, b in zip(starts, starts[1:]):
+        if a <= pos < b:
+            return text[a:b]
+    return text
+
+
+class Placeholders(unittest.TestCase):
+    def test_no_nested_placeholders(self):
+        """Правило 9: внутри {{…}} нет других {{…}}; каждая {{ закрыта."""
+        for name, text in templates(with_readme=True).items():
+            depth, opened = 0, 0
+            for m in re.finditer(r"\{\{|\}\}", text):
+                if m.group(0) == "{{":
+                    depth += 1
+                    self.assertEqual(depth, 1, f"{name}:{line_no(text, m.start())}: {{{{ внутри {{{{…}}}}")
+                    opened = m.start()
+                else:
+                    self.assertEqual(depth, 1, f"{name}:{line_no(text, m.start())}: }}}} без {{{{")
+                    depth -= 1
+            self.assertEqual(depth, 0, f"{name}:{line_no(text, opened)}: {{{{ не закрыта")
+
+
+class Variants(unittest.TestCase):
+    def test_markers_are_closed(self):
+        """Каждая пометка — **[ЕСЛИ …]** целиком на одной строке."""
+        for name, text in templates(with_readme=True).items():
+            for m in re.finditer(r"\[ЕСЛИ", text):
+                ok = any(v.start() <= m.start() < v.end() and v.start() == m.start() - 2
+                         for v in MARKER_RX.finditer(text))
+                self.assertTrue(ok, f"{name}:{line_no(text, m.start())}: пометка не в виде **[ЕСЛИ …]**")
+
+    def test_items_are_from_rule_7(self):
+        """Пометки ссылаются только на пункты из правила 7 README — по ним выбирается вариант."""
+        allowed = rule7_items()
+        self.assertTrue({"З1", "В1", "Р7"} <= allowed, allowed)
+        for name, text in templates().items():
+            for pos, mark, _ in variants(CODE_RX.sub(lambda c: " " * len(c.group(0)), text)):
+                extra = set(ITEM_RX.findall(mark)) - allowed
+                self.assertFalse(extra, f"{name}:{line_no(text, pos)}: {mark} — пунктов {extra} нет в правиле 7")
+
+    def test_bad_variant_says_do_not_publish(self):
+        """Правило 7: вариант «✗ или «?»» — с «НЕ ПУБЛИКОВАТЬ» (в уведомлении РКН — «НЕ ПОДАВАТЬ»)."""
+        for name, text in templates().items():
+            for pos, mark, body in variants(text):
+                if "✗" not in mark:
+                    continue
+                where = f"{name}:{line_no(text, pos)}: {mark}"
+                self.assertIn("«?»", mark, f"{where} — правило 7: вариант для «✗ или «?»»")
+                self.assertRegex(body, STOP_RX, f"{where} — нет «НЕ ПУБЛИКОВАТЬ»")
+
+    def test_good_variant_has_stop_variant(self):
+        """Вариант «✓» не стоит один: в том же разделе есть вариант с «НЕ ПУБЛИКОВАТЬ» на остальные случаи."""
+        count = 0
+        for name, text in templates().items():
+            for pos, mark, _ in variants(text):
+                if "✓" not in mark or not ITEM_RX.search(mark):
+                    continue
+                count += 1
+                stops = [b for p, m, b in variants(section_of(text, pos)) if STOP_RX.search(b)]
+                self.assertTrue(stops, f"{name}:{line_no(text, pos)}: {mark} — нет варианта с «НЕ ПУБЛИКОВАТЬ»")
+        self.assertGreaterEqual(count, 5)  # проверка не пустая: варианты в шаблонах есть
+
+
+# Обращение на «ты»: местоимения, глаголы на -ешь/-ишь и повелительные формы, которые встречаются в наборе.
+TY_PRONOUN_RX = re.compile(r"\b(?:ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|твоего|твоей|твоему|твоим|твоих|твою"
+                           r"|твоими)\b", re.I)
+TY_VERB_RX = re.compile(r"\b[а-яё]{2,}(?:ешь|ёшь|ишь)(?:ся)?\b", re.I)
+TY_VERB_OK = {"лишь", "мышь", "тишь"}
+TY_IMPERATIVE_RX = re.compile(
+    r"\b(?:проверь|открой|удали|убери|напиши|покажи|реши|согласуй|сверь|впиши|подай|оставь|добавь|сделай|выбери"
+    r"|нажми|заполни|пришли|запусти|отметь|укажи|замени|спроси|посмотри|смотри|держи|распечатай|записывай|ответь"
+    r"|вставь|сохрани|перенеси|поставь|подпиши|исправь|отправь|зайди|скачай|включи|выключи|отключи|звони|пиши)\b",
+    re.I)
+
+
+def visitor_text(text: str) -> str:
+    """Текст для посетителя: без подсказок владельцу (правило 11) — <!-- … -->, плашки «>», {{…}}, [спорно],
+    пометок **[ЕСЛИ …]** и вариантов «НЕ ПУБЛИКОВАТЬ» (они на сайт не попадают). Длина строк сохраняется."""
+    blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))  # noqa: E731
+    text = re.sub(r"<!--.*?-->", blank, text, flags=re.S)
+    text = re.sub(r"\{\{.*?\}\}", blank, text, flags=re.S)
+    text = re.sub(r"^>.*$", blank, text, flags=re.M)
+    text = re.sub(r"\[(?:спорно|не проверено|оценка)[^\]]*\]", blank, text)
+    for pos, mark, body in reversed(variants(text)):
+        if STOP_RX.search(body):
+            end = pos + len(mark) + len(body)
+            text = text[:pos] + re.sub(r"[^\n]", " ", text[pos:end]) + text[end:]
+    return MARKER_RX.sub(blank, text)
+
+
+class Tone(unittest.TestCase):
+    def test_every_template_classified(self):
+        self.assertEqual(set(templates()), VISITOR_DOCS | OWNER_DOCS,
+                         "новый шаблон — впиши его в VISITOR_DOCS (для посетителей) или OWNER_DOCS (для владельца)")
+
+    def test_visitor_docs_not_on_ty(self):
+        """Правило 11: к читателю — на «вы» или безлично; подсказки владельцу остаются на «ты»."""
+        for name in sorted(VISITOR_DOCS):
+            raw = read(os.path.join(TEMPLATES, name))
+            text = visitor_text(raw)
+            for rx in (TY_PRONOUN_RX, TY_VERB_RX, TY_IMPERATIVE_RX):
+                for m in rx.finditer(text):
+                    if rx is TY_VERB_RX and m.group(0).lower() in TY_VERB_OK:
+                        continue
+                    line = raw.splitlines()[line_no(text, m.start()) - 1].strip()
+                    self.fail(f"{name}:{line_no(text, m.start())}: «{m.group(0)}» — на «ты» к посетителю: {line}")
+
+    def test_owner_hints_are_skipped(self):
+        """Сам фильтр: «ты» в подсказках и плашке — не находка, в тексте документа — находка."""
+        sample = ("> Черновик. Покажи юристу.\n<!-- rkn-docs: нет бота — убери строку -->\n"
+                  "Текст {{проверь сам}} [спорно — реши с юристом].\n")
+        self.assertIsNone(TY_IMPERATIVE_RX.search(visitor_text(sample)))
+        self.assertIsNotNone(TY_PRONOUN_RX.search(visitor_text("Мы сохраним твои данные.")))
+        self.assertIsNotNone(TY_VERB_RX.search(visitor_text("Ты можешь отказаться.")))
+
+
+if __name__ == "__main__":
+    unittest.main()

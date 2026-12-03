@@ -164,6 +164,7 @@ BeRKN/
   knowledge/templates/   document templates with placeholders
   knowledge/             fines, data map, how to fix, ads, formats, sources of the laws
   scripts/rkn_scan.py    free check without AI
+  tests/                 automated tests of the script, templates and links — for BeRKN contributors
 ```
 
 ## What BeRKN doesn't do

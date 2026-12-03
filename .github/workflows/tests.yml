@@ -1,0 +1,33 @@
+# Автотесты BeRKN: скрипт rkn_scan.py на заготовках и локальном сайте 127.0.0.1, шаблоны документов, ссылки в .md.
+# Только стандартная библиотека Python: без pip, без секретов; сами тесты в интернет не ходят.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONIOENCODING: utf-8  # кириллица в сообщениях упавших тестов в консоли Windows
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Тесты
+        run: python -m unittest discover -s tests -v
