@@ -1,6 +1,6 @@
 # Источники норм
 
-> Открыты и сверены 02.12.2026. Первоисточник надёжнее обзора; где опора на обзор — так и сказано в пунктах.
+> Открыты и сверены 02.12.2026, дополнены 08.12.2026. Первоисточник надёжнее обзора; где опора на обзор — так и сказано в пунктах.
 > pd.rkn.gov.ru и pravo.gov.ru из нашей сети не открылись.
 
 ## Тексты законов и их перепечатки
@@ -13,6 +13,8 @@
 - 303-ФЗ от 08.08.2024 — каналы от 10 тыс. (РГ): https://rg.ru/documents/2024/08/15/document-o-svyazi.html
 - КоАП 13.11 (audit-it, ред. 01.10.2026): https://www.audit-it.ru/koap/13_11.html
 - КоАП 13.55 (audit-it, ред. 01.10.2026): https://www.audit-it.ru/koap/13_55.html
+- КоАП 13.56, рекомендации (legalacts, ред. 04.08.2026, открыт 08.12.2026): https://legalacts.ru/kodeks/KOAP-RF/razdel-ii/glava-13/statja-13.56/
+- 149-ФЗ, ст. 10.2-2 — рекомендательные технологии (Консультант, ред. 26.06.2026): https://www.consultant.ru/document/cons_doc_LAW_61798/2a69c627d62738291fe0a0fd4c1253385e730784/
 - КоАП 14.3: https://www.audit-it.ru/koap/14_3.html · https://legalacts.ru/kodeks/KOAP-RF/razdel-ii/glava-14/statja-14.3/
 - КоАП 14.8: https://www.audit-it.ru/koap/14_8.html
 - КоАП 14.33: https://legalacts.ru/kodeks/KOAP-RF/razdel-ii/glava-14/statja-14.33/
@@ -51,3 +53,22 @@
 - Законопроект о фейковых отзывах: https://faros.media/news/gosduma-nakrutka-otzyvov
 - Instagram, первое дело: https://zona.media/news/2025/10/28/omsk
 - FTC: https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers · https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking · индексация 2026 отменена: https://sanctionsnews.bakermckenzie.com/us-inflation-adjustment-for-federal-civil-monetary-penalties-nixed-for-2026
+
+## Добавлено 08.12.2026 (обзоры)
+
+- 243-ФЗ об ИИ, маркировка с 01.03.2027: https://ria.ru/20260708/gosduma-2103531705.html · https://habr.com/ru/companies/aspro/articles/1092038/
+- Мораторий ФАС на Telegram и YouTube кончается 31.12.2026: https://tvgram.ru/razvedka_ros/56906
+- Правила продажи товаров, ПП № 657 от 30.05.2026: https://garant.ru/products/ipo/prime/doc/414221687/
+- 546-ФЗ, ссылки на сертификаты в карточках: https://1ps.ru/blog/zakon/2026/kakimi-dolzhnyi-byit-kartochki-tovarov-s-1-sentyabrya-2026-goda-vse-ob-izmeneniyax-v-546-fz/
+- 152-ФЗ: последняя редакция — 26.07.2026, новее на 08.12.2026 не нашли: https://bazanpa.ru/fz-o-persdannyh/
+
+## Проекты — пока не закон (на 08.12.2026)
+
+Агент про них не пугает и в план не ставит; упоминает, только если человек спросил.
+
+- «Антифрод 3.0» (Минцифры, срок по обзорам — 01.03.2028): SMS-рассылки только через операторов связи, без
+  личных данных в тексте SMS. Трёхлетний архив входов с привязкой к телефону из проекта убрали:
+  https://www.securitylab.ru/news/576206.php · https://frankmedia.ru/292130
+- Платформа согласий на Госуслугах (проект ID 171465, с 01.03.2028, если примут): операторы передают сведения о
+  согласиях в ЕСИА: https://www.lidings.com/ru/media/legalupdates/%D1%81onsent/
+- Обязательная маркировка ИИ-контента — внесена в августе 2026, не принята: https://habr.com/ru/companies/aspro/articles/1092038/

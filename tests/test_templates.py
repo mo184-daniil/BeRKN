@@ -12,7 +12,8 @@ from _helpers import ROOT
 TEMPLATES = os.path.join(ROOT, "knowledge", "templates")
 README = os.path.join(TEMPLATES, "README.md")
 # Правило 11: документы для посетителей — на «вы» или безлично. Остальные — для владельца, им «ты» можно.
-VISITOR_DOCS = {"privacy-policy.md", "consent-pd.md", "consent-ads.md", "terms-offer.md", "refund-rules.md"}
+VISITOR_DOCS = {"privacy-policy.md", "consent-pd.md", "consent-ads.md", "terms-offer.md", "refund-rules.md",
+                "recommendation-rules.md"}
 OWNER_DOCS = {"leak-plan.md", "rkn-notice-fields.md"}
 
 MARKER_RX = re.compile(r"\*\*\[ЕСЛИ [^\[\]\n]+\]\*\*")

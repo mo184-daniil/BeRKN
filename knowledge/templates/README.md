@@ -12,6 +12,7 @@
 | [refund-rules.md](refund-rules.md) | О2, О3 | берёшь деньги |
 | [rkn-notice-fields.md](rkn-notice-fields.md) | Р9, З4, Т6 | перед подачей уведомлений в РКН |
 | [leak-plan.md](leak-plan.md) | У2 | всегда |
+| [recommendation-rules.md](recommendation-rules.md) | Р11 | подбираешь людям материалы или товары по их действиям |
 
 ## Правила
 

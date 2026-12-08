@@ -10,19 +10,20 @@ draft documents after your «ок» ("ok"), and then checks that everything is c
 
 > **Not legal advice.** BeRKN gathers facts and drafts. Show the documents to a lawyer before launch.
 > Disputed points are marked [спорно] (disputed), points not checked against the primary source — [не проверено]
-> (not verified). Laws and fines are as of 2 December 2026.
+> (not verified). Laws and fines are as of 2 December 2026, updated 8 December 2026.
 
 The kit is about Russian law, so its checklists and document templates are written in Russian.
 
 ## Why
 
-Some fines for sole proprietors and companies (Code of Administrative Offences, КоАП, as of 2 December 2026; the full
+Some fines for sole proprietors and companies (Code of Administrative Offences, КоАП, as of 8 December 2026; the full
 table is in [knowledge/fines.md](knowledge/fines.md)):
 
 | Violation | Article | Fine |
 |---|---|---|
 | Processing data without consent | 13.11 part 1 | sole proprietor 50–100 thousand ₽, company 150–300 thousand ₽ |
 | Sign-in via Google, Apple and other foreign services | 13.55 | company 500–700 thousand ₽ |
+| A personalized "For you" feed without published rules and a notice | 13.56 | company 500–700 thousand ₽ |
 | A database with Russians' data abroad | 13.11 part 8 | 1–6 million ₽ |
 | Not reporting a leak to RKN | 13.11 part 11 | 1–3 million ₽ |
 | A leak | 13.11 parts 12–15 | from 3 million ₽ up to a turnover-based fine |
