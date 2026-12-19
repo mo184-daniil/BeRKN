@@ -2,7 +2,8 @@
 """BeRKN · rkn_scan.py — бесплатная проверка проекта по закону РФ без ИИ и без токенов.
 
 Ищет в коде места, которые важны для закона о персональных данных, рекламе и входе на сайт:
-кнопки входа через Google / Apple / Telegram, счётчики, зарубежные базы и сервисы, вызовы ИИ-API,
+кнопки входа через Google / Apple / Telegram, счётчики, зарубежные базы и сервисы, формы и таблицы
+зарубежных сервисов (Google Forms, Google Таблицы, Notion, CRM), вызовы ИИ-API,
 заранее отмеченные галочки, формы без галочки согласия, страницы документов, рекламу и партнёрские ссылки,
 автоплатежи, криптовалюту, обещания дохода. Каждая находка — с ID пункта чек-листа BeRKN
 (knowledge/checklist/INDEX.md).
@@ -56,7 +57,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 USER_AGENT = f"BeRKN-scan/{VERSION}"
 
 SKIP_DIRS = {
@@ -200,6 +201,27 @@ RULES: list[dict] = [
      "re": r"unisender|sendsay|dashamail|notisend|smtp\.yandex\.ru|smtp\.mail\.ru|mailganer|sms\.ru|smsc\.ru"
            r"|smsaero|devino|exolve",
      "flags": re.IGNORECASE, "note": "Хорошо. Это обработчик по поручению — назови его в политике."},
+    # --- Данные клиентов в чужих формах, таблицах и CRM. Только адреса и вызовы: слова «Notion» и «Typeform» в
+    # тексте и ссылки на Google Документ — не находка. Airtable уже ловит З1.
+    {"id": "З8", "kind": "bad", "title": "Форма зарубежного сервиса (Google Forms, Typeform, Formspree …)",
+     "re": r"docs\.google\.com/forms|\bforms\.gle/|\btypeform\.com/to/|embed\.typeform\.com|@typeform/embed"
+           r"|\btally\.so/(?:r|embed|forms|widgets)\b|\bjotform\.com/(?:jsform|form|\d)|hsforms\.(?:net|com)"
+           r"|forms\.office\.com|forms\.cloud\.microsoft|formspree\.io|getform\.io|formsubmit\.co"
+           r"|web3forms\.com",
+     "flags": re.IGNORECASE,
+     "note": "Ответы людей сразу пишутся на зарубежный сервер. Есть имя, телефон или почта россиян — это как база за "
+             "рубежом (ч. 5 ст. 18). Анонимный опрос без таких полей — не нарушение. Замена: своя форма или "
+             "российский сервис форм."},
+    {"id": "З8", "kind": "review", "title": "Зарубежная таблица, диск или CRM (Google Таблицы, Notion, HubSpot …)",
+     "re": r"sheets\.googleapis\.com|docs\.google\.com/spreadsheets|googleapis\.com/auth/(?:spreadsheets|drive)"
+           r"|googleapis\.com/(?:upload/)?drive/|\bgoogle\.(?:sheets|drive)\(|@googleapis/(?:sheets|drive)\b"
+           r"|\bbuild\(\s*['\"](?:sheets|drive)['\"]|\bgspread\b|\bpygsheets\b|\bgoogle-spreadsheet\b"
+           r"|script\.google\.com/macros|api\.notion\.com|@notionhq/client|\bnotion_client\b"
+           r"|api\.hubapi\.com|@hubspot/api-client|api\.pipedrive\.com|\bjsforce\b|\.my\.salesforce\.com"
+           r"|zohoapis\.com|api\.trello\.com|hooks\.zapier\.com|hook\.(?:eu|us)\d\.make\.com",
+     "flags": re.IGNORECASE,
+     "note": "Что туда уходит? Имена, телефоны, почты клиентов — данные россиян за рубежом (З8) [спорно: считать ли "
+             "один файл базой]. Только цены, тексты сайта или твои цифры — передавать нечего."},
     # --- ИИ
     {"id": "ИИ1", "kind": "review", "title": "Вызов зарубежного ИИ-API",
      "re": r"api\.openai\.com|from openai import|import openai\b|require\(\s*['\"]openai['\"]\s*\)|from ['\"]openai['\"]"
@@ -1130,13 +1152,15 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
         time.sleep(0.3)
         body = site.http(u, limit=3_000_000).get("body", "")
         for rule in RULES:
-            if rule["id"] in {"Р7", "З6", "В1", "В3"} and rule["title"] not in seen:
+            if rule["id"] in {"Р7", "З6", "З8", "В1", "В3"} and rule["title"] not in seen:
                 m = rule["rx"].search(body)
                 if m:
                     seen.add(rule["title"])
                     login = rule["id"] in {"В1", "В3"}
                     extra = (" Найден в JS-файле главной: код входа есть в сборке; показывается ли кнопка на этом "
                              "домене — смотри страницу входа." if login else
+                             " Найден в JS-файле главной: на какой странице это работает — смотри сайт."
+                             if rule["id"] == "З8" else
                              " Найден в JS-файле главной: код грузится в браузер; до «Принять» ли — смотри "
                              "DevTools → Network.")
                     out.append({"id": rule["id"], "kind": "review" if login else rule["kind"],
@@ -1149,7 +1173,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
             f = login_on_page(rule, html, base + "/")
             if f:
                 out.append(f)
-        elif rule["id"] in {"Р7", "З6", "Р8", "РК5", "РК6"}:
+        elif rule["id"] in {"Р7", "З6", "З8", "Р8", "РК5", "РК6"}:
             m = rule["rx"].search(html)
             if m:
                 note = rule["note"]
@@ -1241,6 +1265,11 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
                 f = login_on_page(rule, body, u)
                 if f:
                     out.append(f)
+            elif rule["id"] == "З8" and "html" in r["type"].lower():
+                m = rule["rx"].search(body)
+                if m:
+                    out.append({"id": "З8", "kind": rule["kind"], "title": rule["title"], "where": u,
+                                "snippet": mask(body[max(0, m.start() - 40): m.end() + 40]), "note": rule["note"]})
     if site.gave_up:
         out.append({"id": "—", "kind": "review", "title": "Сайт отвечал слишком медленно: часть адресов не проверена",
                     "where": base, "snippet": "трижды подряд нет ответа за 10 с",
@@ -1320,7 +1349,8 @@ def to_markdown(root: str | None, urls: list[str], findings: list[dict], stats: 
         lines.append("")
     lines += ["## Что скрипт не проверяет", "",
               "Тексты документов, цели и сроки, основания обработки, уведомления в РКН, домен, реальные запросы "
-              "счётчиков до согласия (смотри DevTools), что именно уходит в ИИ-API, содержимое страниц, которые "
+              "счётчиков до согласия (смотри DevTools), что именно уходит в ИИ-API, таблицы и CRM с клиентами, про "
+              "которые в коде ни слова (З8 — ответь сам), содержимое страниц, которые "
               "собирает JavaScript или код сервера. Это — этап аудита."]
     return "\n".join(lines) + "\n"
 

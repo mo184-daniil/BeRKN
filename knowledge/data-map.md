@@ -32,6 +32,8 @@
    - bash: `grep -rhoE "https?://[a-zA-Z0-9._/-]+" --include=*.{ts,tsx,js,jsx,mjs,py,go,rb,php} --exclude-dir={node_modules,.next,dist,build,.git} . | sort -u`
    - PowerShell: `Get-ChildItem -Recurse -File -Include *.ts,*.tsx,*.js,*.jsx,*.mjs,*.py,*.go,*.rb,*.php | Where-Object { $_.FullName -notmatch '\\(node_modules|\.next|dist|build|\.git)\\' } | Select-String -Pattern 'https?://[a-zA-Z0-9._/-]+' -AllMatches | ForEach-Object { $_.Matches.Value } | Sort-Object -Unique`
 7. **Письма и уведомления** — что уходит клиенту и через какой сервис.
+8. **Вне кода** — таблицы, диск, формы, Notion, CRM, выгрузки бухгалтеру и для рассылки. Из кода не видно: вопрос
+   человеку из [З8](checklist/5-abroad.md). Каждый файл — своя строка карты; сам файл не открывай и строк не проси.
 
 Файлы `.env` и ключи не открываются. Провайдера видно по именам переменных и адресам в конфиге — без значений.
 

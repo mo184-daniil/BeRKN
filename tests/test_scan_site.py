@@ -222,5 +222,33 @@ class SpaAndSlowOnly(unittest.TestCase):
         self.assertIn("не ответили (не «нет»): /terms", none[0].snippet)
 
 
+FORM_HOME = """<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Цветы</title></head><body>
+<p>Букеты с доставкой. Текст главной страницы, чтобы она не выглядела пустой заготовкой SPA.</p>
+<script src="/app.js"></script></body></html>"""
+FORM_JS = 'fetch("https://formspree.io/f/demo",{method:"POST",body:d})'
+CONTACTS = """<!doctype html><html lang="ru"><body>
+<iframe src="https://docs.google.com/forms/d/e/demo/viewform?embedded=true"></iframe></body></html>"""
+
+
+class ForeignForms(unittest.TestCase):
+    """З8 на сайте: форма в JS-файле главной и на странице из --page."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = site({"/": {"body": FORM_HOME}, "/app.js": {"body": FORM_JS, "type": "application/javascript"},
+                        "/contacts": {"body": CONTACTS}})
+        cls.U = url(cls.srv)
+        cls.s = run_main("--url", cls.U, "--page", "/contacts")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.srv.shutdown()
+        cls.srv.server_close()
+
+    def test_form_in_bundle_and_on_page(self):
+        self.assertEqual(self.s.wheres(fid="З8", mark="✗"), {self.U + "/app.js", self.U + "/contacts"})
+        self.assertEqual(self.s.find(fid="З8", mark="!"), [])
+
+
 if __name__ == "__main__":
     unittest.main()

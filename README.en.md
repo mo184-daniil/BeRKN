@@ -10,7 +10,7 @@ draft documents after your «ок» ("ok"), and then checks that everything is c
 
 > **Not legal advice.** BeRKN gathers facts and drafts. Show the documents to a lawyer before launch.
 > Disputed points are marked [спорно] (disputed), points not checked against the primary source — [не проверено]
-> (not verified). Laws and fines are as of 2 December 2026, updated 8 December 2026.
+> (not verified). Laws and fines are as of 2 December 2026, updated 8 and 19 December 2026.
 
 The kit is about Russian law, so its checklists and document templates are written in Russian.
 

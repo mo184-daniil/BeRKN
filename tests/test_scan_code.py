@@ -155,6 +155,31 @@ class Abroad(unittest.TestCase):
         self.assertIn("секретных файлов пропущено (не открывались): 1", self.s.md)
 
 
+class OutsideCode(unittest.TestCase):
+    """З8: форма зарубежного сервиса — ✗; таблица, диск или CRM — «!»; названия в тексте и Google Документ — нет."""
+
+    FORM, TABLE = "Форма зарубежного сервиса", "Зарубежная таблица, диск или CRM"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.s = scan_fixture("outside_code")
+
+    def test_foreign_forms_are_bad(self):
+        self.assertEqual(self.s.wheres(fid="З8", mark="✗", title=self.FORM),
+                         {line_of("outside_code", "index.html", "docs.google.com/forms"),
+                          line_of("outside_code", "index.html", "formspree.io")})
+
+    def test_tables_and_crm_are_review(self):
+        self.assertEqual(self.s.wheres(fid="З8", mark="!", title=self.TABLE),
+                         {line_of("outside_code", "leads.js", "auth/spreadsheets"),
+                          line_of("outside_code", "leads.js", "google.sheets("),
+                          line_of("outside_code", "crm.py", "import gspread"),
+                          line_of("outside_code", "crm.py", "api.hubapi.com")})  # строка-комментарий про Zapier — нет
+
+    def test_names_docs_and_maps_are_not_findings(self):
+        self.assertEqual(self.s.find(fid="З8", where="clean.html"), [])
+
+
 class DocPages(unittest.TestCase):
     """Страницы документов по русским адресам: /konfidencialnost, /soglasie, /oferta."""
 

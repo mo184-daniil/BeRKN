@@ -62,6 +62,15 @@
 - 546-ФЗ, ссылки на сертификаты в карточках: https://1ps.ru/blog/zakon/2026/kakimi-dolzhnyi-byit-kartochki-tovarov-s-1-sentyabrya-2026-goda-vse-ob-izmeneniyax-v-546-fz/
 - 152-ФЗ: последняя редакция — 26.07.2026, новее на 08.12.2026 не нашли: https://bazanpa.ru/fz-o-persdannyh/
 
+## Добавлено 19.12.2026 (З8, Р6)
+
+- 152-ФЗ, ст. 6, 10.1, 18 (ред. 26.07.2026): https://legalacts.ru/doc/152_FZ-o-personalnyh-dannyh/glava-2/statja-6/ · https://legalacts.ru/doc/152_FZ-o-personalnyh-dannyh/glava-2/statja-10.1/ · https://legalacts.ru/doc/152_FZ-o-personalnyh-dannyh/glava-4/statja-18/
+- 519-ФЗ от 30.12.2020 — «общедоступные» данные больше не основание: https://pravo.ppt.ru/fz/519-fz-244180
+- 38-ФЗ, ст. 18 (ред. 04.08.2026): https://legalacts.ru/doc/federalnyi-zakon-ot-13032006-n-38-fz-o/glava-2/statja-18/
+- РКН о Google Forms, семинар «Гаранта» 05.11.2026 (пересказ СМИ): https://www.anti-malware.ru/news/2026-11-06-111332/51962
+- Таблица как «база данных», позиции РКН и Минкомсвязи (обзор, 19.04.2019): https://www.advgazeta.ru/ag-expert/advices/kak-operatoru-ispolnit-obyazannost-po-razmeshcheniyu-baz-s-personalnymi-dannymi-na-territorii-rf/
+- Холодные письма компаниям, решения УФАС (обзор, 08.10.2026): https://www.advgazeta.ru/mneniya/ne-zvonit-ne-pisat/
+
 ## Проекты — пока не закон (на 08.12.2026)
 
 Агент про них не пугает и в план не ставит; упоминает, только если человек спросил.
