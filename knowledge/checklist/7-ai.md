@@ -1,44 +1,53 @@
-# ИИ · Персональные данные и ИИ-сервисы
+# ИИ · Personal data and AI services
 
-> Автоматизация отправляет данные клиентов в ChatGPT, Claude, Gemini — частая история у вайбкод-сервисов.
-> Имя, почта, телефон, переписка, документы, фото с лицом, голос, ушедшие в зарубежный API, — это трансграничная
-> передача (п. 11 ст. 3 и ст. 12 152-ФЗ). Нормы на 02.12.2026. Не юридическая консультация.
+> Automation sends customer data to ChatGPT, Claude, Gemini — a common story in vibe-coded services.
+> Name, email, phone, correspondence, documents, photos with a face, voice that went to a foreign API — this is
+> cross-border transfer («трансграничная передача») (п. 11 ст. 3 and ст. 12 152-ФЗ). Laws as of 02.12.2026. Not legal
+> advice.
 
-### ИИ1 · Все вызовы ИИ-API найдены · критично
-- **Что.** Список вызовов OpenAI, Anthropic, Google, Mistral, OpenRouter и др. По каждому: какие поля уходят (весь
-  текст, файл, только заголовки), есть ли в запросе ID пользователя, история, метаданные; есть ли прокси или релей
-  (ещё один получатель).
-- **Как проверить.** Скрипт (`ИИ1`) находит библиотеки и адреса. Агент идёт от вызова назад по коду: откуда берётся
-  текст запроса.
+### ИИ1 · All AI API calls found · critical
+- **What.** A list of calls to OpenAI, Anthropic, Google, Mistral, OpenRouter, etc. For each: which fields go out (the
+  whole text, a file, only titles), whether the request has the user ID, history, metadata; whether there is a proxy or
+  relay (one more recipient).
+- **How to check.** The script (`ИИ1`) finds libraries and addresses. The agent goes back through the code from the
+  call: where the request text comes from.
 
-### ИИ2 · В зарубежный ИИ не уходят персональные данные · критично
-- **Что.** Лучший вариант — не отправлять ПД вовсе: без ID пользователя, без метаданных, без истории, если она не нужна.
-  Оформить OpenAI или Anthropic как обработчика по поручению (ч. 3 ст. 6) почти невозможно: их стандартные условия не
-  дают обязательного содержания поручения. Поэтому честный совет — не отправляй ПД.
-- **Как проверить.** Агент: в запросе нет имени, почты, телефона, адреса, номеров документов.
-- **Как исправить.** rkn-fixer: убрать лишние поля из запроса.
+### ИИ2 · No personal data goes to a foreign AI · critical
+- **What.** The best option is not to send personal data («ПД») at all: no user ID, no metadata, no history if it is
+  not needed. Formalising OpenAI or Anthropic as a processor under an assignment («обработчик по поручению») (ч. 3
+  ст. 6) is almost impossible: their standard terms do not give the mandatory content of an assignment. So the honest
+  advice is: do not send personal data.
+- **How to check.** Agent: the request has no name, email, phone, address, document numbers.
+- **How to fix.** rkn-fixer: remove unnecessary fields from the request.
 
-### ИИ3 · Обезличивание перед отправкой · важно
-- **Что.** Если без текста пользователя никак: код заменяет имя, почту, телефон, адрес, номера документов на метки
-  (`[ИМЯ_1]`, `[ТЕЛ_1]`). Таблица соответствия остаётся в твоей базе в РФ, ответ модели собирается обратно у тебя.
-- **Проверь фильтр.** Обычно фильтры ловят телефоны и паспорта, но пропускают **ФИО** и адреса. Можно ли его обойти.
-- **[спорно]** Для оператора, у которого есть таблица соответствия, замаскированные данные остаются ПД. Обезличивание
-  снижает риск, но не обнуляет его.
-- **Как исправить.** rkn-fixer по [../fix-patterns.md](../fix-patterns.md#anonymization-before-ai).
+### ИИ3 · Depersonalisation before sending · important
+- **What.** If there is no way around the user's text: the code replaces name, email, phone, address, document numbers
+  with labels (`[ИМЯ_1]`, `[ТЕЛ_1]`). The mapping table stays in your database in Russia, the model's answer is put
+  back together on your side.
+- **Check the filter.** Filters usually catch phones and passports but miss **full names** («ФИО») and addresses.
+  Whether it can be bypassed.
+- **[спорно]** For an operator («оператор») that has the mapping table, masked data remain personal data («ПД»).
+  Depersonalisation («обезличивание») lowers the risk but does not reduce it to zero.
+- **How to fix.** rkn-fixer following [../fix-patterns.md](../fix-patterns.md#anonymization-before-ai).
 
-### ИИ4 · Российская модель · желательно
-- **Что.** YandexGPT, GigaChat и т. п., если в договоре сказано, что данные обрабатываются в РФ. Трансграничной
-  передачи нет, но провайдер обрабатывает данные по твоему поручению (ч. 3 ст. 6) — это должно быть в политике.
+### ИИ4 · Russian model · nice to have
+- **What.** YandexGPT, GigaChat, etc., if the contract says that the data is processed in Russia. There is no
+  cross-border transfer («трансграничная передача»), but the provider processes data under your assignment
+  («поручение») (ч. 3 ст. 6) — this must be in the policy.
 
-### ИИ5 · Если передача всё же есть — всё сразу · критично
-- Основание: согласие человека или договор с ним; в политике названы получатель и страна.
-- Уведомление о трансграничной передаче — до начала; для США (нет в перечне Приказа РКН № 253) — ждать 10 рабочих
-  дней после подачи (пункт [З4](5-abroad.md#з4--notification-of-cross-border-transfer--critical)).
-- Первичная запись данных — всё равно в базу в РФ. За рубеж уходит только нужное для запроса.
-- Хранение и обучение на твоих данных — проверь в условиях провайдера и выключи, где можно. Это гигиена, а не норма
-  закона РФ; тарифы провайдеров здесь не сверялись.
+### ИИ5 · If there is a transfer after all — everything at once · critical
+- Legal basis («основание»): the person's consent or a contract with them; the policy names the recipient and the
+  country.
+- Notification of cross-border transfer («уведомление о трансграничной передаче») — before it starts; for the USA (not
+  on the list in РКН order («Приказ РКН») № 253) — wait 10 working days after filing (item
+  [З4](5-abroad.md#з4--notification-of-cross-border-transfer--critical)).
+- Primary recording of the data («первичная запись») — still into a database in Russia. Only what the request needs
+  goes abroad.
+- Storage and training on your data — check in the provider's terms and turn it off where possible. This is hygiene,
+  not a requirement of Russian law; the providers' pricing plans were not checked here.
 
-**Маркировка ИИ-контента — не про тебя.** Закон об ИИ (243-ФЗ от 26.07.2026, ст. 9 — с 01.03.2027) обязывает дать
-пользователям кнопку «создано ИИ» только крупные соцсети (по обзорам — от 500 тыс. пользователей в сутки) и
-разработчиков моделей. Обычному сайту и автору ставить пометку закон не велит, отдельного штрафа нет. Проект
-обязательной маркировки внесён в Госдуму в августе 2026 и не принят **[не проверено: по обзорам]**.
+**AI content labelling («маркировка») — not about you.** The AI law (243-ФЗ of 26.07.2026, ст. 9 — from 01.03.2027)
+obliges only large social networks (per reviews — from 500 тыс. users a day) and model developers to give users a
+«создано ИИ» ("created by AI") button. The law does not tell an ordinary site or author to put a label, and there is no
+separate fine. A bill on mandatory labelling was introduced to the Госдума in August 2026 and has not been adopted
+**[не проверено: по обзорам]**.
