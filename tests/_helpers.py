@@ -1,4 +1,4 @@
-"""Общее для тестов BeRKN: пути, запуск rkn_scan.py и разбор его Markdown-вывода (--out)."""
+"""Shared test code for BeRKN: paths, running rkn_scan.py and parsing its Markdown output (--out)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import sys
 import tempfile
 from dataclasses import dataclass
 
-sys.dont_write_bytecode = True  # не оставлять scripts/__pycache__ в репозитории
-for _stream in (sys.stdout, sys.stderr):  # кириллица в выводе unittest — UTF-8, как у самого скрипта
+sys.dont_write_bytecode = True  # do not leave scripts/__pycache__ in the repository
+for _stream in (sys.stdout, sys.stderr):  # Cyrillic in unittest output is UTF-8, same as the script itself
     try:
         _stream.reconfigure(encoding="utf-8", errors="backslashreplace")  # type: ignore[attr-defined]
     except Exception:  # noqa: BLE001
@@ -24,7 +24,7 @@ FIXTURES = os.path.join(TESTS, "fixtures")
 if os.path.join(ROOT, "scripts") not in sys.path:
     sys.path.insert(0, os.path.join(ROOT, "scripts"))
 
-import rkn_scan  # noqa: E402  (после sys.path)
+import rkn_scan  # noqa: E402  (after sys.path)
 
 MARK = rkn_scan.KIND_MARK  # bad → ✗, review → !, info → i
 
@@ -42,14 +42,14 @@ class Finding:
 class Scan:
     md: str
     findings: list[Finding]
-    summary: dict[tuple[str, str, str], int]  # (ID, знак, что) → мест, из таблицы «Сводка»
+    summary: dict[tuple[str, str, str], int]  # (ID, mark, what) → places, from the «Сводка» table
     stdout: str
     stderr: str
     code: int
 
     def find(self, fid: str | None = None, mark: str | None = None, title: str | None = None,
              where: str | None = None) -> list[Finding]:
-        """Находки по ID, знаку, части заголовка и началу «где» (файл или адрес)."""
+        """Findings by ID, mark, part of the title and start of «where» (file or address)."""
         return [f for f in self.findings
                 if (fid is None or f.id == fid) and (mark is None or f.mark == mark)
                 and (title is None or title in f.title) and (where is None or f.where.startswith(where))]
@@ -86,7 +86,7 @@ def parse_md(md: str) -> tuple[list[Finding], dict[tuple[str, str, str], int]]:
 
 
 def run_cli(*args: str, timeout: int = 120) -> Scan:
-    """rkn_scan.py отдельным процессом, результат — из файла --out (Markdown)."""
+    """Run rkn_scan.py as a separate process; the result is read from the --out file (Markdown)."""
     with tempfile.TemporaryDirectory() as tmp:
         out = os.path.join(tmp, "scan.md")
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
@@ -108,7 +108,7 @@ def scan_fixture(name: str, *args: str) -> Scan:
 
 
 def line_of(fixture: str, rel: str, needle: str) -> str:
-    """«файл:строка» первой строки файла заготовки, где есть needle — чтобы не держать номера строк в тестах."""
+    """«file:line» of the first line of the fixture file that contains needle, so tests do not hold line numbers."""
     with open(os.path.join(FIXTURES, fixture, *rel.split("/")), encoding="utf-8") as fh:
         for n, line in enumerate(fh, 1):
             if needle in line:
