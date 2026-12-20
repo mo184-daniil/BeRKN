@@ -1,111 +1,111 @@
-# Штрафы на 02.12.2026
+# Fines as of 02.12.2026
 
-> Суммы — по тексту КоАП в редакции от 01.10.2026 (перепечатка на audit-it.ru, сверено 02.12.2026), 38-ФЗ и КоАП
-> по legalacts.ru (ред. 04.08.2026). С 30.05.2025 действуют поправки 420-ФЗ от 30.11.2024 — штрафы выросли в разы.
-> Не юридическая консультация. Источники — [law-sources.md](law-sources.md).
+> Amounts — per the КоАП text as amended on 01.10.2026 (reprint on audit-it.ru, checked 02.12.2026), 38-ФЗ and КоАП
+> per legalacts.ru (as amended 04.08.2026). Since 30.05.2025 the amendments of 420-ФЗ of 30.11.2024 apply — fines grew many times over.
+> Not legal advice. Sources — [law-sources.md](law-sources.md).
 
-**Кто ты по КоАП.**
-- **ИП** отвечает как должностное лицо, если в статье не сказано иное (примечание к ст. 2.4 КоАП). По ч. 1.1 и
-  8–18 ст. 13.11 ИП прямо приравнен к юрлицу (примечание 1 к ст. 13.11); по ч. 3 и ч. 2.1 у ИП своя сумма.
-- **Самозанятый без ИП** обычно отвечает как гражданин **[спорно]**: отдельной категории для плательщиков НПД в КоАП
-  нет, а примечание к ст. 2.4 говорит о «лицах, осуществляющих предпринимательскую деятельность без образования
-  юрлица». Сверь с юристом.
+**Who you are under the КоАП.**
+- A **sole proprietor** («ИП») is liable as an official («должностное лицо») unless the article says otherwise (note to art. 2.4 КоАП). Under parts 1.1 and
+  8–18 of art. 13.11 an ИП is directly equated to a legal entity (note 1 to art. 13.11); under part 3 and part 2.1 an ИП has its own amount.
+- A **self-employed person without ИП** is usually liable as an individual **[спорно]**: the КоАП has no separate category
+  for НПД payers, and the note to art. 2.4 speaks of "persons carrying out business activity without forming a
+  legal entity". Check with a lawyer.
 
-## Персональные данные — КоАП 13.11
+## Personal data — КоАП 13.11
 
-| Нарушение | Часть | Гражданин | Должностное лицо | ИП | Юрлицо |
+| Violation | Part | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|---|
-| Обработка без основания или не по цели (в том числе без нужного согласия — обычная галочка) | ч. 1 | 10–15 тыс. | 50–100 тыс. | как должн. лицо | 150–300 тыс. |
-| То же повторно | ч. 1.1 | 15–30 тыс. | 100–200 тыс. | как юрлицо | 300–500 тыс. |
-| Без **письменного** согласия там, где оно обязательно (спецкатегории, биометрия), или согласие без нужных сведений | ч. 2 | 10–15 тыс. | 100–300 тыс. | как должн. лицо | 300–700 тыс. |
-| То же повторно | ч. 2.1 | 15–30 тыс. | 300–500 тыс. | 500 тыс. – 1 млн | 1–1,5 млн |
-| Политика не опубликована | ч. 3 | 1,5–3 тыс. | 6–12 тыс. | 10–20 тыс. | 30–60 тыс. |
-| База с данными россиян не в РФ | ч. 8 | 30–50 тыс. | 100–200 тыс. | как юрлицо | 1–6 млн |
-| То же повторно | ч. 9 | 50–100 тыс. | 500–800 тыс. | как юрлицо | 6–18 млн |
-| Не подано (или поздно) уведомление в РКН об обработке | ч. 10 | 5–10 тыс. | 30–50 тыс. | как юрлицо | 100–300 тыс. |
-| Не сообщил в РКН об утечке | ч. 11 | 50–100 тыс. | 400–800 тыс. | как юрлицо | 1–3 млн |
-| Утечка: 1 000–10 000 человек или 10–100 тыс. идентификаторов | ч. 12 | 100–200 тыс. | 200–400 тыс. | как юрлицо | 3–5 млн |
-| Утечка: 10–100 тыс. человек или 100 тыс. – 1 млн идентификаторов | ч. 13 | 200–300 тыс. | 300–500 тыс. | как юрлицо | 5–10 млн |
-| Утечка: больше 100 тыс. человек или больше 1 млн идентификаторов | ч. 14 | 300–400 тыс. | 400–600 тыс. | как юрлицо | 10–15 млн |
-| Повторная утечка (ч. 12–14) | ч. 15 | 400–600 тыс. | 800 тыс. – 1,2 млн | как юрлицо | 1–3% выручки, не менее 20 и не более 500 млн |
-| Утечка спецкатегорий ПД | ч. 16 | 300–400 тыс. | 1–1,3 млн | как юрлицо | 10–15 млн |
-| Утечка биометрии | ч. 17 | 400–500 тыс. | 1,3–1,5 млн | как юрлицо | 15–20 млн |
-| Повторно по ч. 16–17 | ч. 18 | 500–800 тыс. | 1,5–2 млн | как юрлицо | 1–3% выручки, не менее 25 и не более 500 млн |
+| Processing without a basis or not for the stated purpose (including without the needed consent — an ordinary checkbox) | ч. 1 | 10–15 тыс. | 50–100 тыс. | as official | 150–300 тыс. |
+| The same, repeated | ч. 1.1 | 15–30 тыс. | 100–200 тыс. | as legal entity | 300–500 тыс. |
+| Without **written** consent where it is mandatory (special categories, biometrics), or consent without the required information | ч. 2 | 10–15 тыс. | 100–300 тыс. | as official | 300–700 тыс. |
+| The same, repeated | ч. 2.1 | 15–30 тыс. | 300–500 тыс. | 500 тыс. – 1 млн | 1–1,5 млн |
+| Policy not published | ч. 3 | 1,5–3 тыс. | 6–12 тыс. | 10–20 тыс. | 30–60 тыс. |
+| Database with Russians' data not in Russia | ч. 8 | 30–50 тыс. | 100–200 тыс. | as legal entity | 1–6 млн |
+| The same, repeated | ч. 9 | 50–100 тыс. | 500–800 тыс. | as legal entity | 6–18 млн |
+| Notification to РКН about processing not filed (or filed late) | ч. 10 | 5–10 тыс. | 30–50 тыс. | as legal entity | 100–300 тыс. |
+| Did not report a leak to РКН | ч. 11 | 50–100 тыс. | 400–800 тыс. | as legal entity | 1–3 млн |
+| Leak: 1 000–10 000 people or 10–100 тыс. identifiers | ч. 12 | 100–200 тыс. | 200–400 тыс. | as legal entity | 3–5 млн |
+| Leak: 10–100 тыс. people or 100 тыс. – 1 млн identifiers | ч. 13 | 200–300 тыс. | 300–500 тыс. | as legal entity | 5–10 млн |
+| Leak: more than 100 тыс. people or more than 1 млн identifiers | ч. 14 | 300–400 тыс. | 400–600 тыс. | as legal entity | 10–15 млн |
+| Repeated leak (ч. 12–14) | ч. 15 | 400–600 тыс. | 800 тыс. – 1,2 млн | as legal entity | 1–3% of revenue, not less than 20 and not more than 500 млн |
+| Leak of special-category personal data | ч. 16 | 300–400 тыс. | 1–1,3 млн | as legal entity | 10–15 млн |
+| Leak of biometrics | ч. 17 | 400–500 тыс. | 1,3–1,5 млн | as legal entity | 15–20 млн |
+| Repeated under ч. 16–17 | ч. 18 | 500–800 тыс. | 1,5–2 млн | as legal entity | 1–3% of revenue, not less than 25 and not more than 500 млн |
 
-Все суммы — в рублях. «Идентификатор» — уникальное обозначение сведений о человеке в системе оператора
-(примечание 4 к ст. 13.11): `user_id` бота тоже считается.
+All amounts are in rubles. An "identifier" is a unique designation of information about a person in the operator's system
+(note 4 to art. 13.11): a bot's `user_id` counts too.
 
-### Трансграничная передача
+### Cross-border transfer
 
-**Отдельной части за трансграничную передачу (ст. 12 152-ФЗ) в ст. 13.11 нет** — ни в ч. 1–18, ни в примечаниях
-(КоАП в ред. от 04.08.2026 по Консультанту и Гаранту, сверено 03.12.2026). 265-ФЗ от 26.07.2026 поменял ст. 12
-152-ФЗ (перечень стран), а не КоАП. Как такие дела квалифицируют:
+**There is no separate part for cross-border transfer (art. 12 of 152-ФЗ) in art. 13.11** — neither in parts 1–18 nor in the notes
+(КоАП as amended 04.08.2026 per Консультант and Гарант, checked 03.12.2026). 265-ФЗ of 26.07.2026 changed art. 12
+of 152-ФЗ (the list of countries), not the КоАП. How such cases are qualified:
 
-| Ситуация | Часть | Гражданин | Должностное лицо | ИП | Юрлицо |
+| Situation | Part | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|---|
-| Не подано уведомление о трансграничной передаче (ч. 3 ст. 12) **[спорно]** | ч. 10 | 5–10 тыс. | 30–50 тыс. | как юрлицо | 100–300 тыс. |
-| Передача без законного основания или вопреки запрету РКН **[спорно]** | ч. 1 | 10–15 тыс. | 50–100 тыс. | как должн. лицо | 150–300 тыс. |
+| Notification about cross-border transfer not filed (part 3 art. 12) **[спорно]** | ч. 10 | 5–10 тыс. | 30–50 тыс. | as legal entity | 100–300 тыс. |
+| Transfer without a legal basis or against an РКН ban **[спорно]** | ч. 1 | 10–15 тыс. | 50–100 тыс. | as official | 150–300 тыс. |
 
-- **Почему ч. 10 [спорно].** Её текст — про уведомление «о намерении осуществлять обработку», а уведомление о
-  трансграничной передаче по ч. 3 ст. 12 подаётся отдельно. В пересказах есть дело А07-27941/2025 (АС Республики
-  Башкортостан, 08.09.2025): данные детей отправили в Великобританию без уведомления — квалифицировали по ч. 10,
-  штраф заменили предупреждением (ст. 4.1.1 КоАП) **[не проверено: сам судебный акт не открыт]**.
-- **Почему ч. 1 [спорно].** Так предлагают обзоры юрфирм; судебного акта не найдено.
-- Часть обзоров называет ещё ст. 19.7 (не представил сведения): юрлицо 3–5 тыс. ₽ — практики не найдено.
-- **Не путать** с ч. 8–9: миллионы рублей за «данные за границей» — это база с данными россиян не в РФ
-  (локализация), а не передача.
-- Источники: КоАП 13.11 — https://www.consultant.ru/document/cons_doc_LAW_34661/1f421640c6775ff67079ebde06a7d2f6d17b96db/ ;
-  152-ФЗ ст. 12 — https://base.garant.ru/12148567/b6e02e45ca70d110df0019b9fe339c70/ ; 265-ФЗ —
-  https://sozd.duma.gov.ru/bill/951518-8 . Разъяснений РКН на 03.12.2026 не проверено.
+- **Why ч. 10 is [спорно].** Its text is about notification "of the intention to carry out processing", while the notification about
+  cross-border transfer under part 3 art. 12 is filed separately. In retellings there is case А07-27941/2025 (АС Республики
+  Башкортостан, 08.09.2025): children's data was sent to the United Kingdom without notification — qualified under ч. 10,
+  the fine was replaced with a warning (art. 4.1.1 КоАП) **[не проверено: the court act itself was not opened]**.
+- **Why ч. 1 is [спорно].** This is what law-firm reviews suggest; no court act was found.
+- Some reviews also name art. 19.7 (failure to provide information): legal entity 3–5 тыс. ₽ — no practice found.
+- **Do not confuse** with ч. 8–9: millions of rubles for "data abroad" is a database with Russians' data not in Russia
+  (localization), not a transfer.
+- Sources: КоАП 13.11 — https://www.consultant.ru/document/cons_doc_LAW_34661/1f421640c6775ff67079ebde06a7d2f6d17b96db/ ;
+  152-ФЗ art. 12 — https://base.garant.ru/12148567/b6e02e45ca70d110df0019b9fe339c70/ ; 265-ФЗ —
+  https://sozd.duma.gov.ru/bill/951518-8 . РКН clarifications as of 03.12.2026 not checked.
 
-## Вход — КоАП 13.55 (с 07.07.2026, 199-ФЗ от 26.06.2026)
+## Login — КоАП 13.55 (from 07.07.2026, 199-ФЗ of 26.06.2026)
 
-| Нарушение | Гражданин | Должностное лицо | ИП | Юрлицо |
+| Violation | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|
-| Авторизация пользователей из РФ не теми способами (Google, Apple, иностранная почта и т. п.) | 10–20 тыс. | 30–50 тыс. | 30–50 тыс. как должн. лицо **[спорно: в части обзоров — 10–20 тыс.]** | 500–700 тыс. |
+| Authorization of users from Russia by the wrong methods (Google, Apple, foreign email, etc.) | 10–20 тыс. | 30–50 тыс. | 30–50 тыс. as official **[спорно: some reviews say 10–20 тыс.]** | 500–700 тыс. |
 
-Отдельной части о повторе в ст. 13.55 (ред. 01.10.2026) нет. «До 1,4 млн ₽ повторно» из обзоров относится к
-ст. 13.56 ч. 4 — сверено по тексту КоАП 08.12.2026 (таблица ниже).
+Art. 13.55 (as amended 01.10.2026) has no separate part for repetition. The "up to 1,4 млн ₽ for a repeat" from reviews belongs to
+art. 13.56 part 4 — checked against the КоАП text on 08.12.2026 (table below).
 
-## Рекомендации по действиям пользователя — КоАП 13.56 (с 07.07.2026, 199-ФЗ)
+## Recommendations based on user actions — КоАП 13.56 (from 07.07.2026, 199-ФЗ)
 
-Текст КоАП в ред. 04.08.2026, сверен 08.12.2026. Пункт [Р11](checklist/1-registration.md#р11--рекомендации-по-действиям-пользователя--критично).
+КоАП text as amended 04.08.2026, checked 08.12.2026. Item [Р11](checklist/1-registration.md#р11--рекомендации-по-действиям-пользователя--критично).
 
-| Нарушение | Часть | Гражданин | Должностное лицо | ИП | Юрлицо |
+| Violation | Part | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|---|
-| Рекомендации нарушают права людей или показывают запрещённое | ч. 1 | 10–20 тыс. | 30–50 тыс. | как должн. лицо **[спорно]** | 500–700 тыс. |
-| Нет пометки, что работают рекомендательные технологии | ч. 2 | 10–20 тыс. | 30–50 тыс. | как должн. лицо **[спорно]** | 500–700 тыс. |
-| Нет правил применения, почты для юридически значимых сообщений или имени владельца | ч. 3 | 10–20 тыс. | 30–50 тыс. | как должн. лицо **[спорно]** | 500–700 тыс. |
-| Повторно по ч. 1–3 | ч. 4 | 20–40 тыс. | 60–100 тыс. | как должн. лицо **[спорно]** | 1–1,4 млн |
-| Не выполнил требование РКН прекратить выдачу рекомендаций | ч. 5 | 20–40 тыс. | 60–100 тыс. | как должн. лицо **[спорно]** | 1–1,4 млн |
-| Повторно по ч. 5 | ч. 6 | 40–80 тыс. | 120–200 тыс. | как должн. лицо **[спорно]** | 1,4–2,8 млн |
+| Recommendations violate people's rights or show prohibited content | ч. 1 | 10–20 тыс. | 30–50 тыс. | as official **[спорно]** | 500–700 тыс. |
+| No notice that recommendation technologies are in use | ч. 2 | 10–20 тыс. | 30–50 тыс. | as official **[спорно]** | 500–700 тыс. |
+| No rules of use, no email for legally significant messages, or no owner's name | ч. 3 | 10–20 тыс. | 30–50 тыс. | as official **[спорно]** | 500–700 тыс. |
+| Repeated under ч. 1–3 | ч. 4 | 20–40 тыс. | 60–100 тыс. | as official **[спорно]** | 1–1,4 млн |
+| Did not comply with the РКН demand to stop serving recommendations | ч. 5 | 20–40 тыс. | 60–100 тыс. | as official **[спорно]** | 1–1,4 млн |
+| Repeated under ч. 5 | ч. 6 | 40–80 тыс. | 120–200 тыс. | as official **[спорно]** | 1,4–2,8 млн |
 
-ИП в ст. 13.56 отдельно не назван: по примечанию к ст. 2.4 КоАП он отвечает как должностное лицо, как и по 13.55.
+An ИП is not named separately in art. 13.56: under the note to art. 2.4 КоАП it is liable as an official, as under 13.55.
 
-## Реклама — КоАП 14.3 и 14.33
+## Advertising — КоАП 14.3 and 14.33
 
-| Нарушение | Часть | Гражданин | ИП, должностное лицо | Юрлицо |
+| Violation | Part | Individual | ИП, official | Legal entity |
 |---|---|---|---|---|
-| Нарушение закона о рекламе: недостоверная реклама, обещания дохода, реклама на запрещённом ресурсе (Instagram; Telegram и YouTube — после моратория ФАС) | 14.3 ч. 1 | 2–2,5 тыс. | 4–20 тыс. | 100–500 тыс. |
-| Реклама по сетям связи (почта, SMS) без согласия; для ботов применимость прямо не подтверждена | 14.3 ч. 4.1 | 10–20 тыс. | 20–100 тыс. | 300 тыс. – 1 млн |
-| Не передал сведения о рекламе в ЕРИР | 14.3 ч. 15 | 10–30 тыс. | 30–100 тыс. | 200–500 тыс. |
-| Реклама в интернете без erid | 14.3 ч. 16 | 30–100 тыс. | 100–200 тыс. | 200–500 тыс. |
-| Реклама VPN и обхода блокировок | 14.3 ч. 18 | 50–80 тыс. | 80–150 тыс. | 200–500 тыс. |
-| Недобросовестная конкуренция (порочащие отзывы о конкуренте, введение в заблуждение) | 14.33 ч. 1 | — | 12–20 тыс. | 100–500 тыс. |
+| Violation of the advertising law: false advertising, income promises, advertising on a prohibited resource (Instagram; Telegram and YouTube — after the ФАС moratorium) | 14.3 ч. 1 | 2–2,5 тыс. | 4–20 тыс. | 100–500 тыс. |
+| Advertising over communication networks (email, SMS) without consent; applicability to bots is not directly confirmed | 14.3 ч. 4.1 | 10–20 тыс. | 20–100 тыс. | 300 тыс. – 1 млн |
+| Did not submit advertising data to ЕРИР | 14.3 ч. 15 | 10–30 тыс. | 30–100 тыс. | 200–500 тыс. |
+| Advertising on the internet without erid | 14.3 ч. 16 | 30–100 тыс. | 100–200 тыс. | 200–500 тыс. |
+| Advertising of VPN and of bypassing blocks | 14.3 ч. 18 | 50–80 тыс. | 80–150 тыс. | 200–500 тыс. |
+| Unfair competition (discrediting reviews of a competitor, misleading) | 14.33 ч. 1 | — | 12–20 тыс. | 100–500 тыс. |
 
-## Права потребителя — КоАП 14.8
+## Consumer rights — КоАП 14.8
 
-| Нарушение | Часть | ИП, должностное лицо | Юрлицо |
+| Violation | Part | ИП, official | Legal entity |
 |---|---|---|---|
-| Условия, ущемляющие права потребителя («возврата нет») | 14.8 ч. 2 | 1–2 тыс. | 10–20 тыс. |
-| Навязывание платных допов, заранее отмеченные платные галочки | 14.8 ч. 2.1 | 50–150 тыс. | 200–500 тыс. |
+| Terms that infringe consumer rights ("no refunds") | 14.8 ч. 2 | 1–2 тыс. | 10–20 тыс. |
+| Imposing paid extras, pre-ticked paid checkboxes | 14.8 ч. 2.1 | 50–150 тыс. | 200–500 тыс. |
 
-## Не КоАП
+## Not КоАП
 
-| Что | Норма | Санкция |
+| What | Law | Sanction |
 |---|---|---|
-| Чек самозанятого не выдан или выдан не вовремя | ст. 129.13 НК РФ | 20% суммы расчёта, повторно — 100% |
-| Незаконные сбор, хранение, передача ПД, полученных незаконно | ст. 272.1 УК РФ (с 11.12.2024) | ч. 1 — до 4 лет; ч. 4 (с трансграничной передачей) — до 8 лет; ч. 6 (ресурс для незаконного хранения) — до 5 лет |
+| Self-employed receipt not issued or issued late | art. 129.13 НК РФ | 20% of the payment amount, repeated — 100% |
+| Illegal collection, storage, transfer of personal data obtained illegally | art. 272.1 УК РФ (from 11.12.2024) | part 1 — up to 4 years; part 4 (with cross-border transfer) — up to 8 years; part 6 (a resource for illegal storage) — up to 5 years |
 
-**Самое дорогое — утечка и база за рубежом.** Поэтому в плане сначала идут З1 и У1, потом согласие и политика,
-потом счётчики и передача за рубеж.
+**The most expensive is a leak and a database abroad.** That is why in the plan З1 and У1 come first, then consent and policy,
+then counters and transfer abroad.
