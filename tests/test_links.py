@@ -1,4 +1,4 @@
-"""Ссылки в .md набора: файлы, якоря, разделы и номера правил (логика — в tests/check_links.py)."""
+"""Links in the .md files of the set: files, anchors, sections and rule numbers (the logic is in tests/check_links.py)."""
 
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ class Links(unittest.TestCase):
             write(tmp, "a.md", BAD)
             write(tmp, "knowledge/templates/README.md", "## Правила\n\n1. Одно.\n")
             write(tmp, "knowledge/templates/doc.md", "Вариант — по правилам 1 и 4.\n")
-            write(tmp, "tests/fixtures/x/page.md", "[битая](nope.md)\n")  # заготовки тестов не проверяются
+            write(tmp, "tests/fixtures/x/page.md", "[битая](nope.md)\n")  # test fixtures are not checked
             check_links.headings.cache_clear()
             problems = check_links.check(tmp)
         self.assertEqual(len(problems), 5, "\n".join(problems))
