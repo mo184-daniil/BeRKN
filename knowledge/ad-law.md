@@ -1,93 +1,93 @@
-# Реклама и закон: разбор
+# Advertising and the law: breakdown
 
-> Закон о рекламе (38-ФЗ) и КоАП ст. 14.3 — по редакции от 04.08.2026 (legalacts.ru), письма ФАС — по consultant.ru,
-> сверено 02.12.2026. Не юридическая консультация: где позиция не устоялась — **[не проверено]** и вопрос к юристу.
-> Пункты чек-листа — [checklist/3-ads.md](checklist/3-ads.md). Правила площадок (vc.ru, Хабр, Reddit) — в BeSEO.
+> Advertising law (38-ФЗ) and КоАП art. 14.3 — as amended on 04.08.2026 (legalacts.ru), ФАС letters — per consultant.ru,
+> checked 02.12.2026. Not legal advice: where the position is not settled — **[не проверено]** and a question for a lawyer.
+> Checklist items — [checklist/3-ads.md](checklist/3-ads.md). Platform rules (vc.ru, Хабр, Reddit) — in BeSEO.
 
-## Коротко
+## In short
 
-- **Свой информационный пост о своём продукте** на своих ресурсах — обычно не реклама.
-- **Промокод, акция, «покупайте», закреп с оффером** — уже реклама, даже бесплатная и своя. Нужна маркировка.
-- **Взаимопиар, бартер, оплаченный пост у блогера** — реклама. Маркировка и erid обязательны.
-- **Instagram и Facebook:** любая реклама запрещена с 01.09.2025. **Telegram и YouTube:** ФАС не наказывает только
-  до 31.12.2026; продление обсуждают, решения нет.
-- **Фейковые аккаунты, накрутка, выдуманные отзывы** — бан на площадке; в РФ — признаки недостоверной рекламы и
-  недобросовестной конкуренции.
+- **Your own informational post about your own product** on your own resources — usually not advertising.
+- **A promo code, a sale, "buy now", a pinned post with an offer** — already advertising, even if free and your own. It needs labeling.
+- **Cross-promotion, barter, a paid post with a blogger** — advertising. Labeling and erid are mandatory.
+- **Instagram and Facebook:** all advertising is banned since 01.09.2025. **Telegram and YouTube:** ФАС does not punish only
+  until 31.12.2026; an extension is being discussed, no decision.
+- **Fake accounts, fake engagement, invented reviews** — a ban on the platform; in Russia — signs of false advertising and
+  unfair competition.
 
-## Что считается рекламой
+## What counts as advertising
 
-**Закон** (ст. 3 38-ФЗ): реклама — информация для неопределённого круга лиц, которая привлекает внимание к товару и
-продвигает его на рынке. Оплата в определении не упоминается.
+**The law** (art. 3 of 38-ФЗ): advertising is information for an unlimited circle of persons that draws attention to a product and
+promotes it on the market. Payment is not mentioned in the definition.
 
-**ФАС, письмо от 09.04.2025 № АК/32908/25:**
-- информация о своих товарах на своём сайте носит «справочно-информационный характер» и рекламой не считается;
-- если один товар выделен — закреплённый баннер на каждой странице, всплывающее окно, — это может стать рекламой;
-- пост сотрудника о товарах работодателя может быть рекламой, если формирует интерес к объекту рекламирования;
-- бесплатно или по договору — неважно: если материал реклама, на него распространяется закон.
+**ФАС, letter of 09.04.2025 № АК/32908/25:**
+- information about your own products on your own site is "reference and informational" and is not advertising;
+- if one product is singled out — a pinned banner on every page, a pop-up — it may become advertising;
+- an employee's post about the employer's products may be advertising if it builds interest in the advertised object;
+- free or under a contract — it does not matter: if the material is advertising, the law applies to it.
 
-**ФАС, 21.11.2022:** обзор нескольких товаров разных производителей — не реклама, пока одному не уделяют особого
-внимания, не хвалят сверх меры и не призывают купить.
+**ФАС, 21.11.2022:** a review of several products from different makers is not advertising, as long as no single one gets special
+attention, is not praised beyond measure and there is no call to buy.
 
-Письмо 2025 года — про **сайт**. Для Telegram-канала и блога на vc.ru прямых разъяснений нет, правило переносят по
-аналогии **[не проверено, вопрос к юристу]**.
+The 2025 letter is about a **website**. For a Telegram channel and a blog on vc.ru there are no direct clarifications; the rule is carried over by
+analogy **[не проверено, вопрос к юристу]**.
 
-| Ситуация | Реклама? | erid | Как безопасно |
+| Situation | Advertising? | erid | How to stay safe |
 |---|---|---|---|
-| История основателя на vc.ru без промокода и призыва купить | скорее нет, серая зона | не нужен | «Я основатель [X]», одна ссылка, без скидок |
-| То же, но с промокодом или «попробуйте со скидкой» | да | да | убрать промокод или промаркировать |
-| Свой канал: обновления, примеры, цены ровной лентой | нет (по аналогии с сайтом) | нет | не выделять один оффер закрепом |
-| Свой канал: закреп «скидка до пятницы» | вероятно да | да | маркировать или убрать акцент |
-| Ответ в чате на чужой вопрос с пометкой «это мой сервис» | нет | нет | отвечать по сути |
-| Одинаковый рекламный текст в 20 чатов | вероятно да, плюс спам | формально да | не делать |
-| Взаимопиар с другим каналом | да | да, на каждый пост | канал от 10 тыс. — только из перечня РКН |
-| Блогер получает подписку за обзор (бартер) | да | да, стоимость бартера — в договоре | не в Instagram |
-| Платный пост в чужом канале | да | да, до выхода поста | проверить перечень РКН; Telegram — после 31.12.2026 риск |
-| Подборка «топ-N», где есть твой продукт | свой выделен — да; ровная таблица с критериями — серая зона | безопаснее промаркировать | пометка «я автор» в начале, одинаковый формат для всех |
+| Founder's story on vc.ru with no promo code and no call to buy | probably not, gray area | not needed | "Я основатель [X]", one link, no discounts |
+| The same, but with a promo code or "try it with a discount" | yes | yes | remove the promo code or label it |
+| Own channel: updates, examples, prices as a flat feed | no (by analogy with a site) | no | do not single out one offer with a pin |
+| Own channel: pinned "скидка до пятницы" | probably yes | yes | label it or drop the emphasis |
+| Reply in a chat to someone else's question marked "это мой сервис" | no | no | answer on the substance |
+| The same ad text in 20 chats | probably yes, plus spam | formally yes | do not do it |
+| Cross-promotion with another channel | yes | yes, on every post | a channel with 10k+ — only from the РКН list |
+| A blogger gets a subscription for a review (barter) | yes | yes, the barter value goes in the contract | not on Instagram |
+| A paid post in someone else's channel | yes | yes, before the post goes out | check the РКН list; Telegram — risk after 31.12.2026 |
+| A "top-N" roundup that includes your product | yours highlighted — yes; a flat table with criteria — gray area | safer to label | an "я автор" note at the start, the same format for everyone |
 
-## Маркировка
+## Labeling
 
-1. Пометка «Реклама» и рекламодатель: ФИО или название, ИНН (ст. 18.1 ч. 16).
-2. Идентификатор erid от оператора рекламных данных (ОРД) — **до** публикации (ч. 17).
-3. Отчёт в ЕРИР через ОРД.
+1. The label «Реклама» and the advertiser: full name or company name, ИНН (art. 18.1 part 16).
+2. The erid identifier from the advertising data operator («оператор рекламных данных», ОРД) — **before** publication (part 17).
+3. A report to ЕРИР through the ОРД.
 
-Своя реклама от маркировки не освобождает. В ОРД заводится «договор саморекламы» (в Adfox он создаётся
-автоматически); договора с контрагентом нет. Штрафы — [fines.md](fines.md#advertising--коап-143-and-1433).
+Your own advertising is not exempt from labeling. In the ОРД you set up a "self-advertising contract" («договор саморекламы») (in Adfox it is created
+automatically); there is no contract with a counterparty. Fines — [fines.md](fines.md#advertising--коап-143-and-1433).
 
-## Особые запреты
+## Special bans
 
-| Что | Норма | Что это значит |
+| What | Law | What it means |
 |---|---|---|
-| **Instagram, Facebook** (ресурсы запрещённой организации) | ч. 10.7 ст. 5 38-ФЗ, с 01.09.2025 | Любая реклама запрещена, в том числе своя; erid не легализует. Первое дело — Омское УФАС (10.2025). Информационный контент в своём аккаунте — **[не проверено]** |
-| **Telegram, YouTube** (доступ ограничен) | та же ч. 10.7 | 05–06.03.2026 ФАС назвала рекламу там незаконной и возбудила дела; 25.03.2026 объявила, что до конца 2026 года ответственность применяться не будет (пресс-релиз, не норма). 09.11.2026 — сообщения из анонимного источника о продлении на 2027, официально ничего. С 01.01.2027 — **[вопрос к юристу]**, следи за ФАС |
-| **Каналы и страницы от 10 тыс. подписчиков** | ч. 10.6 ст. 5 38-ФЗ + ст. 10.6 149-ФЗ | Сведения в РКН — с 01.11.2024; реклама только у тех, кто в перечне, и штрафы — с 01.01.2025. Отвечать может и рекламодатель |
-| **Ресурсы иноагентов** | ч. 10.5 ст. 5 38-ФЗ | Реклама на них запрещена |
-| **VPN и обход блокировок** | 14.3 ч. 18 | Реклама запрещена; мораторий ФАС на неё не распространялся |
-| **Сбор 3%** | ст. 18.2 38-ФЗ, с 01.04.2025 | Платят распространители и посредники. Основателя о своём продукте почти не касается; публикуешь чужую рекламу за бартер или взаимопиар — ты распространитель (позиция eLama; официально **[не проверено]**) |
+| **Instagram, Facebook** (resources of a banned organization) | part 10.7 art. 5 of 38-ФЗ, from 01.09.2025 | All advertising is banned, including your own; erid does not make it legal. The first case — Омское УФАС (10.2025). Informational content in your own account — **[не проверено]** |
+| **Telegram, YouTube** (access restricted) | the same part 10.7 | On 05–06.03.2026 ФАС called advertising there illegal and opened cases; on 25.03.2026 it announced that no liability would be applied until the end of 2026 (a press release, not a law). On 09.11.2026 — reports from an anonymous source about an extension to 2027, nothing official. From 01.01.2027 — **[вопрос к юристу]**, follow ФАС |
+| **Channels and pages with 10k+ subscribers** | part 10.6 art. 5 of 38-ФЗ + art. 10.6 of 149-ФЗ | Information to РКН — from 01.11.2024; advertising only for those on the list, and fines — from 01.01.2025. The advertiser can be liable too |
+| **Resources of foreign agents («иноагенты»)** | part 10.5 art. 5 of 38-ФЗ | Advertising on them is banned |
+| **VPN and bypassing blocks** | 14.3 part 18 | Advertising is banned; the ФАС moratorium did not cover it |
+| **The 3% levy** | art. 18.2 of 38-ФЗ, from 01.04.2025 | Paid by distributors and intermediaries. It almost never touches a founder writing about their own product; if you publish someone else's advertising for barter or cross-promotion — you are a distributor (the eLama position; officially **[не проверено]**) |
 
-## Скрытая реклама и отзывы
+## Hidden advertising and reviews
 
-- **Скрытая реклама** (ч. 9 ст. 5) в законе — узкая норма про воздействие, которое человек не осознаёт. Немаркированную
-  нативную рекламу на практике наказывают по ст. 18.1 и КоАП 14.3.
-- **Выдуманный «независимый» отзыв** о своём продукте — признаки недостоверной рекламы (ст. 5, КоАП 14.3).
-- **Отзыв, порочащий конкурента**, или введение в заблуждение — недобросовестная конкуренция (гл. 2.1 135-ФЗ,
-  КоАП 14.33 ч. 1).
-- **«Лучший», «№1»** — только с конкретным критерием и подтверждением (Пленум ВАС № 58, п. 29).
-- **Обещания дохода** — недостоверная реклама (ч. 3 ст. 5); штраф 14.3 ч. 1.
-- **Специального закона о фейковых отзывах** на 02.12.2026 нет: законопроект анонсировали 19.03.2026, на
-  26.09.2026 в Думу не внесён.
+- **Hidden advertising** (part 9 art. 5) is a narrow rule in the law about influence that a person does not realize. Unlabeled
+  native advertising is in practice punished under art. 18.1 and КоАП 14.3.
+- **An invented "independent" review** of your own product — signs of false advertising (art. 5, КоАП 14.3).
+- **A review that discredits a competitor**, or misleading — unfair competition (ch. 2.1 of 135-ФЗ,
+  КоАП 14.33 part 1).
+- **"Лучший", "№1"** — only with a specific criterion and proof (Пленум ВАС № 58, p. 29).
+- **Income promises** — false advertising (part 3 art. 5); fine under 14.3 part 1.
+- **There is no special law on fake reviews** as of 02.12.2026: a bill was announced on 19.03.2026, and as of
+  26.09.2026 it has not been submitted to the Duma.
 
-## Английские площадки (коротко)
+## English-language platforms (in short)
 
-- Связь с продуктом — в самом посте, а не только в профиле: «I'm the founder», «Disclosure: I built this»
-  (FTC Endorsement Guides). Блогер с бесплатной подпиской пишет «#ad» или «Gifted by [продукт]».
-- Правило FTC об отзывах (16 CFR Part 465, с 21.10.2024) запрещает фейковые и купленные отзывы, отзывы сотрудников
-  без раскрытия связи, «независимые обзоры» своего продукта и покупку ботов-подписчиков. Штраф — до $53 088 за
-  нарушение (уровень 2025 года; индексацию на 2026 год отменили).
+- The connection to the product goes in the post itself, not only in the profile: "I'm the founder", "Disclosure: I built this"
+  (FTC Endorsement Guides). A blogger with a free subscription writes "#ad" or "Gifted by [product]".
+- The FTC rule on reviews (16 CFR Part 465, from 21.10.2024) bans fake and bought reviews, employee reviews
+  without disclosing the connection, "independent reviews" of your own product and buying bot followers. The fine is up to $53 088 per
+  violation (the 2025 level; the indexation for 2026 was cancelled).
 
-## Вопросы к юристу
+## Questions for a lawyer
 
-- Режим рекламы в Telegram и YouTube с 01.01.2027.
-- Считаются ли блог на vc.ru и Telegram-канал «своим ресурсом» по письму ФАС 2025 года.
-- Информационные посты о своём продукте в Instagram.
-- Маркировка и сбор 3% при взаимопиаре без денег.
-- Нужна ли маркировка постов о своём боте в своём канале.
+- The advertising regime in Telegram and YouTube from 01.01.2027.
+- Whether a blog on vc.ru and a Telegram channel count as "your own resource" under the 2025 ФАС letter.
+- Informational posts about your own product on Instagram.
+- Labeling and the 3% levy for cross-promotion with no money.
+- Whether posts about your own bot in your own channel need labeling.
