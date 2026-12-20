@@ -1,81 +1,95 @@
-# Т · Если твой продукт — Telegram-бот / Mini App (необязательная группа)
+# Т · If your product is a Telegram bot / Mini App (optional group)
 
-> Читай, если продукт — бот или Mini App (скрипт нашёл `Т1`). Остальные группы при этом тоже действуют: бот собирает
-> ПД так же, как сайт. Нормы на 02.12.2026. Не юридическая консультация: бот с деньгами покажи юристу до запуска.
+> Read this if the product is a bot or Mini App (the script found `Т1`). The other groups still apply too: a bot
+> collects personal data («ПД») the same way a site does. Laws as of 02.12.2026. Not legal advice: show a bot that
+> handles money to a lawyer before launch.
 
-### Т1 · Что в боте — персональные данные · важно
-- **Считай, что да:** `first_name`, `last_name`, `username`, `photo_url` — без вопросов. Голый `user_id` в теории
-  спорен, но вместе с фактом подписки и историей чтения — ПД. КоАП прямо считает «идентификаторы» в системе оператора
-  при штрафах за утечку (примечание 4 к ст. 13.11). `start_param`, привязанный к человеку, — тоже.
-- **Норма.** п. 1 ст. 3 152-ФЗ; дело № 16-9987/2022 (cookie и ID устройства — ПД).
+### Т1 · What in the bot is personal data · important
+- **Assume yes:** `first_name`, `last_name`, `username`, `photo_url` — no question. A bare `user_id` is debatable in
+  theory, but together with the fact of a subscription and the reading history it is personal data («ПД»). КоАП
+  explicitly counts «идентификаторы» (identifiers) in the system of the operator («оператор») when fining for leaks
+  (примечание 4 к ст. 13.11). A `start_param` tied to a person is too.
+- **Law.** п. 1 ст. 3 152-ФЗ; case № 16-9987/2022 (cookies and device ID are personal data).
 
-### Т2 · База и сервер вебхука — в РФ · критично
-- **Что.** Хранить `user_id` и остальное — в базе на территории РФ (ч. 5 ст. 18 в ред. 23-ФЗ). Сервер вебхука
-  держи там же: на нём идут «запись» и «извлечение». Cloudflare D1 / KV / Workers, Supabase, Vercel, Firebase, Neon
-  вне РФ не подходят. Штраф — 13.11 ч. 8 (ИП 1–6 млн ₽). Подробно — [З1](5-abroad.md#з1--database-with-russians-data--in-russia--critical).
+### Т2 · Database and webhook server — in Russia · critical
+- **What.** Store `user_id` and everything else in a database on the territory of Russia (ч. 5 ст. 18 as amended by
+  23-ФЗ). Keep the webhook server there too: «запись» (recording) and «извлечение» (retrieval) happen on it. Cloudflare
+  D1 / KV / Workers, Supabase, Vercel, Firebase, Neon outside Russia do not qualify. Fine — 13.11 ч. 8 (sole
+  proprietor («ИП») 1–6 млн ₽). Details — [З1](5-abroad.md#з1--database-with-russians-data--in-russia--critical).
 
-### Т3 · Telegram как получатель данных · важно
-- **[спорно]** Жёсткая позиция: данные сначала попадают на серверы Telegram за рубежом, значит, это сбор с
-  использованием зарубежной базы, а каждое сообщение бота — передача. Мягкая: человек сам отдал данные Telegram,
-  Telegram — самостоятельный оператор, ты получаешь данные и **первым** записываешь их в свою базу в РФ; передача
-  возникает, когда бот отправляет человеку сообщения с его данными.
-- **Практичный минимум.** Назови Telegram (иностранная компания) получателем в политике и в уведомлении о
-  трансграничной передаче. Страну получателя сверь с Приказом РКН № 253 (88 стран, США нет; про ОАЭ —
-  **[не проверено]**). Нет в перечне — жди 10 рабочих дней после подачи. Через бота отправляй минимум данных.
+### Т3 · Telegram as a data recipient · important
+- **[спорно]** The strict position: the data first lands on Telegram's servers abroad, so this is collection using a
+  foreign database, and every bot message is a transfer («передача»). The soft one: the person gave the data to
+  Telegram themselves, Telegram is an independent operator («самостоятельный оператор»), you receive the data and are
+  the **first** to record it in your own database in Russia; a transfer arises when the bot sends the person messages
+  with their data.
+- **Practical minimum.** Name Telegram (a foreign company) as a recipient in the policy and in the notification of
+  cross-border transfer («уведомление о трансграничной передаче»). Check the recipient's country against Приказ РКН
+  № 253 (88 countries, no USA; about the UAE — **[не проверено]**). Not on the list — wait 10 working days after
+  filing. Send the minimum of data through the bot.
 
-### Т4 · Политика и правила Telegram · важно
-- **Что.** Политика обработки ПД — ссылка в описании бота (BotFather), команда `/privacy`, подвал Mini App. Она
-  обязательна и по закону (ст. 18.1), и по правилам Telegram (Bot Developer Terms, §4). Стандартная политика Telegram
-  действует по умолчанию, но не называет тебя оператором и твою не заменяет.
+### Т4 · Policy and Telegram's rules · important
+- **What.** The personal data processing policy («Политика обработки ПД») — a link in the bot description (BotFather),
+  the `/privacy` command, the Mini App footer. It is mandatory both by law (ст. 18.1) and by Telegram's rules (Bot
+  Developer Terms, §4). Telegram's standard policy applies by default, but it does not name you as the operator and
+  does not replace yours.
 
-### Т5 · «Принимаю» в `/start` · важно
-- **Что.** Первое сообщение бота — ссылки на соглашение, политику и отдельное согласие, кнопка «Принимаю». В базу:
-  `user_id`, время, версия текстов (ст. 9 ч. 3 — доказать согласие должен ты). Согласие на рекламные сообщения —
-  отдельной необязательной кнопкой (38-ФЗ ст. 18; применимость к ботам прямо не подтверждена, но безопаснее спросить).
-- **Как исправить.** rkn-fixer по [../fix-patterns.md](../fix-patterns.md#checkboxes-and-recording-consent) (вариант для
-  бота).
+### Т5 · «Принимаю» in `/start` · important
+- **What.** The bot's first message — links to the agreement («соглашение»), the policy and the separate consent
+  («отдельное согласие»), a «Принимаю» button. Into the database: `user_id`, time, version of the texts (ст. 9 ч. 3 —
+  you are the one who must prove consent). Consent to advertising messages — a separate optional button (38-ФЗ ст. 18;
+  applicability to bots is not directly confirmed, but it is safer to ask).
+- **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#checkboxes-and-recording-consent) (the variant for
+  a bot).
 
-### Т6 · Уведомление РКН с целями бота · критично
-- **Что.** Каждая цель отдельно: доступ к библиотеке или сервису, проверка подписки на канал, рассылки, аналитика.
-  Данные: `user_id`, username, имя, язык, статус подписки, история действий. Базы — только в РФ. «Одной цели
-  "исполнение договора"» для бота с проверкой подписки, рассылками и аналитикой не хватит.
-- **Кто.** Подаёшь ты; черновик — [шаблон](../templates/rkn-notice-fields.md).
+### Т6 · РКН notification with the bot's purposes · critical
+- **What.** Each purpose («цель») separately: access to the library or service, channel subscription check, mailings,
+  analytics. Data: `user_id`, username, name, language, subscription status, action history. Databases — only in
+  Russia. A single purpose «исполнение договора» (performance of a contract) is not enough for a bot with a
+  subscription check, mailings and analytics.
+- **Who.** You file it; draft — [template](../templates/rkn-notice-fields.md).
 
-### Т7 · Гейт «бесплатно, пока подписан на канал» · важно
-- **Прямого запрета не нашлось.** ЗоЗПП к бесплатному доступу применим спорно; запрет обусловливать покупку одного
-  другим (ст. 16 ЗоЗПП) рассчитан на платные товары.
-- **Пропиши условие в соглашении** и предупреди, что при отписке доступ закрывается.
-- **Согласие на рекламу не делай условием доступа:** согласие даётся «своей волей и в своём интересе» (ч. 1 ст. 9).
-- **Статус подписки** (`getChatMember`) — тоже ПД; цель «проверка подписки» — в политике и уведомлении.
-- **Не спамь** — правила Telegram запрещают спам (Bot Developer Terms, §5.2).
+### Т7 · The «free while subscribed to the channel» gate · important
+- **No direct ban was found.** Whether ЗоЗПП applies to free access is debatable; the ban on making the purchase of one
+  thing conditional on another (ст. 16 ЗоЗПП) is meant for paid goods.
+- **Write the condition into the agreement** and warn that access closes when the person unsubscribes.
+- **Do not make advertising consent a condition of access:** consent is given «своей волей и в своём интересе» (of
+  one's own free will and in one's own interest) (ч. 1 ст. 9).
+- **Subscription status** (`getChatMember`) is personal data («ПД») too; the purpose «проверка подписки»
+  (subscription check) goes in the policy and the notification.
+- **Do not spam** — Telegram's rules prohibit spam (Bot Developer Terms, §5.2).
 
-### Т8 · Вход · критично
-- **Внутри Mini App** — серая зона: вход идёт через Telegram, практики по КоАП 13.55 нет.
-- **На сайте** вход по Telegram недопустим (ответ РКН). Не делай веб-версию с кнопкой «Войти через Telegram»; нужен
-  веб — вход по российскому номеру, через Госуслуги, Яндекс ID или VK ID. Подробно — группа [В](4-login.md).
+### Т8 · Login · critical
+- **Inside a Mini App** — a grey zone: login goes through Telegram, there is no enforcement practice under КоАП 13.55.
+- **On a website** login via Telegram is not allowed (РКН's answer). Do not make a web version with a «Войти через
+  Telegram» button; if you need web — login by a Russian phone number, via Госуслуги, Яндекс ID or VK ID. Details —
+  group [В](4-login.md).
 
-### Т9 · Канал и реклама бота · критично
-- **Реклама в Telegram** — мораторий ФАС на штрафы только до 31.12.2026: [РК3](3-ads.md#рк3--реклама-в-telegram-youtube-instagram--критично).
-  Если всё же покупаешь посевы — erid и ЕРИР ([РК2](3-ads.md#рк2--маркировка--критично)).
-- **Канал от 10 тыс. подписчиков** — в перечень РКН ([РК4](3-ads.md#рк4--каналы-от-10-тыс-подписчиков--важно)).
-- **Посты о своём боте в своём канале** — нужна ли маркировка, официальной позиции ФАС нет **[не проверено]**.
-- **Не обещай дохода** в описании бота ([РК5](3-ads.md#рк5--нет-обещаний-дохода--важно)) и не рекламируй VPN ([РК6](3-ads.md#рк6--нет-рекламы-vpn--важно)).
+### Т9 · Channel and bot advertising · critical
+- **Advertising in Telegram** — the ФАС moratorium on fines only until 31.12.2026: [РК3](3-ads.md#рк3--реклама-в-telegram-youtube-instagram--критично).
+  If you buy paid placements («посевы») anyway — erid and ЕРИР ([РК2](3-ads.md#рк2--маркировка--критично)).
+- **A channel with 10k+ subscribers** — onto the РКН list ([РК4](3-ads.md#рк4--каналы-от-10-тыс-подписчиков--важно)).
+- **Posts about your own bot in your own channel** — whether labeling («маркировка») is needed: ФАС has no official
+  position **[не проверено]**.
+- **Do not promise income** in the bot description ([РК5](3-ads.md#рк5--нет-обещаний-дохода--важно)) and do not advertise VPNs ([РК6](3-ads.md#рк6--нет-рекламы-vpn--важно)).
 
-### Т10 · Деньги в боте · критично
-- **Telegram Stars.** По правилам Telegram цифровые товары и услуги в боте продаются только за Stars (Bot Developer
-  Terms, §6.2). Stars выводят через Fragment в TON **[не проверено]**.
-- **Криптовалюта.** Получать криптовалюту за свои товары и услуги в РФ запрещено (282-ФЗ от 04.08.2026, с 01.09.2026,
-  по обзорам). Связка «Stars → TON» — **высокий риск**: покажи юристу до запуска платного.
-- **Чеки и подписка.** Самозанятому — чек в «Мой налог» на каждую оплату ([О5](2-payment.md#о5--чеки--важно)).
-  Подписка — правила автопродления по 376-ФЗ ([О3](2-payment.md#о3--автопродление-подписки--критично)).
+### Т10 · Money in the bot · critical
+- **Telegram Stars.** Under Telegram's rules, digital goods and services in a bot are sold only for Stars (Bot
+  Developer Terms, §6.2). Stars are withdrawn via Fragment into TON **[не проверено]**.
+- **Cryptocurrency.** Receiving cryptocurrency for your own goods and services in Russia is prohibited (282-ФЗ of
+  04.08.2026, from 01.09.2026, according to reviews). The «Stars → TON» chain is **high risk**: show it to a lawyer
+  before launching anything paid.
+- **Receipts and subscription.** Self-employed («самозанятый»): a receipt in «Мой налог» for every payment ([О5](2-payment.md#о5--чеки--важно)).
+  Subscription — auto-renewal rules under 376-ФЗ ([О3](2-payment.md#о3--автопродление-подписки--критично)).
 
-### Т11 · Счётчики в Mini App · важно
-- **Что.** Mini App — это веб-страница: Метрика — только после согласия **[спорно]**, Google Analytics и зарубежные
-  пиксели — нет (ст. 12; ч. 5 ст. 18 — [спорно], см. З6). Проверь, что фрагмент адреса с `tgWebAppData` (там id и
-  имя пользователя) не попадает в URL, который пишет счётчик, — это ПД. Домен Mini App в зоне .ru или .рф —
-  подтвердить через Госуслуги ([Р10](1-registration.md#р10--домен-ru-рф-su--критично)).
+### Т11 · Analytics counters in a Mini App · important
+- **What.** A Mini App is a web page: Метрика (Yandex Metrica) — only after consent **[спорно]**, Google Analytics and
+  foreign pixels — no (ст. 12; ч. 5 ст. 18 — [спорно], see З6). Check that the URL fragment with `tgWebAppData` (it
+  holds the user's id and name) does not end up in the URL the counter records — that is personal data («ПД»). A Mini
+  App domain in the .ru or .рф zone — confirm it via Госуслуги ([Р10](1-registration.md#р10--домен-ru-рф-su--критично)).
 
-### Т12 · Запасной канал · желательно
-- **Не про закон, но решает судьбу продукта.** С 10.02.2026 РКН официально замедляет Telegram, весной 2026 были
-  массовые сбои, в ноябре — блокировки прокси. ФАС связывает запрет рекламы с этими ограничениями. Строить на Telegram
-  единственный канал к российской аудитории — риск: заранее заведи сайт на своём домене.
+### Т12 · Backup channel · nice to have
+- **Not about the law, but it decides the product's fate.** Since 10.02.2026 РКН has officially been slowing down
+  Telegram, in spring 2026 there were mass outages, in November — proxy blocking. ФАС links the advertising ban to
+  these restrictions. Building your only channel to the Russian audience on Telegram is a risk: set up a site on your
+  own domain in advance.
