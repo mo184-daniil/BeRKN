@@ -1,91 +1,91 @@
-# BeRKN · чек-лист · индекс
+# BeRKN · checklist · index
 
-> Одна строка на пункт. Агент читает этот файл и только нужные группы, не всё подряд.
-> Нормы и штрафы — на 02.12.2026, дополнено 08.12 и 19.12.2026. Не юридическая консультация: спорное помечено, документы показывай юристу.
+> One line per item. The agent reads this file and only the groups it needs, not everything.
+> Laws and fines — as of 02.12.2026, updated 08.12 and 19.12.2026. Not legal advice: disputed points are marked, show the documents to a lawyer.
 
-## Какие группы читать
+## Which groups to read
 
-| Группа | Файл | Когда читать |
+| Group | File | When to read |
 |---|---|---|
-| Р · до регистрации | [1-registration.md](1-registration.md) | всегда, если собираешь хотя бы почту или Telegram ID |
-| З · данные за рубежом | [5-abroad.md](5-abroad.md) | всегда |
-| У · утечка | [6-leak.md](6-leak.md) | всегда |
-| В · вход | [4-login.md](4-login.md) | на сайте или в приложении есть вход или регистрация |
-| О · до оплаты | [2-payment.md](2-payment.md) | берёшь деньги или скоро начнёшь |
-| РК · реклама | [3-ads.md](3-ads.md) | только если на сайте или в боте есть рекламные места или партнёрские ссылки (скрипт нашёл `РК1`) либо ты покупаешь или планируешь платную рекламу и посевы. Иначе не читать; скрипт нашёл `РК5` или `РК6` — только эти пункты |
-| ИИ · ИИ-сервисы | [7-ai.md](7-ai.md) | в коде есть вызовы ИИ-API (скрипт нашёл `ИИ1`) |
-| Т · Telegram-бот / Mini App | [8-telegram.md](8-telegram.md) | необязательная: продукт — бот или Mini App (скрипт нашёл `Т1`); только `З7` про Bot API — если бот пишет пользователям, а не только тебе |
+| Р · before registration | [1-registration.md](1-registration.md) | always, if you collect at least an email or a Telegram ID |
+| З · data abroad | [5-abroad.md](5-abroad.md) | always |
+| У · leak | [6-leak.md](6-leak.md) | always |
+| В · login | [4-login.md](4-login.md) | the site or app has login or sign-up |
+| О · before payment | [2-payment.md](2-payment.md) | you take money or will start soon |
+| РК · advertising | [3-ads.md](3-ads.md) | only if the site or bot has ad slots or affiliate links (the script found `РК1`), or you buy or plan paid advertising and seeding posts («посевы»). Otherwise do not read; the script found `РК5` or `РК6` — only those items |
+| ИИ · AI services | [7-ai.md](7-ai.md) | the code calls AI APIs (the script found `ИИ1`) |
+| Т · Telegram bot / Mini App | [8-telegram.md](8-telegram.md) | optional: the product is a bot or a Mini App (the script found `Т1`); only `З7` about the Bot API — if the bot writes to users, not only to you |
 
-**Важность:** критично — штраф от сотни тысяч рублей, потеря данных или домена; важно — штраф до сотни тысяч или
-частая причина жалоб; желательно — снижает риск.
-**Чем проверяется:** скрипт — `scripts/rkn_scan.py` (без токенов); агент — читает код и тексты; человек — смотрит
-сам: госсайты, кабинеты, DevTools, решение юриста.
-**Пометки:** [спорно] — практика или толкования расходятся; [не проверено] — не сверено с первоисточником.
-Штрафы с суммами — [../fines.md](../fines.md).
+**Severity:** critical — a fine from a hundred thousand rubles, loss of data or of the domain; important — a fine up to a
+hundred thousand or a common cause of complaints; nice to have — lowers the risk.
+**Checked by:** script — `scripts/rkn_scan.py` (no tokens); agent — reads the code and texts; human — looks for
+themselves: government sites, personal accounts, DevTools, the lawyer's decision.
+**Marks:** [спорно] — practice or interpretations differ; [не проверено] — not checked against the primary source.
+Fines with amounts — [../fines.md](../fines.md).
 
-## Пункты
+## Items
 
-| ID | Название | Важность | Чем проверяется |
+| ID | Title | Severity | Checked by |
 |---|---|---|---|
-| Р1 | Карта данных: поле → где хранится → зачем → основание → срок → удаление | критично | агент + скрипт |
-| Р2 | Политика обработки ПД — по карте данных, ссылка в подвале и у форм | важно | скрипт + агент |
-| Р3 | Согласие на обработку ПД — отдельным документом | критично | агент |
-| Р4 | Пользовательское соглашение или оферта | важно | скрипт + агент |
-| Р5 | Галочки в форме: не отмечены заранее, проверка на сервере, запись в базу | критично | скрипт + агент |
-| Р6 | Отдельное необязательное согласие на рекламные рассылки, отписка; откуда база и кто шлёт холодные письма | важно | агент + человек |
-| Р7 | Счётчики — только после «Принять»; зарубежных нет | важно | скрипт + человек |
-| Р8 | Подвал: документы, почта, реквизиты (без выдуманных цифр) | важно | скрипт + агент |
-| Р9 | Уведомление в РКН об обработке (ст. 22) — до запуска, каждая цель | критично | человек |
-| Р10 | Домен .ru / .рф / .su подтверждён через Госуслуги | критично | человек |
-| Р11 | Рекомендации по действиям пользователя: пометка, правила на русском, почта и имя владельца | критично | агент |
-| О1 | Оферта: предмет, цена, оплата, возврат, реквизиты | критично | агент |
-| О2 | Отказ и возврат в любой момент, без «возврата нет» | важно | агент |
-| О3 | Автопродление: после отказа не списывать, отказ — электронно | критично | скрипт + агент |
-| О4 | Нет заранее отмеченных платных опций | важно | скрипт + агент |
-| О5 | Чеки: «Мой налог» или онлайн-касса, вовремя | важно | человек |
-| О6 | Криптовалюту в оплату не принимать | критично | скрипт |
-| О7 | Информация для покупателя — на русском | важно | агент |
-| РК1 | Понимаешь, что у тебя реклама, а что нет | важно | агент |
-| РК2 | Реклама промаркирована: «Реклама», рекламодатель, erid, ЕРИР | критично | агент + человек |
-| РК3 | Реклама в Telegram и YouTube — риск с 01.01.2027; в Instagram — запрет | критично | человек |
-| РК4 | Канал от 10 тыс. подписчиков — в перечне РКН; покупаешь рекламу — только у таких | важно | человек |
-| РК5 | Нет обещаний дохода | важно | скрипт + агент |
-| РК6 | Нет рекламы VPN | важно | скрипт + агент |
-| РК7 | Отзывы только настоящие, «лучший» — с подтверждением | важно | агент |
-| РК8 | Нет рекламы на ресурсах иноагентов | желательно | человек |
-| РК9 | Сбор 3% — если сам продаёшь рекламу | желательно | человек |
-| В1 | Нет входа через Google, Apple, GitHub, иностранную почту и соцсети | критично | скрипт + агент |
-| В2 | Есть российский способ входа: телефон, Госуслуги, биометрия, Яндекс ID / VK ID | критично | скрипт + агент |
-| В3 | Нет входа через Telegram на сайте | критично | скрипт |
-| В4 | Вход по почте и паролю — решено с юристом | важно | человек |
-| В5 | Старые аккаунты не потерялись при смене входа | важно | агент |
-| З1 | База с данными россиян — в РФ (23-ФЗ) | критично | скрипт + агент + человек |
-| З2 | Копии и бэкапы — тоже в РФ | важно | агент + человек |
-| З3 | Список всех зарубежных получателей данных | критично | скрипт + агент |
-| З4 | Уведомление о трансграничной передаче — до начала; для стран вне перечня — ждать 10 р. д. | критично | человек |
-| З5 | С обработчиками оформлено поручение (ч. 3 ст. 6) | важно | человек |
-| З6 | Нет Google Analytics и зарубежных пикселей | критично | скрипт |
-| З7 | Сообщения клиентам через иностранные мессенджеры и почту — учтены | важно | агент |
-| З8 | Клиенты вне кода (Google Таблицы и Формы, Notion, CRM, выгрузки) — тоже в РФ | критично | скрипт + агент + человек |
-| У1 | Нет открытых дампов, `.env`, `.git`, базы без защиты | критично | скрипт + BeSecurity |
-| У2 | План на утечку: 24 ч и 72 ч | критично | агент + человек |
-| У3 | Данные удаляются по сроку и по запросу (30 дней) | важно | агент |
-| У4 | Лишних данных не собираешь | желательно | агент |
-| У5 | Не покупаешь и не хранишь чужие базы | критично | человек |
-| ИИ1 | Найдены все вызовы ИИ-API и поля, которые туда уходят | критично | скрипт + агент |
-| ИИ2 | В зарубежный ИИ не уходят персональные данные | критично | агент |
-| ИИ3 | Обезличивание перед отправкой — если без данных никак | важно | агент |
-| ИИ4 | Российская модель — как обработчик по поручению | желательно | агент |
-| ИИ5 | Если передача всё же есть — оформлена полностью | критично | человек |
-| Т1 | `user_id`, username, имя, `start_param` — персональные данные | важно | агент |
-| Т2 | База и сервер вебхука бота — в РФ | критично | агент + человек |
-| Т3 | Telegram назван получателем данных [спорно] | важно | агент + человек |
-| Т4 | Политика: в описании бота, `/privacy`, подвал Mini App | важно | агент |
-| Т5 | «Принимаю» в `/start` с записью в базу | важно | агент |
-| Т6 | Уведомление РКН: цели бота перечислены отдельно | критично | человек |
-| Т7 | Гейт «бесплатно, пока подписан» прописан в соглашении | важно | агент |
-| Т8 | Вход: только внутри Mini App; на веб-версии — российские способы | критично | агент |
-| Т9 | Канал и реклама бота — по группе РК | критично | человек |
-| Т10 | Деньги в боте: Stars, крипта, чеки — к юристу до запуска | критично | человек |
-| Т11 | Счётчики в Mini App: без зарубежных, `tgWebAppData` не в URL счётчика | важно | агент |
-| Т12 | Запасной канал на случай ограничений Telegram | желательно | человек |
+| Р1 | Data map: field → where it is stored → why → basis → retention period → deletion | critical | agent + script |
+| Р2 | Personal data processing policy («политика обработки ПД») — based on the data map, link in the footer and next to forms | important | script + agent |
+| Р3 | Consent to personal data processing («согласие на обработку ПД») — as a separate document | critical | agent |
+| Р4 | User agreement («пользовательское соглашение») or public offer («оферта») | important | script + agent |
+| Р5 | Checkboxes in the form: not pre-ticked, checked on the server, recorded in the database | critical | script + agent |
+| Р6 | Separate optional consent to advertising mailings («согласие на рекламные рассылки»), unsubscribe; where the contact base comes from and who sends cold emails | important | agent + human |
+| Р7 | Analytics counters — only after «Принять»; no foreign ones | important | script + human |
+| Р8 | Footer: documents, email, business details («реквизиты») (no made-up numbers) | important | script + agent |
+| Р9 | Notification to РКН of processing («уведомление об обработке ПД») (ст. 22) — before launch, every purpose | critical | human |
+| Р10 | Domain .ru / .рф / .su verified via Госуслуги | critical | human |
+| Р11 | Recommendations based on user actions: label, rules in Russian, owner's email and name | critical | agent |
+| О1 | Public offer: subject, price, payment, refund, business details | critical | agent |
+| О2 | Cancellation and refund at any time, no «возврата нет» (no refunds) | important | agent |
+| О3 | Auto-renewal («автопродление»): no charges after cancellation, cancellation — electronically | critical | script + agent |
+| О4 | No pre-ticked paid options | important | script + agent |
+| О5 | Receipts («чеки»): «Мой налог» or an online cash register («онлайн-касса»), on time | important | human |
+| О6 | Do not accept cryptocurrency as payment | critical | script |
+| О7 | Information for the buyer — in Russian | important | agent |
+| РК1 | You understand what is advertising on your side and what is not | important | agent |
+| РК2 | Advertising is labeled («маркировка»): «Реклама», advertiser, erid, ЕРИР | critical | agent + human |
+| РК3 | Advertising on Telegram and YouTube — a risk from 01.01.2027; on Instagram — banned | critical | human |
+| РК4 | A channel with 10 thousand subscribers or more — in the РКН list («перечень РКН»); if you buy advertising — only from such channels | important | human |
+| РК5 | No promises of income | important | script + agent |
+| РК6 | No VPN advertising | important | script + agent |
+| РК7 | Only real reviews; «лучший» (best) — with proof | important | agent |
+| РК8 | No advertising on resources of foreign agents («иноагенты») | nice to have | human |
+| РК9 | The 3% levy («сбор») — if you sell advertising yourself | nice to have | human |
+| В1 | No login via Google, Apple, GitHub, foreign email or social networks | critical | script + agent |
+| В2 | There is a Russian login method: phone, Госуслуги, biometrics, Яндекс ID / VK ID | critical | script + agent |
+| В3 | No Telegram login on the site | critical | script |
+| В4 | Email-and-password login — decided with a lawyer | important | human |
+| В5 | Old accounts are not lost when the login method changes | important | agent |
+| З1 | The database with Russians' data — in Russia (23-ФЗ) | critical | script + agent + human |
+| З2 | Copies and backups — also in Russia | important | agent + human |
+| З3 | A list of all foreign data recipients | critical | script + agent |
+| З4 | Notification of cross-border transfer («уведомление о трансграничной передаче») — before it starts; for countries not on the list — wait 10 working days | critical | human |
+| З5 | A processing assignment («поручение») is in place with processors (ч. 3 ст. 6) | important | human |
+| З6 | No Google Analytics or foreign pixels | critical | script |
+| З7 | Messages to customers via foreign messengers and email — accounted for | important | agent |
+| З8 | Customers outside the code (Google Sheets and Forms, Notion, CRM, exports) — also in Russia | critical | script + agent + human |
+| У1 | No exposed dumps, `.env`, `.git`, unprotected databases | critical | script + BeSecurity |
+| У2 | Leak plan: 24 h and 72 h | critical | agent + human |
+| У3 | Data is deleted when its period ends and on request (30 days) | important | agent |
+| У4 | You do not collect extra data | nice to have | agent |
+| У5 | You do not buy or keep other people's databases | critical | human |
+| ИИ1 | All AI API calls and the fields sent to them are found | critical | script + agent |
+| ИИ2 | No personal data goes to foreign AI | critical | agent |
+| ИИ3 | Anonymization («обезличивание») before sending — if there is no way without the data | important | agent |
+| ИИ4 | A Russian model — as a processor under an assignment | nice to have | agent |
+| ИИ5 | If there is a transfer after all — fully formalized | critical | human |
+| Т1 | `user_id`, username, name, `start_param` — personal data | important | agent |
+| Т2 | The bot's database and webhook server — in Russia | critical | agent + human |
+| Т3 | Telegram is named as a data recipient [спорно] | important | agent + human |
+| Т4 | Policy: in the bot description, `/privacy`, the Mini App footer | important | agent |
+| Т5 | «Принимаю» in `/start`, recorded in the database | important | agent |
+| Т6 | РКН notification: the bot's purposes listed separately | critical | human |
+| Т7 | The «free while subscribed» gate is set out in the agreement | important | agent |
+| Т8 | Login: only inside the Mini App; on the web version — Russian methods | critical | agent |
+| Т9 | The bot's channel and advertising — per group РК | critical | human |
+| Т10 | Money in the bot: Stars, crypto, receipts — to a lawyer before launch | critical | human |
+| Т11 | Counters in the Mini App: no foreign ones, `tgWebAppData` not in the counter URL | important | agent |
+| Т12 | A backup channel in case Telegram is restricted | nice to have | human |
