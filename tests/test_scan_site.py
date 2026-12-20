@@ -1,7 +1,7 @@
-"""rkn_scan.py с сайтом: локальный http.server на 127.0.0.1 в потоке, в интернет тесты не ходят.
+"""rkn_scan.py with a site: a local http.server at 127.0.0.1 in a thread; the tests do not go online.
 
-Скрипт импортируется, а не запускается процессом: паузы между запросами (0,3 с) убираются, а ожидание ответа
-сокращается до CLIENT_TIMEOUT — иначе один прогон сайта шёл бы ~10 с, а медленная страница — ещё 10 с.
+The script is imported, not run as a process: pauses between requests (0.3 s) are removed, and the wait for a response
+is cut to CLIENT_TIMEOUT — otherwise one site run would take ~10 s, and a slow page another 10 s.
 """
 
 from __future__ import annotations
@@ -20,11 +20,11 @@ from unittest import mock
 
 from _helpers import Scan, parse_md, rkn_scan
 
-# Прокси из окружения или настроек Windows не должен перехватывать запросы к 127.0.0.1.
+# A proxy from the environment or Windows settings must not intercept requests to 127.0.0.1.
 os.environ["NO_PROXY"] = os.environ["no_proxy"] = "127.0.0.1,localhost"
 
-CLIENT_TIMEOUT = 2.0  # сколько скрипт ждёт ответа в тестах (в работе — 10 с); меньше — риск ложных падений в CI
-SLOW = 5.0  # медленная страница отвечает дольше, чем скрипт ждёт
+CLIENT_TIMEOUT = 2.0  # how long the script waits for a response in tests (in real use — 10 s); less means a risk of false failures in CI
+SLOW = 5.0  # a slow page answers later than the script waits
 
 HIDDEN_HOME = """<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Сервис</title></head><body>
 <header>
@@ -48,10 +48,10 @@ METHODS = '{"methods": ["vk", "yandex"]}'
 
 
 def site(routes: dict[str, dict]) -> ThreadingHTTPServer:
-    """Сервер на свободном порту. Маршрут: body, type, status, head_status (ответ на HEAD), delay (с)."""
+    """Server on a free port. Route: body, type, status, head_status (response to HEAD), delay (s)."""
 
     class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *args):  # тишина в выводе тестов
+        def log_message(self, *args):  # silence in the test output
             pass
 
         def _answer(self, head: bool):
@@ -71,7 +71,7 @@ def site(routes: dict[str, dict]) -> ThreadingHTTPServer:
                 self.end_headers()
                 if not head:
                     self.wfile.write(body)
-            except OSError:  # скрипт уже не ждёт (таймаут) и закрыл соединение
+            except OSError:  # the script no longer waits (timeout) and closed the connection
                 pass
 
         def do_GET(self):
@@ -82,7 +82,7 @@ def site(routes: dict[str, dict]) -> ThreadingHTTPServer:
 
     class Server(ThreadingHTTPServer):
         daemon_threads = True
-        block_on_close = False  # не ждать медленную страницу при остановке
+        block_on_close = False  # do not wait for the slow page on shutdown
 
         def handle_error(self, request, client_address):
             pass
@@ -98,7 +98,7 @@ def url(srv: ThreadingHTTPServer) -> str:
 
 @contextlib.contextmanager
 def fast_site():
-    """Без пауз 0,3 с между запросами и с коротким ожиданием ответа."""
+    """No 0.3 s pauses between requests and a short wait for a response."""
     orig = rkn_scan.Site.http
 
     def http(self, u, **kw):
@@ -127,8 +127,8 @@ class Site(unittest.TestCase):
     def setUpClass(cls):
         cls.a = site({
             "/": {"body": HIDDEN_HOME},
-            "/privacy": {"body": DOC, "head_status": 405},  # HEAD не принимает (так отвечает, например, FastAPI)
-            "/terms": {"body": DOC, "delay": SLOW},  # не успевает ответить
+            "/privacy": {"body": DOC, "head_status": 405},  # does not accept HEAD (FastAPI answers like this, for example)
+            "/terms": {"body": DOC, "delay": SLOW},  # does not answer in time
             "/visible": {"body": VISIBLE},
             "/api/auth/methods": {"body": METHODS, "type": "application/json"},
         })
@@ -146,7 +146,7 @@ class Site(unittest.TestCase):
         self.assertEqual(self.s.code, 0)
         self.assertIn(f"Сайт: {self.A} (", self.s.md)
         self.assertEqual(self.s.find(title="Сайт не открылся"), [])
-        self.assertEqual(self.s.find(title="отвечает 200 на любой"), [])  # 404 на случайный адрес — не SPA-заглушка
+        self.assertEqual(self.s.find(title="отвечает 200 на любой"), [])  # 404 on a random address means it is not an SPA catch-all
 
     def test_hidden_buttons_are_review_not_bad(self):
         home = self.A + "/"
@@ -164,9 +164,9 @@ class Site(unittest.TestCase):
         silent = self.s.find(fid="Р2", mark="!", title="не ответили")
         self.assertEqual(len(silent), 1)
         self.assertIn("/terms", silent[0].snippet)
-        self.assertEqual(self.s.find(where=self.A + "/terms"), [])  # не «отвечает» и не что-то ещё
+        self.assertEqual(self.s.find(where=self.A + "/terms"), [])  # neither «отвечает» nor anything else
         self.assertEqual(self.s.find(title="Ни один адрес документа"), [])
-        self.assertEqual(self.s.find(title="слишком медленно"), [])  # одна медленная страница — не повод сдаться
+        self.assertEqual(self.s.find(title="слишком медленно"), [])  # one slow page is no reason to give up
 
     def test_page_json_and_visible_button(self):
         api = self.s.find(title="Публичная страница (--page)", where=self.A + "/api/auth/methods")
@@ -181,7 +181,7 @@ class Site(unittest.TestCase):
         self.assertEqual(s.wheres(fid="Р2", title="Страница документа отвечает"),
                          {self.B + "/oferta", self.A + "/privacy"})
         self.assertEqual(s.wheres(fid="Р2", title="Ссылки на документы на главной"), {self.B + "/", self.A + "/"})
-        self.assertEqual(s.find(fid="В1", mark="!", where=self.B + "/"), [])  # кнопки только на первом сайте
+        self.assertEqual(s.find(fid="В1", mark="!", where=self.B + "/"), [])  # buttons only on the first site
         self.assertEqual(len(s.find(fid="В1", mark="!", where=self.A + "/")), 1)
 
 
@@ -191,7 +191,7 @@ SPA_JS = 'const m="https://mc.yandex.ru/metrika/tag.js";const g=new GoogleAuthPr
 
 
 class SpaAndSlowOnly(unittest.TestCase):
-    """SPA: «не видно без JS», счётчик и вход — из своего JS-файла. Единственный документ медленный — не «нет»."""
+    """SPA: «не видно без JS», counter and login come from its own JS file. The only document being slow is not a «нет»."""
 
     @classmethod
     def setUpClass(cls):
@@ -231,7 +231,7 @@ CONTACTS = """<!doctype html><html lang="ru"><body>
 
 
 class ForeignForms(unittest.TestCase):
-    """З8 на сайте: форма в JS-файле главной и на странице из --page."""
+    """З8 on a site: a form in the main page's JS file and on a page from --page."""
 
     @classmethod
     def setUpClass(cls):
