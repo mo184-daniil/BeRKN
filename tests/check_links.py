@@ -22,8 +22,8 @@ import re
 import sys
 
 LINK_RX = re.compile(r"\[([^\]]*)\]\(([^)\s]+)\)")
-SECTION_REF_RX = re.compile(r"\]\(([^)\s]+\.md)(?:#[^)\s]*)?\)\s*,\s*раздел(?:ы)?\s+(\d[\d.]*(?:\s*(?:,|и|–)\s*\d[\d.]*)*)")
-RULE_REF_RX = re.compile(r"правил(?:ам|ами|ах|[оаеу])?\s+(\d+(?:\s*(?:,|и|–)\s*\d+)*)")
+SECTION_REF_RX = re.compile(r"\]\(([^)\s]+\.md)(?:#[^)\s]*)?\)\s*,\s*(?:раздел(?:ы)?|sections?)\s+(\d[\d.]*(?:\s*(?:,|и|and|–)\s*\d[\d.]*)*)")
+RULE_REF_RX = re.compile(r"(?:правил(?:ам|ами|ах|[оаеу])?|\b[Rr]ules?)\s+(\d+(?:\s*(?:,|и|and|–)\s*\d+)*)")
 HEADING_RX = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
 EXTERNAL = ("http://", "https://", "mailto:", "tel:", "ftp://")
 SKIP_DIRS = {os.path.join("tests", "fixtures")}
@@ -148,9 +148,9 @@ def check(root: str) -> list[str]:
                     if not re.search(rf"^#{{2,4}}\s+{re.escape(num)}[.\s]", text, re.M):
                         problems.append(f"{where}: в {m.group(1)} нет раздела {num}")
             # «правила 7 и 8» без ссылки — о правилах шаблонов (в самих шаблонах или рядом с «README шаблонов»)
-            if (in_templates or "README шаблонов" in line) and os.path.exists(rules_readme):
+            if (in_templates or "README шаблонов" in line or "templates README" in line) and os.path.exists(rules_readme):
                 no_links = LINK_RX.sub(lambda x: " " * len(x.group(0)), line)
-                have = numbered_items(rules_readme, "правила")
+                have = numbered_items(rules_readme, "правила") or numbered_items(rules_readme, "rules")
                 for m in RULE_REF_RX.finditer(no_links):
                     for num in numbers(m.group(1)):
                         if num not in have:
