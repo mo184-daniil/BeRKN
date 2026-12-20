@@ -1,43 +1,47 @@
-# Карта данных: как собрать
+# Data map: how to build it
 
-> Пункт Р1. Карта — таблица «какие данные, где лежат, зачем, на каком основании, сколько хранятся, как удаляются,
-> кому уходят». По ней пишутся политика, согласие и поля уведомлений в РКН. Без неё документы — шаблон, а шаблон
-> РКН и ловит: цели в политике не совпадают с уведомлением.
+> Item Р1. The map is a table: what data, where it lies, why, on what basis, how long it is kept, how it is deleted,
+> who it goes to. The policy, the consent and the fields of the notification to РКН are written from it. Without it
+> the documents are a template, and a template is what РКН catches: the purposes in the policy do not match the
+> notification.
 
-## Колонки
+## Columns
 
 | Поле | Где хранится (сервис, страна) | Зачем (цель) | Основание | Срок | Как удаляется | Кому уходит (сервис, страна) |
 |---|---|---|---|---|---|---|
 
-- **Поле** — как в коде: `users.email`, `profiles.phone`, `logs.ip`, cookie `_ym_uid`, `localStorage.consent`.
-- **Где хранится** — провайдер базы и его регион. Не видно из кода — «?» и вопрос человеку: облачная база — регион в
-  панели; своя база на сервере (Postgres на VPS) — страна этого сервера (как узнать — [З1](checklist/5-abroad.md)).
-  Ответ — в `state.md`, «Со слов владельца».
-- **Зачем** — одна цель на строку. Цели потом попадают в политику и уведомление **каждая отдельно**.
-- **Основание** — согласие (п. 1 ч. 1 ст. 6 152-ФЗ) или исполнение договора (п. 5 ч. 1 ст. 6).
-- **Срок** — «удаление аккаунта + 30 дней», «30 дней», «3 года после последней оплаты» — по твоему решению; по
-  достижении цели данные уничтожаются в течение 30 дней (ч. 4 ст. 21).
-- **Кому уходит** — каждый внешний сервис со страной: почта, SMS, ИИ-API, аналитика, сервис ошибок, платёжка,
-  мессенджер. Прокси перед зарубежным API — отдельный получатель.
+- **Поле** (field) — as in the code: `users.email`, `profiles.phone`, `logs.ip`, cookie `_ym_uid`, `localStorage.consent`.
+- **Где хранится** (where it is stored) — the database provider and its region. Not visible from the code — put «?» and
+  ask the person: a cloud database — the region is in the panel; your own database on a server (Postgres on a VPS) —
+  the country of that server (how to find out — [З1](checklist/5-abroad.md)). Put the answer in `state.md`, under
+  «Со слов владельца».
+- **Зачем** (why) — one purpose per row. The purposes then go into the policy and the notification **each separately**.
+- **Основание** (basis) — consent («п. 1 ч. 1 ст. 6 152-ФЗ») or performance of a contract («п. 5 ч. 1 ст. 6»).
+- **Срок** (term) — «удаление аккаунта + 30 дней», «30 дней», «3 года после последней оплаты» — as you decide; when the
+  purpose is reached, the data is destroyed within 30 days («ч. 4 ст. 21»).
+- **Кому уходит** (who it goes to) — every external service with its country: mail, SMS, AI API, analytics, error
+  service, payment provider, messenger. A proxy in front of a foreign API is a separate recipient.
 
-## Где искать
+## Where to look
 
-1. **Скрипт** — внешние сервисы и места: `python scripts/rkn_scan.py . --out .berkn/scan.md`
-2. **Схема базы** — миграции, `schema.prisma`, `*.sql`, модели ORM. Смотри схему, а не строки: данные реальных
-   пользователей не выгружаются.
-3. **Формы** — поля `input`, `name=`, обработчики отправки, валидация.
-4. **Логи** — что пишется в логи и сервис ошибок (IP, почта, токены, тексты).
-5. **Браузер** — cookie, localStorage, sessionStorage, счётчики.
-6. **Внешние адреса** — все `https://` в коде. В Claude Code агент ищет инструментом поиска; вручную:
+1. **Script** — external services and places: `python scripts/rkn_scan.py . --out .berkn/scan.md`
+2. **Database schema** — migrations, `schema.prisma`, `*.sql`, ORM models. Look at the schema, not at rows: real users'
+   data is not exported.
+3. **Forms** — `input` fields, `name=`, submit handlers, validation.
+4. **Logs** — what is written to the logs and to the error service (IP, mail, tokens, texts).
+5. **Browser** — cookies, localStorage, sessionStorage, counters.
+6. **External addresses** — all `https://` in the code. In Claude Code the agent searches with the search tool; by hand:
    - bash: `grep -rhoE "https?://[a-zA-Z0-9._/-]+" --include=*.{ts,tsx,js,jsx,mjs,py,go,rb,php} --exclude-dir={node_modules,.next,dist,build,.git} . | sort -u`
    - PowerShell: `Get-ChildItem -Recurse -File -Include *.ts,*.tsx,*.js,*.jsx,*.mjs,*.py,*.go,*.rb,*.php | Where-Object { $_.FullName -notmatch '\\(node_modules|\.next|dist|build|\.git)\\' } | Select-String -Pattern 'https?://[a-zA-Z0-9._/-]+' -AllMatches | ForEach-Object { $_.Matches.Value } | Sort-Object -Unique`
-7. **Письма и уведомления** — что уходит клиенту и через какой сервис.
-8. **Вне кода** — таблицы, диск, формы, Notion, CRM, выгрузки бухгалтеру и для рассылки. Из кода не видно: вопрос
-   человеку из [З8](checklist/5-abroad.md). Каждый файл — своя строка карты; сам файл не открывай и строк не проси.
+7. **Emails and notifications** — what goes to the customer and through which service.
+8. **Outside the code** — spreadsheets, disk, forms, Notion, CRM, exports to the accountant and for mailings. Not
+   visible from the code: ask the person the question from [З8](checklist/5-abroad.md). Each file is its own row of
+   the map; do not open the file itself and do not ask for its rows.
 
-Файлы `.env` и ключи не открываются. Провайдера видно по именам переменных и адресам в конфиге — без значений.
+`.env` files and keys are not opened. The provider is visible from variable names and addresses in the config — without
+the values.
 
-## Пример: SaaS-сайт
+## Example: SaaS site
 
 | Поле | Где хранится | Зачем | Основание | Срок | Как удаляется | Кому уходит |
 |---|---|---|---|---|---|---|
@@ -47,7 +51,7 @@
 | cookie `_ym_uid` | Яндекс Метрика, РФ | аналитика | согласие (баннер) | по настройке Метрики | отказ в баннере | Яндекс |
 | `consents` (кто, когда, версия) | PostgreSQL, РФ | доказать согласие | обязанность доказать согласие (ст. 9 ч. 3) | пока есть аккаунт; дольше — реши с юристом | — | — |
 
-## Пример: Telegram-бот с Mini App
+## Example: Telegram bot with a Mini App
 
 | Поле | Где хранится | Зачем | Основание | Срок | Как удаляется | Кому уходит |
 |---|---|---|---|---|---|---|
