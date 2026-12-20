@@ -69,7 +69,7 @@ art. 13.56 part 4 — checked against the КоАП text on 08.12.2026 (table bel
 
 ## Recommendations based on user actions — КоАП 13.56 (from 07.07.2026, 199-ФЗ)
 
-КоАП text as amended 04.08.2026, checked 08.12.2026. Item [Р11](checklist/1-registration.md#р11--рекомендации-по-действиям-пользователя--критично).
+КоАП text as amended 04.08.2026, checked 08.12.2026. Item [Р11](checklist/1-registration.md#р11--recommendations-based-on-user-actions--critical).
 
 | Violation | Part | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|---|

@@ -78,4 +78,4 @@
   their own resources. You sell advertising in your channel or take barter — it does (the eLama position; officially
   **[не проверено]**).
 
-**Mailings** (emails, SMS, bot messages with advertising) — item [Р6](1-registration.md#р6--согласие-на-рекламные-рассылки--важно).
+**Mailings** (emails, SMS, bot messages with advertising) — item [Р6](1-registration.md#р6--consent-to-advertising-mailings--important).

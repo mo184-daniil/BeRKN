@@ -86,7 +86,7 @@
 - **What.** A Mini App is a web page: Метрика (Yandex Metrica) — only after consent **[спорно]**, Google Analytics and
   foreign pixels — no (ст. 12; ч. 5 ст. 18 — [спорно], see З6). Check that the URL fragment with `tgWebAppData` (it
   holds the user's id and name) does not end up in the URL the counter records — that is personal data («ПД»). A Mini
-  App domain in the .ru or .рф zone — confirm it via Госуслуги ([Р10](1-registration.md#р10--домен-ru-рф-su--критично)).
+  App domain in the .ru or .рф zone — confirm it via Госуслуги ([Р10](1-registration.md#р10--domain-ru-рф-su--critical)).
 
 ### Т12 · Backup channel · nice to have
 - **Not about the law, but it decides the product's fate.** Since 10.02.2026 РКН has officially been slowing down

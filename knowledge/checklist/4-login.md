@@ -9,7 +9,7 @@
 note to ст. 2.4 КоАП **[спорно: часть обзоров приравнивает ИП к гражданам — 10–20 тыс. ₽]**. There is no separate
 part on a repeat violation in ст. 13.55; the figure «до 1,4 млн ₽» from reviews is a repeat violation under the
 neighboring ст. 13.56 on recommendations (checked against the КоАП text on 08.12.2026, item
-[Р11](1-registration.md#р11--рекомендации-по-действиям-пользователя--критично)).
+[Р11](1-registration.md#р11--recommendations-based-on-user-actions--critical)).
 
 ### В1 · No login through foreign services · critical
 - **What.** For users from the RF the following are not allowed: «Войти через Google», Apple ID, GitHub, Facebook, X,

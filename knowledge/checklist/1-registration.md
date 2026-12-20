@@ -1,143 +1,166 @@
-# Р · До открытия регистрации
+# Р · Before registration opens
 
-> Если сервис собирает хотя бы почту или Telegram ID, ты оператор персональных данных (ПД). Самозанятый, ИП или
-> компания — неважно: оператором может быть и физлицо (п. 2 ст. 3 152-ФЗ). Нормы на 02.12.2026.
-> Не юридическая консультация. Штрафы с суммами — [../fines.md](../fines.md).
+> If the service collects at least an email or a Telegram ID, you are a personal data (ПД) operator («оператор ПД»).
+> Self-employed («самозанятый»), sole proprietor («ИП») or company — it does not matter: an individual («физлицо») can
+> also be an operator (п. 2 ст. 3 152-ФЗ). Laws as of 02.12.2026.
+> Not legal advice. Fines with amounts — [../fines.md](../fines.md).
 
-### Р1 · Карта данных · критично
-- **Что.** Таблица: поле → где хранится (сервис, страна) → зачем → основание → срок → как удаляется → кому уходит
-  (сервис, страна). На ней держится всё: политика, согласие, уведомления в РКН. Документы пишутся по ней, а не по
-  шаблону из конструктора.
-- **Как проверить.** Скрипт находит внешние сервисы; агент дописывает поля из форм, таблиц и миграций базы, логов,
-  cookie и localStorage, писем, вызовов API. Как собрать — [../data-map.md](../data-map.md).
-- **Как исправить.** Агент-аудитор составляет на этапе 1, ты проверяешь, что ничего не забыто.
+### Р1 · Data map · critical
+- **What.** A table: field → where it is stored (service, country) → why → basis → retention period → how it is
+  deleted → who it goes to (service, country). Everything rests on it: the policy, the consent, the notifications to
+  РКН. The documents are written from it, not from a builder's template.
+- **How to check.** The script finds external services; the agent adds the fields from forms, database tables and
+  migrations, logs, cookies and localStorage, emails, API calls. How to build it — [../data-map.md](../data-map.md).
+- **How to fix.** The auditor agent builds it at stage 1; you check that nothing is forgotten.
 
-### Р2 · Политика обработки ПД · важно
-- **Что.** Отдельная страница. Внутри — то, что в карте данных: какие данные, зачем, где хранятся, кому уходят
-  (в том числе за рубеж), когда удаляются. Ссылка в подвале и у каждой формы. РКН сверяет цели в политике с целями
-  в уведомлении.
-- **Норма.** ст. 18.1 ч. 2 152-ФЗ. Штраф 13.11 ч. 3: ИП 10–20 тыс. ₽, юрлицо 30–60 тыс. ₽.
-- **Как проверить.** Скрипт: есть ли страница и ссылки (`Р2`). Агент: сверяет текст с картой построчно.
-- **Как исправить.** Черновик — rkn-docs по [шаблону](../templates/privacy-policy.md). Ссылки в подвале и у форм —
-  rkn-fixer. Публикуешь ты, после юриста.
+### Р2 · Personal data processing policy · important
+- **What.** A separate page. Inside — what is in the data map: which data, why, where it is stored, who it goes to
+  (including abroad), when it is deleted. A link in the footer and next to every form. РКН compares the purposes in the
+  policy («политика обработки ПД») with the purposes in the notification («уведомление об обработке ПД»).
+- **Law.** ст. 18.1 ч. 2 152-ФЗ. Fine 13.11 ч. 3: sole proprietor («ИП») 10–20 тыс. ₽, legal entity («юрлицо»)
+  30–60 тыс. ₽.
+- **How to check.** Script: whether the page and the links exist (`Р2`). Agent: compares the text with the map line by
+  line.
+- **How to fix.** Draft — rkn-docs from the [template](../templates/privacy-policy.md). Links in the footer and next to
+  forms — rkn-fixer. You publish it, after a lawyer.
 
-### Р3 · Согласие на обработку ПД — отдельным документом · критично
-- **Что.** С 01.09.2025 согласие оформляется «отдельно от иной информации (иных документов)»: своя страница с текстом
-  и своя галочка. Пункт «соглашаюсь с политикой» внутри оферты — уже не то.
-- **Норма.** ст. 9 ч. 1 152-ФЗ в ред. 156-ФЗ от 24.06.2025. Обработка без нужного согласия — 13.11 ч. 1: ИП 50–100
-  тыс. ₽, юрлицо 150–300 тыс. ₽. Часть 2 (до 700 тыс. ₽) — про **письменное** согласие там, где оно обязательно
-  (спецкатегории, биометрия); обычная галочка — это ч. 1.
+### Р3 · Consent to personal data processing — as a separate document · critical
+- **What.** Since 01.09.2025 consent («согласие на обработку ПД») is given
+  «отдельно от иной информации (иных документов)» (separately from other information (other documents)): its own page
+  with the text and its own checkbox. A «соглашаюсь с политикой» clause inside the public offer («оферта») no longer
+  counts.
+- **Law.** ст. 9 ч. 1 152-ФЗ as amended by 156-ФЗ от 24.06.2025. Processing without the required consent — 13.11 ч. 1:
+  sole proprietor («ИП») 50–100 тыс. ₽, legal entity («юрлицо») 150–300 тыс. ₽. Часть 2 (up to 700 тыс. ₽) is about
+  **written** consent («письменное согласие») where it is mandatory (special categories («спецкатегории»),
+  biometrics); an ordinary checkbox is ч. 1.
 - **[спорно]** Если данные нужны только для исполнения договора, согласие формально не обязательно (п. 5 ч. 1
   ст. 6). Спорна граница «необходимо для договора». На практике согласие берут: дешевле, чем спорить.
-- **Как проверить.** Агент: отдельная страница, отдельная галочка, цели совпадают с картой.
-- **Как исправить.** rkn-docs — по [шаблону](../templates/consent-pd.md); rkn-fixer — галочка (Р5).
+- **How to check.** Agent: a separate page, a separate checkbox, the purposes match the map.
+- **How to fix.** rkn-docs — from the [template](../templates/consent-pd.md); rkn-fixer — the checkbox (Р5).
 
-### Р4 · Пользовательское соглашение или оферта · важно
-- **Что.** Есть регистрация или личный кабинет — нужен отдельный документ, не политика. Принимается галочкой.
-  Платный сервис — оферта (группа О).
-- **Норма.** ГК РФ ст. 435–438.
-- **Как исправить.** rkn-docs — по [шаблону](../templates/terms-offer.md).
+### Р4 · User agreement or public offer · important
+- **What.** If there is registration or a personal account, you need a separate document («пользовательское
+  соглашение»), not the policy. It is accepted with a checkbox. A paid service — a public offer («оферта») (group О).
+- **Law.** ГК РФ ст. 435–438.
+- **How to fix.** rkn-docs — from the [template](../templates/terms-offer.md).
 
-### Р5 · Галочки в форме регистрации · критично
-- **Что.** Две обязательные (соглашение, согласие на обработку ПД), одна необязательная (рекламные рассылки).
-  **Ни одна не отмечена заранее.** Сервер не создаёт аккаунт без обязательных галочек — проверка только в браузере
-  не считается. В базу пишется: кто, когда, какую версию какого текста принял.
-- **Норма.** ст. 9 ч. 1 и ч. 3 152-ФЗ: доказать согласие должен оператор. Заранее отмеченные галочки РКН, ФАС и
-  суды считают нарушением.
-- **Как проверить.** Скрипт ищет заранее отмеченные галочки (`Р5`) и запись согласия. Агент: проверка на сервере,
-  таблица согласий. Живьём: отправь форму без галочек — должна быть ошибка.
-- **Как исправить.** rkn-fixer по [../fix-patterns.md](../fix-patterns.md#checkboxes-and-recording-consent).
+### Р5 · Checkboxes in the registration form · critical
+- **What.** Two mandatory ones (the agreement, consent to personal data processing («согласие на обработку ПД»)), one
+  optional (advertising mailings). **None is pre-ticked.** The server does not create an account without the mandatory
+  checkboxes — a check only in the browser does not count. The database records who accepted which version of which
+  text, and when.
+- **Law.** ст. 9 ч. 1 и ч. 3 152-ФЗ: the operator («оператор ПД») must prove consent. РКН, ФАС and the courts treat
+  pre-ticked checkboxes as a violation.
+- **How to check.** The script looks for pre-ticked checkboxes (`Р5`) and for the consent record. Agent: the check on
+  the server, the consents table. Live: submit the form without the checkboxes — there must be an error.
+- **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#checkboxes-and-recording-consent).
 
-### Р6 · Согласие на рекламные рассылки · важно
-- **Что.** Своя галочка, необязательная для регистрации. В каждом рекламном письме — «отписаться». Служебные
-  письма (код входа, чек, смена пароля) — не реклама, на них отдельное согласие не нужно.
-- **Норма.** 38-ФЗ ст. 18 ч. 1. Штраф 14.3 ч. 4.1: ИП 20–100 тыс. ₽, юрлицо 300 тыс. – 1 млн ₽. Согласие доказывает
-  отправитель: нет записи — считается, что согласия не было.
-- **Откуда база.** Контакты, собранные с чужих сайтов и из соцсетей, — это не согласие. То, что почту видно всем, с
-  01.03.2021 не основание её обрабатывать (п. 10 ч. 1 ст. 6 152-ФЗ утратил силу); законность доказывает тот, кто
-  обрабатывает (ч. 2 ст. 10.1). Данные получены не от самого человека — до начала обработки сообщи ему, кто ты, зачем
-  они тебе и откуда (ч. 3 ст. 18 152-ФЗ; исключения — ч. 4). Купленная база —
+### Р6 · Consent to advertising mailings · important
+- **What.** Its own checkbox, optional for registration. Every advertising email has «отписаться» (unsubscribe).
+  Service emails (login code, receipt, password change) are not advertising; they do not need separate consent
+  («отдельное согласие»).
+- **Law.** 38-ФЗ ст. 18 ч. 1. Fine 14.3 ч. 4.1: sole proprietor («ИП») 20–100 тыс. ₽, legal entity («юрлицо»)
+  300 тыс. – 1 млн ₽. The sender proves consent: no record — it is treated as if there was no consent.
+- **Where the base comes from.** Contacts collected from other people's sites and from social networks are not
+  consent. Since 01.03.2021, the fact that an email is visible to everyone is not a basis for processing it (п. 10 ч. 1
+  ст. 6 152-ФЗ lost force); the one who processes the data proves it is lawful (ч. 2 ст. 10.1). If the data was not
+  received from the person themselves — before processing starts, tell them who you are, why you need it and where you
+  got it (ч. 3 ст. 18 152-ФЗ; exceptions — ч. 4). A bought database —
   [У5](6-leak.md#у5--you-do-not-buy-or-keep-other-peoples-databases--critical).
-- **Холодные письма.** Предложение купить — реклама, даже если его написал и отправил ИИ-агент или сервис рассылки.
-  Письмо компании и обращение по имени не спасают: Санкт-Петербургское УФАС 09.04.2026 (дело № 078/05/18-594/2026)
-  признало ненадлежащей рекламой предложение гендиректору фирмы (по пересказу «Адвокатской газеты», само решение
-  **[не проверено]**). Общий адрес фирмы вроде info@ — **[спорно]**.
-- **Как проверить.** Агент: рекламные письма уходят только тем, кто поставил галочку; ссылка отписки работает.
-  Базу и письма вне кода не видно — два вопроса человеку: «Откуда адреса и телефоны, по которым ты пишешь с
-  предложениями: подписались сами, собраны с сайтов, куплены — или не пишешь?» и «Пишет ли за тебя холодные письма
-  или сообщения ИИ-агент или сервис? Кому?» Ответ — в `state.md`, «Со слов владельца». Пишешь без согласия — ✗, даже
-  если в коде всё верно; нет ответа — «?» и вопросы в отчёт.
-- **Как исправить.** rkn-fixer (галочка, фильтр рассылки), rkn-docs ([шаблон](../templates/consent-ads.md)). Ты:
-  останови рассылку по собранной базе и удали контакты без согласия; ИИ-агенту оставь поиск компаний и черновики, а
-  отправку — только тем, кто согласился.
+- **Cold emails.** An offer to buy is advertising, even if an AI agent or a mailing service wrote and sent it.
+  Writing to a company and addressing someone by name do not save you: Санкт-Петербургское УФАС on 09.04.2026
+  (дело № 078/05/18-594/2026) found an offer to a firm's CEO to be improper advertising («ненадлежащая реклама») (per a
+  retelling in «Адвокатская газета»; the decision itself is **[не проверено]**). A firm's general address like info@ —
+  **[спорно]**.
+- **How to check.** Agent: advertising emails go only to those who ticked the checkbox; the unsubscribe link works.
+  The base and the emails outside the code are not visible — two questions to the person: «Откуда адреса и телефоны, по
+  которым ты пишешь с предложениями: подписались сами, собраны с сайтов, куплены — или не пишешь?» and «Пишет ли за тебя
+  холодные письма или сообщения ИИ-агент или сервис? Кому?» The answer goes to `state.md`, «Со слов владельца». You
+  write without consent — ✗, even if everything in the code is right; no answer — «?» and the questions go into the
+  report.
+- **How to fix.** rkn-fixer (checkbox, mailing filter), rkn-docs ([template](../templates/consent-ads.md)). You: stop
+  mailing to the collected base and delete the contacts without consent; leave the AI agent the search for companies and
+  the drafts, and the sending — only to those who agreed.
 
-### Р7 · Счётчики и cookie · важно
-- **Что.** Яндекс Метрика и другие российские счётчики — только после «Принять» в баннере с двумя равными
-  кнопками; «Отказаться» реально отключает счётчики. Google Analytics и зарубежные пиксели не ставь вовсе — это
-  уже не только вопрос cookie, а передача данных за рубеж, а по строгому толкованию и сбор в зарубежную базу
-  **[спорно]** (пункт З6).
-- **Норма.** Прямой нормы о cookie нет **[спорно]**. Второй кассационный суд общей юрисдикции (дело № 16-9987/2022)
-  отнёс cookie и идентификаторы устройства к ПД. Если стоит только cookie входа и счётчиков нет, баннер не
-  обязателен — хватит строки в политике **[спорно]**.
-- **Как проверить.** Скрипт находит счётчики (`Р7`, `З6`). Живьём (человек): окно инкогнито → F12 → Network →
-  обнови страницу и ничего не нажимай → нет запросов к `mc.yandex.ru`, `google-analytics.com`,
-  `googletagmanager.com`. Частая ошибка: баннер кладёт выбор в localStorage, а код счётчика его не читает.
-- **Как исправить.** rkn-fixer по [../fix-patterns.md](../fix-patterns.md#counters-only-after-consent).
+### Р7 · Counters and cookies · important
+- **What.** Яндекс Метрика and other Russian counters — only after «Принять» in a banner with two equal buttons;
+  «Отказаться» really turns the counters off. Do not install Google Analytics and foreign pixels at all — this is no
+  longer only a cookie question but a transfer of data abroad, and under a strict interpretation also collection into a
+  foreign database **[спорно]** (item З6).
+- **Law.** There is no direct rule on cookies **[спорно]**. Второй кассационный суд общей юрисдикции (дело
+  № 16-9987/2022) classed cookies and device identifiers as personal data (ПД). If there is only a login cookie and no
+  counters, a banner is not mandatory — a line in the policy is enough **[спорно]**.
+- **How to check.** The script finds counters (`Р7`, `З6`). Live (human): incognito window → F12 → Network →
+  reload the page and click nothing → no requests to `mc.yandex.ru`, `google-analytics.com`,
+  `googletagmanager.com`. A common mistake: the banner stores the choice in localStorage, but the counter code does not
+  read it.
+- **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#counters-only-after-consent).
 
-### Р8 · Подвал и реквизиты · важно
-- **Что.** С любой страницы видны ссылки на документы и почта для связи. Если продаёшь — реквизиты: ИП и компания —
-  наименование, ОГРН или ОГРНИП, адрес; самозанятый — ФИО, «плательщик НПД», ИНН **[спорно: ст. 9 ЗоЗПП прямо
+### Р8 · Footer and business details · important
+- **What.** Links to the documents and a contact email are visible from any page. If you sell — business details
+  («реквизиты»): sole proprietor («ИП») and company — name («наименование»), ОГРН or ОГРНИП, address; self-employed
+  («самозанятый») — full name («ФИО»), «плательщик НПД», ИНН **[спорно: ст. 9 ЗоЗПП прямо
   говорит об организациях и ИП]**.
-- **Норма.** Закон о защите прав потребителей (ЗоЗПП), ст. 8–9.
-- **Как проверить.** Скрипт ищет ИНН / ОГРН (`Р8`); агент — что реквизиты не выдуманы.
-- **Как исправить.** rkn-fixer ставит плейсхолдеры `{{ИНН}}`, `{{ОГРНИП}}`; цифры вписываешь ты. **Агент реквизиты
-  не выдумывает и не спрашивает паспорт.**
+- **Law.** Закон о защите прав потребителей (ЗоЗПП), ст. 8–9.
+- **How to check.** The script looks for ИНН / ОГРН (`Р8`); the agent — that the details are not made up.
+- **How to fix.** rkn-fixer puts placeholders `{{ИНН}}`, `{{ОГРНИП}}`; you fill in the numbers. **The agent does not
+  make up business details and does not ask for a passport.**
 
-### Р9 · Уведомление в РКН об обработке ПД · критично
-- **Что.** Подаётся до начала обработки, то есть до открытия регистрации. pd.rkn.gov.ru, вход через Госуслуги.
-  В реестр вносят до 30 дней. Цели перечисляются **каждая отдельно** (форма по Приказу РКН № 180 требует сведений по
-  каждой цели). Изменилось что-то (новый сервис, новая цель, переезд базы) — новое уведомление не позднее 15-го
-  числа следующего месяца.
-- **Кто освобождён.** Только обработка без средств автоматизации, ГИС и транспортная безопасность (п. 7–9 ч. 2
-  ст. 22; п. 1–6 утратили силу с 01.09.2022). Сайта и бота это не касается.
-- **Норма.** ст. 22 ч. 1, 4, 7 152-ФЗ. Штраф 13.11 ч. 10: гражданин 5–10 тыс. ₽, ИП и юрлицо 100–300 тыс. ₽.
-- **Как проверить.** Человек: ты есть в реестре операторов. Сайт РКН может не открыться без российского IP.
-- **Как исправить.** **Подаёшь только ты.** rkn-docs готовит черновик полей без твоих ФИО, ИНН и паспорта —
-  [шаблон](../templates/rkn-notice-fields.md).
+### Р9 · Notification to РКН of personal data processing · critical
+- **What.** The notification («уведомление об обработке ПД») is filed before processing starts, that is, before
+  registration opens. pd.rkn.gov.ru, login via Госуслуги. Entry into the register takes up to 30 days. The purposes are
+  listed **each separately** (the form under Приказ РКН № 180 requires information on each purpose). Something changed
+  (a new service, a new purpose, the database moved) — a new notification no later than the 15th of the following
+  month.
+- **Who is exempt.** Only processing without automation tools, state information systems (ГИС) and transport security
+  (п. 7–9 ч. 2 ст. 22; п. 1–6 lost force from 01.09.2022). This does not concern a site or a bot.
+- **Law.** ст. 22 ч. 1, 4, 7 152-ФЗ. Fine 13.11 ч. 10: citizen («гражданин») 5–10 тыс. ₽, sole proprietor («ИП») and
+  legal entity («юрлицо») 100–300 тыс. ₽.
+- **How to check.** Human: you are in the register of operators («реестр операторов»). The РКН site may not open
+  without a Russian IP.
+- **How to fix.** **Only you file it.** rkn-docs prepares a draft of the fields without your ФИО, ИНН and passport —
+  [template](../templates/rkn-notice-fields.md).
 
-### Р10 · Домен .ru, .рф, .su · критично
-- **Что.** С 01.09.2026 администратор домена подтверждает личность через Госуслуги (ЕСИА) в кабинете регистратора
-  (569-ФЗ от 29.12.2025). Без подтверждения регистраторы не дают продлить домен, сменить регистратора,
-  администратора или DNS. По обзорам, переходный период — до включения регистратора в госперечень или до
-  **18.01.2027**; регистраторы требуют подтверждение уже сейчас. Не продлил — домен освободится.
-- **Тонкости.** Домен записан на подрядчика или бывшего партнёра — подтверждать будет он; переоформи заранее.
-  Подтверждение действует год (правило регистратора Timeweb, норма закона не найдена). .com, .io — не касается.
-- **Как проверить.** Человек: кабинет регистратора → домен → администратор → «подтверждён через Госуслуги».
-- **Как исправить.** Только ты. Агент только напоминает.
+### Р10 · Domain .ru, .рф, .su · critical
+- **What.** From 01.09.2026 the domain administrator («администратор домена») confirms their identity via Госуслуги
+  (ЕСИА) in the registrar's account (569-ФЗ от 29.12.2025). Without confirmation registrars do not let you renew the
+  domain or change the registrar, the administrator or DNS. According to reviews, the transition period lasts until the
+  registrar is included in the state list («госперечень») or until **18.01.2027**; registrars already require
+  confirmation now. Not renewed — the domain will be released.
+- **Nuances.** The domain is registered to a contractor or a former partner — they will be the one to confirm;
+  re-register it in advance. Confirmation is valid for a year (a rule of the registrar Timeweb; no provision in the law
+  found). .com, .io — not affected.
+- **How to check.** Human: registrar account → domain → administrator → «подтверждён через Госуслуги».
+- **How to fix.** Only you. The agent only reminds you.
 
-### Р11 · Рекомендации по действиям пользователя · критично
-- **Что.** Сайт, приложение или бот подбирает людям из РФ материалы, товары или людей по их поведению: лента
-  «Для вас», «Вам может понравиться», «Похожие» по истории просмотров, персональная подборка в письме. Это
-  рекомендательные технологии (ст. 10.2-2 149-ФЗ, с 01.10.2023). Нужно три вещи:
-  - пометка у блока, что он подобран по действиям пользователя;
-  - документ «Правила применения рекомендательных технологий» — на русском, бесплатно и без входа: какие сведения
-    о предпочтениях собираешь и откуда, как их анализируешь, в каком виде показываешь рекомендации;
-  - почта для юридически значимых сообщений и имя владельца (ФИО или название) на сайте.
+### Р11 · Recommendations based on user actions · critical
+- **What.** A site, app or bot picks materials, products or people for people from Russia based on their behaviour: a
+  «Для вас» feed, «Вам может понравиться», «Похожие» based on viewing history, a personal selection in an email. These
+  are recommendation technologies («рекомендательные технологии») (ст. 10.2-2 149-ФЗ, from 01.10.2023). Three things are
+  needed:
+  - a label next to the block saying it was selected based on the user's actions;
+  - a document «Правила применения рекомендательных технологий» — in Russian, free and without login: what information
+    about preferences you collect and where from, how you analyse it, in what form you show recommendations;
+  - an email for legally significant messages («юридически значимые сообщения») and the owner's name (full name
+    («ФИО») or company name) on the site.
 
-  Через рекомендации нельзя нарушать права людей и показывать запрещённое. Форму пометки утверждает РКН; этот акт
-  мы не открывали **[не проверено]**.
-- **Штраф 13.56** (с 07.07.2026, 199-ФЗ; текст КоАП сверен 08.12.2026): нет пометки, правил, почты или имени —
-  гражданин 10–20 тыс. ₽, должностное лицо 30–50 тыс. ₽, юрлицо 500–700 тыс. ₽; повторно юрлицо — 1–1,4 млн ₽.
-  ИП — как должностное лицо, как и по 13.55 **[спорно]**. Таблица — [../fines.md](../fines.md).
-- **Не про тебя.** Подборка, одинаковая для всех и собранная вручную; поиск по запросу; сортировка, которую человек
-  выбрал сам. «Популярное» по просмотрам всех пользователей и ИИ-чат, который отвечает на вопрос, — серая зона
-  **[спорно]**: определение в законе широкое, а правила на одну страницу дешевле спора.
-- **Как проверить.** Агент: ищет в коде выдачу по истории конкретного пользователя — `recommend`, `for_you`,
-  `similar`, `personaliz`, события просмотров и кликов с `user_id`, по которым потом сортируется лента, векторный
-  поиск по профилю. Нашёл — ищет на сайте страницу правил, пометку у блока, почту и имя владельца (подвал —
-  [Р8](#р8--подвал-и-реквизиты--важно)).
-- **Как исправить.** rkn-docs — черновик по шаблону [recommendation-rules.md](../templates/recommendation-rules.md);
-  rkn-fixer — ссылка на правила в подвале и пометка «Подобрано по вашим действиям» у блока.
+  Recommendations must not be used to violate people's rights or to show prohibited content. The form of the label is
+  approved by РКН; we have not opened that act **[не проверено]**.
+- **Fine 13.56** (from 07.07.2026, 199-ФЗ; КоАП text checked 08.12.2026): no label, rules, email or name —
+  citizen («гражданин») 10–20 тыс. ₽, official («должностное лицо») 30–50 тыс. ₽, legal entity («юрлицо»)
+  500–700 тыс. ₽; repeat offence, legal entity — 1–1,4 млн ₽. Sole proprietor («ИП») — as an official, same as under
+  13.55 **[спорно]**. Table — [../fines.md](../fines.md).
+- **Not about you.** A selection that is the same for everyone and put together by hand; search by query; sorting the
+  person chose themselves. «Популярное» based on the views of all users and an AI chat that answers a question — a grey
+  zone **[спорно]**: the definition in the law is broad, and one page of rules is cheaper than a dispute.
+- **How to check.** Agent: looks in the code for output based on a specific user's history — `recommend`, `for_you`,
+  `similar`, `personaliz`, view and click events with `user_id` by which the feed is then sorted, vector search by
+  profile. Found — looks on the site for the rules page, the label next to the block, the owner's email and name
+  (footer — [Р8](#р8--footer-and-business-details--important)).
+- **How to fix.** rkn-docs — a draft from the template
+  [recommendation-rules.md](../templates/recommendation-rules.md); rkn-fixer — a link to the rules in the footer and the
+  label «Подобрано по вашим действиям» next to the block.
 
-**Возрастная маркировка.** Знак нужен, если контент 18+. Для сайтов, которые не СМИ, знак по распространённой
-позиции не обязателен; официального разъяснения нет **[не проверено]**.
+**Age labeling («возрастная маркировка»).** A mark is needed if the content is 18+. For sites that are not mass media
+(«СМИ»), the mark is not mandatory according to the common position; there is no official clarification
+**[не проверено]**.
