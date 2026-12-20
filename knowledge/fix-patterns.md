@@ -1,20 +1,21 @@
-# Как исправлять в коде
+# How to fix in code
 
-> Для rkn-fixer и для тебя. Только пункты, на которые в `.berkn/plan.md` есть «ок». Меньше правок — лучше:
-> один пункт — одна понятная правка. `.env` и ключи не трогаешь; новые переменные окружения оставляешь пустыми и
-> пишешь человеку, что в них положить. Новые зависимости — только с разрешения.
+> For rkn-fixer and for you. Only the items that have an «ок» in `.berkn/plan.md`. Fewer edits is better: one item —
+> one clear edit. You do not touch `.env` and keys; leave new environment variables empty and tell the person what to
+> put in them. New dependencies — only with permission.
 
-## Галочки и запись согласия
+## Checkboxes and recording consent
 
-Пункты Р3, Р5, Р6, Т5.
+Items Р3, Р5, Р6, Т5.
 
-1. **Форма.** Две обязательные галочки (соглашение, согласие на обработку ПД) и одна необязательная (рекламные
-   рассылки). У каждой — ссылка на свой документ. Ни `checked`, ни `defaultChecked`, ни `useState(true)`.
-2. **Сервер.** Обработчик регистрации отклоняет запрос без обязательных согласий (ответ 400 с понятным текстом).
-   Проверка только в браузере не считается.
-3. **Запись.** Таблица согласий, а не флаг в профиле. Тип `user_id` — как у id пользователя в проекте: в Supabase
-   это `uuid` из `auth.users`. Сразу включи RLS (правила доступа к строкам) и дай владельцу только свои строки —
-   как в BeSecurity, пункт Б1:
+1. **Form.** Two required checkboxes (agreement, consent to personal data processing («согласие на обработку ПД»))
+   and one optional (advertising mailings). Each has a link to its own document. No `checked`, no `defaultChecked`,
+   no `useState(true)`.
+2. **Server.** The registration handler rejects a request without the required consents (a 400 response with clear
+   text). A check only in the browser does not count.
+3. **Record.** A consents table, not a flag in the profile. The `user_id` type is the same as the user id in the
+   project: in Supabase it is the `uuid` from `auth.users`. Turn on RLS (row access rules) right away and give the
+   owner only their own rows — as in BeSecurity, item Б1:
 
    ```sql
    -- Supabase: id пользователя — uuid из auth.users
@@ -37,26 +38,26 @@
    -- Политик update и delete нет: запись согласия не меняют и не удаляют.
    ```
 
-   - Отзыв согласия — новая строка с `accepted = false`, старые не удаляются.
-   - Пишешь согласие при регистрации, когда входа ещё нет (`auth.uid()` пустой), — пиши с сервера серверным
-     ключом: он обходит RLS, поэтому живёт только в серверном коде (BeSecurity, пункт Б6). Права `anon` на таблицу
-     не выдавай.
-   - Не Supabase: `user_id` того же типа, что id в твоей таблице пользователей, и внешний ключ на неё. Telegram-бот
-     без своей таблицы: `user_id bigint` (Telegram user_id — целое число), пишет только сервер бота.
-4. **Версия текста.** Константа или поле в документе (`PD_CONSENT_VERSION = '2026-12-02'`); поменял текст —
-   поменял версию.
-5. **Бот.** В `/start` — ссылки на три документа и кнопки «Принимаю» и «Получать новости» (вторая необязательная).
-   До «Принимаю» бот не сохраняет ничего, кроме того, что нужно для ответа.
-6. **Рассылки.** Код отправки рекламных писем фильтрует по последнему согласию `ads = true`; в каждом письме —
-   ссылка «отписаться», которая пишет `accepted = false`.
+   - Withdrawing consent — a new row with `accepted = false`; old rows are not deleted.
+   - When you record the consent at registration, when there is no login yet (`auth.uid()` is empty) — write from the
+     server with the server key: it bypasses RLS, so it lives only in server code (BeSecurity, item Б6). Do not
+     grant `anon` rights on the table.
+   - Not Supabase: `user_id` of the same type as the id in your users table, and a foreign key to it. A Telegram bot
+     without its own table: `user_id bigint` (the Telegram user_id is an integer), written only by the bot's server.
+4. **Text version.** A constant or a field in the document (`PD_CONSENT_VERSION = '2026-12-02'`); you changed the
+   text — change the version.
+5. **Bot.** In `/start` — links to the three documents and the buttons «Принимаю» and «Получать новости» (the second
+   is optional). Until «Принимаю», the bot saves nothing except what is needed to reply.
+6. **Mailings.** The code that sends advertising emails filters by the latest consent `ads = true`; every email has
+   an «отписаться» link that writes `accepted = false`.
 
-## Счётчики только после согласия
+## Counters only after consent
 
-Пункты Р7, З6, Т11.
+Items Р7, З6, Т11.
 
-1. Удали Google Analytics, GTM с GA и зарубежные пиксели (З6) — вместе со скриптами в `layout`, `_document`,
+1. Remove Google Analytics, GTM with GA and foreign pixels (З6) — together with the scripts in `layout`, `_document`,
    `index.html`.
-2. Метрику подключай **из кода после согласия**, а не тегом в `<head>`:
+2. Connect Метрика **from code after consent**, not with a tag in `<head>`:
 
    ```js
    // одна функция, которую зовут и баннер, и загрузка страницы
@@ -72,63 +73,69 @@
    }
    ```
 
-3. Баннер: «Принять» и «Отказаться» — равные кнопки. «Принять» пишет `accepted` и зовёт `loadMetrika()`;
-   «Отказаться» пишет `rejected` и ничего не грузит. Выбор можно поменять в подвале («Настройки cookie»).
-4. Частая ошибка: баннер пишет выбор, а код счётчика его не читает. Проверь, что тег Метрики больше нигде не
-   вставлен.
-5. В Mini App не передавай в счётчик адрес с `#tgWebAppData=...` — обрежь фрагмент до инициализации.
-6. Проверка: инкогнито → F12 → Network → обновить → до «Принять» нет запросов к `mc.yandex.ru`.
+3. Banner: «Принять» and «Отказаться» — equal buttons. «Принять» writes `accepted` and calls `loadMetrika()`;
+   «Отказаться» writes `rejected` and loads nothing. The choice can be changed in the footer («Настройки cookie»).
+4. A common mistake: the banner writes the choice, but the counter code does not read it. Check that the Метрика tag
+   is not inserted anywhere else.
+5. In a Mini App do not pass to the counter the address with `#tgWebAppData=...` — cut off the fragment before
+   initialization.
+6. Check: incognito → F12 → Network → reload → before «Принять» there are no requests to `mc.yandex.ru`.
 
-## Отмена подписки и удаление карты
+## Cancelling a subscription and deleting a card
 
-Пункт О3.
+Item О3.
 
-1. В кабинете — кнопки «Отменить подписку» и «Удалить карту». Без звонков и писем в поддержку.
-2. «Удалить карту» отвязывает сохранённый способ оплаты **у платёжки** (её API), а не только скрывает его в
-   интерфейсе. После этого код не создаёт повторных списаний.
-3. «Отменить подписку» выключает автопродление; доступ — до конца оплаченного периода или с возвратом за
-   неиспользованное (по правилам возврата).
-4. Задача повторных списаний перед каждым списанием проверяет: подписка не отменена, способ оплаты не удалён.
-5. Галочка «продлевать автоматически» на экране оплаты не отмечена заранее (О4).
+1. In the account — the buttons «Отменить подписку» and «Удалить карту». No calls or emails to support.
+2. «Удалить карту» unbinds the saved payment method **at the payment provider** (its API), not only hides it in the
+   interface. After that the code does not create repeat charges.
+3. «Отменить подписку» turns off auto-renewal; access — until the end of the paid period or with a refund for the
+   unused part (according to the refund rules).
+4. The repeat-charge job checks before every charge: the subscription is not cancelled, the payment method is not
+   deleted.
+5. The «продлевать автоматически» checkbox on the payment screen is not pre-checked (О4).
 
-## Вход только российскими способами
+## Login only by Russian methods
 
-Пункты В1–В5, Т8.
+Items В1–В5, Т8.
 
-1. Сначала — способ, который остаётся: вход по российскому номеру (код по SMS или звонку), Яндекс ID, VK ID или
-   Госуслуги. Какой — решает человек: у каждого свой кабинет и договор.
-2. Потом — привязка для старых аккаунтов: человек, который входил через Google, входит по коду на свою почту и
-   привязывает телефон или Яндекс ID / VK ID. Аккаунты не удаляются.
-3. Только после этого — убрать кнопки Google, Apple, GitHub, Telegram Login Widget и выключить провайдеров в
-   настройках (Supabase → Authentication → Providers и т. п. — это делает человек в панели).
-4. Письмо пользователям заранее: «вход через Google отключаем с такого-то числа, привяжи телефон».
-5. Проверка: на странице входа нет иностранных кнопок; скрипт не находит `В1` и `В3`.
+1. First — the method that stays: login by a Russian phone number (code by SMS or call), Яндекс ID, VK ID or
+   Госуслуги. Which one — the person decides: each has its own account and contract.
+2. Then — linking for old accounts: a person who logged in through Google logs in by a code to their email and links
+   a phone or Яндекс ID / VK ID. Accounts are not deleted.
+3. Only after that — remove the Google, Apple, GitHub buttons and the Telegram Login Widget and turn off the
+   providers in the settings (Supabase → Authentication → Providers and so on — the person does this in the panel).
+4. A letter to users in advance: «вход через Google отключаем с такого-то числа, привяжи телефон».
+5. Check: there are no foreign buttons on the login page; the script does not find `В1` and `В3`.
 
-## Обезличивание перед ИИ
+## Anonymization before AI
 
-Пункт ИИ3.
+Item ИИ3.
 
-1. Перед запросом заменить ФИО, почты, телефоны, адреса, номера документов на метки `[ИМЯ_1]`, `[ПОЧТА_1]`,
-   `[ТЕЛ_1]`. Таблица «метка → значение» живёт только в памяти запроса или в базе в РФ.
-2. Регулярные выражения ловят почты и телефоны; ФИО так не ловится — нужен словарь имён или российская модель для
-   разметки. Проверь фильтр на примерах с ФИО.
-3. В запрос не уходят `user_id`, IP, история чата, если они не нужны.
-4. Ответ модели собирается обратно у тебя: метки заменяются на значения.
-5. Пометка в отчёте: обезличивание снижает риск, но **[спорно]**, перестают ли это быть ПД.
+1. Before the request, replace full names, emails, phones, addresses, document numbers with the labels `[ИМЯ_1]`,
+   `[ПОЧТА_1]`, `[ТЕЛ_1]`. The «label → value» table lives only in the memory of the request or in a database in РФ.
+2. Regular expressions catch emails and phones; full names are not caught this way — you need a dictionary of names
+   or a Russian model for markup. Test the filter on examples with full names.
+3. `user_id`, IP, chat history do not go into the request if they are not needed.
+4. The model's answer is assembled back on your side: the labels are replaced with the values.
+5. A note in the report: anonymization lowers the risk, but whether the data stops being personal data (ПД) is
+   **[спорно]**.
 
-## Реквизиты в подвале
+## Details in the footer
 
-Пункт Р8.
+Item Р8.
 
-1. В подвале — ссылки на политику, согласие, соглашение или оферту, правила возврата, почта для связи.
-2. Реквизиты — только плейсхолдеры: `{{ФИО_ИЛИ_НАИМЕНОВАНИЕ}}`, `{{ИНН}}`, `{{ОГРН_ИЛИ_ОГРНИП}}`, `{{АДРЕС}}`,
-   `{{EMAIL}}`. Для самозанятого — ФИО, «плательщик НПД», ИНН **[спорно]**. Цифры вписывает человек.
-3. Плейсхолдеры удобно держать в одном файле настроек сайта, чтобы подвал, оферта и политика брали их оттуда.
+1. In the footer — links to the policy, the consent, the agreement or offer, the refund rules, a contact email.
+2. The details — only placeholders: `{{ФИО_ИЛИ_НАИМЕНОВАНИЕ}}`, `{{ИНН}}`, `{{ОГРН_ИЛИ_ОГРНИП}}`, `{{АДРЕС}}`,
+   `{{EMAIL}}`. For a self-employed person — full name, «плательщик НПД», ИНН **[спорно]**. The person fills in the
+   numbers.
+3. It is convenient to keep the placeholders in one site settings file, so that the footer, the offer and the policy
+   take them from there.
 
-## Ссылки на документы
+## Links to documents
 
-Пункты Р2, Р4, Т4.
+Items Р2, Р4, Т4.
 
-1. Подвал на каждой странице и ссылка у каждой формы, где вводят данные.
-2. Документы — отдельные страницы (`/privacy`, `/consent`, `/terms`, `/refund`), у каждой дата и версия.
-3. Бот: ссылка на политику в описании (BotFather — делает человек), команда `/privacy`, подвал Mini App.
+1. A footer on every page and a link at every form where data is entered.
+2. The documents are separate pages (`/privacy`, `/consent`, `/terms`, `/refund`), each with a date and a version.
+3. Bot: a link to the policy in the description (BotFather — the person does this), the `/privacy` command, the
+   Mini App footer.
