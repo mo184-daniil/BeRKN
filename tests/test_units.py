@@ -1,4 +1,4 @@
-"""Мелкие функции rkn_scan.py, на которых уже были ошибки: маршруты, условия по домену, галочки, спрятанные кнопки."""
+"""Small functions of rkn_scan.py that already had bugs: routes, domain conditions, checkboxes, hidden buttons."""
 
 from __future__ import annotations
 
@@ -68,7 +68,7 @@ class Units(unittest.TestCase):
                 self.assertFalse(r.tag_hidden(tag))
 
     def test_anchor_prefilter_never_hides_a_match(self):
-        """Быстрый поиск слов-якорей не должен отбрасывать файл, в котором регулярка правила находит совпадение."""
+        """The quick search for anchor words must not drop a file in which the rule's regex finds a match."""
         checked = 0
         for dirpath, _, files in os.walk(FIXTURES):
             for name in files:
