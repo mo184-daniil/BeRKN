@@ -1,5 +1,5 @@
-# Автотесты BeRKN: скрипт rkn_scan.py на заготовках и локальном сайте 127.0.0.1, шаблоны документов, ссылки в .md.
-# Только стандартная библиотека Python: без pip, без секретов; сами тесты в интернет не ходят.
+# BeRKN autotests: the rkn_scan.py script on fixtures and a local site at 127.0.0.1, document templates, links in .md.
+# Python standard library only: no pip, no secrets; the tests themselves do not go online.
 name: tests
 
 on:
@@ -21,7 +21,7 @@ jobs:
         python: ["3.10", "3.12"]
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      PYTHONIOENCODING: utf-8  # кириллица в сообщениях упавших тестов в консоли Windows
+      PYTHONIOENCODING: utf-8  # Cyrillic in messages of failed tests in the Windows console
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,5 +29,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - name: Тесты
+      - name: Tests
         run: python -m unittest discover -s tests -v
