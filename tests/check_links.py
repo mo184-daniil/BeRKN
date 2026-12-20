@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Ссылки в .md набора BeRKN: файлы, якоря и номера разделов и правил. Только стандартная библиотека.
+"""Links in the .md files of the BeRKN set: files, anchors, and section and rule numbers. Standard library only.
 
-Проверяет:
-- относительные ссылки [текст](путь) — файл или папка существует;
-- якоря [текст](файл.md#якорь) и [текст](#якорь) — в файле есть такой заголовок (якорь — как у GitHub: строчные,
-  без знаков препинания, пробелы → «-»; повтор заголовка — «-1», «-2»);
-- «[файл.md](…), раздел N» — в файле есть заголовок «## N.» (или «### N.»);
-- «правило N» / «правила 7 и 8»: в ссылке [правило 8](README.md#правила) — пункт «8.» в списке под этим заголовком;
-  без ссылки в шаблонах документов и рядом со словами «README шаблонов» — пункт в «## Правила»
-  knowledge/templates/README.md.
+Checks:
+- relative links [text](path) — the file or folder exists;
+- anchors [text](file.md#anchor) and [text](#anchor) — the file has such a heading (anchor as on GitHub: lowercase,
+  no punctuation, spaces → «-»; a repeated heading gets «-1», «-2»);
+- «[file.md](…), раздел N» («section N») — the file has a heading «## N.» (or «### N.»);
+- «правило N» / «правила 7 и 8» («rule N» / «rules 7 and 8»): in a link [правило 8](README.md#правила) — item «8.» in
+  the list under that heading; without a link, in document templates and next to the words «README шаблонов»
+  («templates README») — an item in «## Правила» («## Rules») of knowledge/templates/README.md.
 
-Ссылки внутри `кода` и блоков ``` не проверяются. Папки с точкой и tests/fixtures пропускаются.
-Запуск: python tests/check_links.py [папка]  (по умолчанию — корень набора). Код выхода 1 — есть ошибки.
+Links inside `code` and ``` blocks are not checked. Folders starting with a dot and tests/fixtures are skipped.
+Run: python tests/check_links.py [folder]  (default: the root of the set). Exit code 1 means there are errors.
 """
 
 from __future__ import annotations
@@ -36,15 +36,15 @@ def read(path: str) -> str:
 
 
 def strip_code(text: str) -> str:
-    """Блоки ``` и `код` заменяются пробелами той же длины: номера строк не сдвигаются."""
+    """``` blocks and `code` are replaced with spaces of the same length: line numbers do not shift."""
     blank = lambda m: re.sub(r"[^\n]", " ", m.group(0))  # noqa: E731
     text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", blank, text, flags=re.M | re.S)
     return re.sub(r"`[^`\n]*`", blank, text)
 
 
 def slug(heading: str) -> str:
-    """Якорь заголовка, как его делает GitHub."""
-    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)  # [текст](ссылка) → текст
+    """Heading anchor, as GitHub makes it."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)  # [text](link) → text
     text = re.sub(r"<[^>]+>", "", text).replace("`", "").replace("*", "")
     text = re.sub(r"[^\w\- ]", "", text.strip().lower())
     return text.replace(" ", "-")
@@ -52,7 +52,7 @@ def slug(heading: str) -> str:
 
 @functools.lru_cache(maxsize=None)
 def headings(path: str) -> tuple[tuple[int, str, int], ...]:
-    """(уровень, якорь, номер строки) всех заголовков файла, с «-1», «-2» у повторов."""
+    """(level, anchor, line number) of all headings in the file, with «-1», «-2» on repeats."""
     out, seen = [], {}
     in_fence = False
     for n, line in enumerate(read(path).splitlines(), 1):
@@ -75,7 +75,7 @@ def anchors(path: str) -> set[str]:
 
 
 def numbered_items(path: str, anchor: str | None) -> set[str]:
-    """Номера пунктов списка «1.», «2.» … под заголовком-якорем (до следующего заголовка того же уровня или выше)."""
+    """Numbers of list items «1.», «2.» … under the anchor heading (up to the next heading of the same level or higher)."""
     lines = read(path).splitlines()
     heads = headings(path)
     start, end = 0, len(lines)
@@ -89,7 +89,7 @@ def numbered_items(path: str, anchor: str | None) -> set[str]:
 
 
 def numbers(spec: str) -> list[str]:
-    """«7 и 8», «5, 6, 14», «1–4» → номера."""
+    """«7 и 8», «5, 6, 14», «1–4» → numbers."""
     out = []
     for a, b in re.findall(r"(\d+)(?:\s*–\s*(\d+))?", spec):
         out += [str(x) for x in range(int(a), int(b) + 1)] if b else [a]
@@ -107,7 +107,7 @@ def md_files(root: str):
 
 
 def check(root: str) -> list[str]:
-    """Список ошибок «файл:строка: что не так»; пустой — всё в порядке."""
+    """List of errors «file:line: what is wrong»; empty means all is fine."""
     root = os.path.abspath(root)
     rules_readme = os.path.join(root, TEMPLATES_README)
     problems: list[str] = []
@@ -142,12 +142,12 @@ def check(root: str) -> list[str]:
             for m in SECTION_REF_RX.finditer(line):
                 full = os.path.normpath(os.path.join(base, m.group(1)))
                 if not os.path.exists(full):
-                    continue  # о несуществующем файле уже сказано выше
+                    continue  # the missing file was already reported above
                 text = read(full)
                 for num in re.findall(r"\d+(?:\.\d+)*", m.group(2)):
                     if not re.search(rf"^#{{2,4}}\s+{re.escape(num)}[.\s]", text, re.M):
                         problems.append(f"{where}: в {m.group(1)} нет раздела {num}")
-            # «правила 7 и 8» без ссылки — о правилах шаблонов (в самих шаблонах или рядом с «README шаблонов»)
+            # «правила 7 и 8» without a link refer to the template rules (inside the templates or next to «README шаблонов»)
             if (in_templates or "README шаблонов" in line or "templates README" in line) and os.path.exists(rules_readme):
                 no_links = LINK_RX.sub(lambda x: " " * len(x.group(0)), line)
                 have = numbered_items(rules_readme, "правила") or numbered_items(rules_readme, "rules")
