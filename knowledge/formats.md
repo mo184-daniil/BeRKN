@@ -48,7 +48,7 @@ marks themselves; if writing is forbidden, they return the text and the main ses
 «Со слов владельца» (the owner's words) — answers to what is not visible from the code (the country of the database,
 spreadsheets with customers, notifications already filed): one line per item, as the person wrote it, with a date.
 Through it the item gets «✓ со слов владельца» (or ✗, if the answer is «за рубежом»), and the drafts get the ✓ variant
-([rule 8](templates/README.md#правила)). «Выложено» (deployed) — the stage 4 edits are already on the live site:
+([rule 8](templates/README.md#rules)). «Выложено» (deployed) — the stage 4 edits are already on the live site:
 until then the recheck looks only at the code.
 
 ## report-<дата>.md
