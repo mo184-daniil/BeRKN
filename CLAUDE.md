@@ -1,19 +1,19 @@
 @AGENTS.md
 
-## Только для Claude Code
+## Claude Code only
 
-- **Агенты** в `agents/`: `rkn-auditor` (этапы 0–1 и 5, только чтение; файлов не пишет — возвращает отчёт текстом,
-  его записывает главная сессия: сабагенту запись отчётов бывает запрещена), `rkn-fixer` (код по одобренным
-  пунктам), `rkn-docs` (черновики документов; запись отказана — возвращает текст). Агенты тонкие: роль, права,
-  модель и путь к скиллу этапа. Знания не дублируют.
-- **Модели:** все `inherit`. Этап 5 — тот же `rkn-auditor` с `model: sonnet` при вызове: проверяются только
-  исправленные пункты по готовым командам. Обоснование — в комментарии внутри каждого агента.
-- **Плагин:** корень репозитория = корень плагина, `.claude-plugin/plugin.json` и `.claude-plugin/marketplace.json`
-  (источник `"./"`). Команда плагина — `/berkn:berkn`; при ручной установке — `/berkn`.
-- `${CLAUDE_PLUGIN_ROOT}` (только так, в фигурных скобках) Claude Code подставляет в текст скиллов и агентов при
-  загрузке. В окружении Bash такой переменной нет — в командах нужен уже подставленный путь. При ручной установке
-  не подставляется, поэтому везде есть запасной порядок поиска (`.claude/berkn/knowledge/` и т. д.) и Glob по кэшу
-  плагинов: `<папка настроек>/plugins/cache/berkn/berkn/<версия>/`. В тексте запасного пути саму переменную не пиши:
-  она подставится и там.
-- Во frontmatter скиллов — только `name` и `description` (чтобы читали Codex и Cursor); у агентов — `name`,
+- **Agents** in `agents/`: `rkn-auditor` (stages 0–1 and 5, read-only; writes no files — returns the report as text,
+  the main session writes it: a subagent is sometimes denied writing reports), `rkn-fixer` (code for approved
+  items), `rkn-docs` (document drafts; if writing is denied, returns the text). The agents are thin: role, permissions,
+  model and the path to the stage skill. They do not duplicate knowledge.
+- **Models:** all `inherit`. Stage 5 is the same `rkn-auditor` with `model: sonnet` at call time: only the fixed
+  items are checked, using ready-made commands. The reasoning is in a comment inside each agent.
+- **Plugin:** repo root = plugin root, `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
+  (source `"./"`). The plugin command is `/berkn:berkn`; with manual install — `/berkn`.
+- Claude Code substitutes `${CLAUDE_PLUGIN_ROOT}` (only in this form, in curly braces) into the text of skills and
+  agents on load. The Bash environment has no such variable — commands need the already substituted path. With manual
+  install it is not substituted, so everywhere there is a fallback search order (`.claude/berkn/knowledge/` etc.) and a
+  Glob over the plugin cache: `<папка настроек>/plugins/cache/berkn/berkn/<версия>/`. Do not write the variable itself
+  in the fallback path text: it gets substituted there too.
+- Skill frontmatter has only `name` and `description` (so that Codex and Cursor read it); agents have `name`,
   `description`, `tools`, `model`, `color`.
