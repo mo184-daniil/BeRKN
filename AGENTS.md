@@ -53,3 +53,8 @@ Save tokens: in the checklist, read `knowledge/checklist/INDEX.md` first, then o
   rules and the links in .md files (separately — `python tests/check_links.py`). A new rule or a fixed false positive in
   the script — a fixture in `tests/fixtures/` and a check in `tests/test_scan_code.py`. On GitHub the same tests run on
   push and pull request (`.github/workflows/tests.yml`: Ubuntu and Windows, Python 3.10 and 3.12).
+- Language of the files: everything for AI and maintainers (AGENTS.md, CLAUDE.md, skills, agents, knowledge, code
+  comments) is in English. Everything the person sees stays Russian: messages to the person, the text of `.berkn/`
+  files, document templates and drafts, strings that scripts print, trigger phrases in skill descriptions, quotes.
+  Words that scripts, tests or other files look for by their text (severity values, statuses, section names) stay as
+  they are, unless the code changes in the same commit and the tests pass.
