@@ -49,7 +49,7 @@ of 152-ФЗ (the list of countries), not the КоАП. How such cases are qualif
 - **Why ч. 10 is [спорно].** Its text is about notification "of the intention to carry out processing", while the notification about
   cross-border transfer under part 3 art. 12 is filed separately. In retellings there is case А07-27941/2025 (АС Республики
   Башкортостан, 08.09.2025): children's data was sent to the United Kingdom without notification — qualified under ч. 10,
-  the fine was replaced with a warning (art. 4.1.1 КоАП) **[не проверено: the court act itself was not opened]**.
+  the fine was replaced with a warning (art. 4.1.1 КоАП) **[не проверено: сам судебный акт не открыт]**.
 - **Why ч. 1 is [спорно].** This is what law-firm reviews suggest; no court act was found.
 - Some reviews also name art. 19.7 (failure to provide information): legal entity 3–5 тыс. ₽ — no practice found.
 - **Do not confuse** with ч. 8–9: millions of rubles for "data abroad" is a database with Russians' data not in Russia
@@ -62,14 +62,14 @@ of 152-ФЗ (the list of countries), not the КоАП. How such cases are qualif
 
 | Violation | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|
-| Authorization of users from Russia by the wrong methods (Google, Apple, foreign email, etc.) | 10–20 тыс. | 30–50 тыс. | 30–50 тыс. as official **[спорно: some reviews say 10–20 тыс.]** | 500–700 тыс. |
+| Authorization of users from Russia by the wrong methods (Google, Apple, foreign email, etc.) | 10–20 тыс. | 30–50 тыс. | 30–50 тыс. as official **[спорно: в части обзоров — 10–20 тыс.]** | 500–700 тыс. |
 
 Art. 13.55 (as amended 01.10.2026) has no separate part for repetition. The "up to 1,4 млн ₽ for a repeat" from reviews belongs to
 art. 13.56 part 4 — checked against the КоАП text on 08.12.2026 (table below).
 
 ## Recommendations based on user actions — КоАП 13.56 (from 07.07.2026, 199-ФЗ)
 
-КоАП text as amended 04.08.2026, checked 08.12.2026. Item [Р11](checklist/1-registration.md#р11--recommendations-based-on-user-actions--critical).
+КоАП text as amended 04.08.2026, checked 08.12.2026. Item [Р11](checklist/1-registration.md#р11--recommendations-based-on-user-actions--критично).
 
 | Violation | Part | Individual | Official | ИП | Legal entity |
 |---|---|---|---|---|---|

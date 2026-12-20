@@ -9,9 +9,9 @@
 note to ст. 2.4 КоАП **[спорно: часть обзоров приравнивает ИП к гражданам — 10–20 тыс. ₽]**. There is no separate
 part on a repeat violation in ст. 13.55; the figure «до 1,4 млн ₽» from reviews is a repeat violation under the
 neighboring ст. 13.56 on recommendations (checked against the КоАП text on 08.12.2026, item
-[Р11](1-registration.md#р11--recommendations-based-on-user-actions--critical)).
+[Р11](1-registration.md#р11--recommendations-based-on-user-actions--критично)).
 
-### В1 · No login through foreign services · critical
+### В1 · No login through foreign services · критично
 - **What.** For users from the RF the following are not allowed: «Войти через Google», Apple ID, GitHub, Facebook, X,
   Microsoft, Discord, foreign social networks and foreign email as a login method.
 - **How to check.** Script (`В1`): `signInWithOAuth({ provider: 'google' })`, `GoogleProvider`, `next-auth/providers/*`,
@@ -31,7 +31,7 @@ neighboring ст. 13.56 on recommendations (checked against the КоАП text on
 - **How to fix.** rkn-fixer: remove the buttons and providers for users from the RF and provide a Russian method (В2)
   without losing old accounts (В5). The procedure — [../fix-patterns.md](../fix-patterns.md#login-only-by-russian-methods).
 
-### В2 · There is a Russian login method · critical
+### В2 · There is a Russian login method · критично
 - **What.** Allowed: a Russian phone number, Госуслуги (ЕСИА), Единая биометрическая система (Unified Biometric
   System), a Russian information system («российская информационная система») — for example, Яндекс ID, VK ID.
 - **How to check.** The script (`В2`) sees Яндекс ID, VK ID, ЕСИА. Agent: phone login with code verification, the
@@ -39,22 +39,22 @@ neighboring ст. 13.56 on recommendations (checked against the КоАП text on
 - **How to fix.** rkn-fixer connects the method you chose. You set up the keys and access to the Яндекс, VK and SMS
   gateway dashboards yourself; the agent writes the code and leaves the environment variables empty.
 
-### В3 · No Telegram login on the website · critical
+### В3 · No Telegram login on the website · критично
 - **What.** According to a РКН answer (ppc.world, 21.07.2026), authorization («авторизация») on a **website** by
   Telegram ID is not allowed: Telegram Login Widget and «Войти через Telegram» are banned. Inside a Mini App it is a
   gray area: according to one of the authors of the law, "there is no authorization" («авторизации нет»), it is on
-  Telegram's side. There is no enforcement practice yet — item [Т8](8-telegram.md#т8--login--critical).
+  Telegram's side. There is no enforcement practice yet — item [Т8](8-telegram.md#т8--login--критично).
 - **How to check.** Script (`В3`): `telegram-widget.js`, `data-telegram-login`, `oauth.telegram.org`.
 - **How to fix.** The web version — login by a Russian number, through Госуслуги, Яндекс ID or VK ID.
 
-### В4 · Email and password login · important
+### В4 · Email and password login · важно
 - **[спорно]** В списке способов из 149-ФЗ почты нет, но и прямого запрета входа «почта + пароль» в тексте нет.
   Обзоры расходятся: одни относят к запрещённым любую иностранную почту (Gmail, Outlook), другие считают, что ручной
   ввод почты как логина под запрет не попадает. Разъяснений РКН не нашлось.
 - **What to do.** Decide with a lawyer. The safest option — the main login through a method from В2, email — for
   messages.
 
-### В5 · Old accounts are not lost · important
+### В5 · Old accounts are not lost · важно
 - **What.** You removed the Google button — people who logged in only through it will not be able to log in. The law
   does not require deleting their accounts.
 - **How to fix.** rkn-fixer: link a phone or Яндекс ID / VK ID to the existing account (by a matching verified email or

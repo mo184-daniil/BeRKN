@@ -5,7 +5,7 @@
 > also be an operator (п. 2 ст. 3 152-ФЗ). Laws as of 02.12.2026.
 > Not legal advice. Fines with amounts — [../fines.md](../fines.md).
 
-### Р1 · Data map · critical
+### Р1 · Data map · критично
 - **What.** A table: field → where it is stored (service, country) → why → basis → retention period → how it is
   deleted → who it goes to (service, country). Everything rests on it: the policy, the consent, the notifications to
   РКН. The documents are written from it, not from a builder's template.
@@ -13,7 +13,7 @@
   migrations, logs, cookies and localStorage, emails, API calls. How to build it — [../data-map.md](../data-map.md).
 - **How to fix.** The auditor agent builds it at stage 1; you check that nothing is forgotten.
 
-### Р2 · Personal data processing policy · important
+### Р2 · Personal data processing policy · важно
 - **What.** A separate page. Inside — what is in the data map: which data, why, where it is stored, who it goes to
   (including abroad), when it is deleted. A link in the footer and next to every form. РКН compares the purposes in the
   policy («политика обработки ПД») with the purposes in the notification («уведомление об обработке ПД»).
@@ -24,7 +24,7 @@
 - **How to fix.** Draft — rkn-docs from the [template](../templates/privacy-policy.md). Links in the footer and next to
   forms — rkn-fixer. You publish it, after a lawyer.
 
-### Р3 · Consent to personal data processing — as a separate document · critical
+### Р3 · Consent to personal data processing — as a separate document · критично
 - **What.** Since 01.09.2025 consent («согласие на обработку ПД») is given
   «отдельно от иной информации (иных документов)» (separately from other information (other documents)): its own page
   with the text and its own checkbox. A «соглашаюсь с политикой» clause inside the public offer («оферта») no longer
@@ -38,13 +38,13 @@
 - **How to check.** Agent: a separate page, a separate checkbox, the purposes match the map.
 - **How to fix.** rkn-docs — from the [template](../templates/consent-pd.md); rkn-fixer — the checkbox (Р5).
 
-### Р4 · User agreement or public offer · important
+### Р4 · User agreement or public offer · важно
 - **What.** If there is registration or a personal account, you need a separate document («пользовательское
   соглашение»), not the policy. It is accepted with a checkbox. A paid service — a public offer («оферта») (group О).
 - **Law.** ГК РФ ст. 435–438.
 - **How to fix.** rkn-docs — from the [template](../templates/terms-offer.md).
 
-### Р5 · Checkboxes in the registration form · critical
+### Р5 · Checkboxes in the registration form · критично
 - **What.** Two mandatory ones (the agreement, consent to personal data processing («согласие на обработку ПД»)), one
   optional (advertising mailings). **None is pre-ticked.** The server does not create an account without the mandatory
   checkboxes — a check only in the browser does not count. The database records who accepted which version of which
@@ -55,7 +55,7 @@
   the server, the consents table. Live: submit the form without the checkboxes — there must be an error.
 - **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#checkboxes-and-recording-consent).
 
-### Р6 · Consent to advertising mailings · important
+### Р6 · Consent to advertising mailings · важно
 - **What.** Its own checkbox, optional for registration. Every advertising email has «отписаться» (unsubscribe).
   Service emails (login code, receipt, password change) are not advertising; they do not need separate consent
   («отдельное согласие»).
@@ -66,7 +66,7 @@
   ст. 6 152-ФЗ lost force); the one who processes the data proves it is lawful (ч. 2 ст. 10.1). If the data was not
   received from the person themselves — before processing starts, tell them who you are, why you need it and where you
   got it (ч. 3 ст. 18 152-ФЗ; exceptions — ч. 4). A bought database —
-  [У5](6-leak.md#у5--you-do-not-buy-or-keep-other-peoples-databases--critical).
+  [У5](6-leak.md#у5--you-do-not-buy-or-keep-other-peoples-databases--критично).
 - **Cold emails.** An offer to buy is advertising, even if an AI agent or a mailing service wrote and sent it.
   Writing to a company and addressing someone by name do not save you: Санкт-Петербургское УФАС on 09.04.2026
   (дело № 078/05/18-594/2026) found an offer to a firm's CEO to be improper advertising («ненадлежащая реклама») (per a
@@ -82,7 +82,7 @@
   mailing to the collected base and delete the contacts without consent; leave the AI agent the search for companies and
   the drafts, and the sending — only to those who agreed.
 
-### Р7 · Counters and cookies · important
+### Р7 · Counters and cookies · важно
 - **What.** Яндекс Метрика and other Russian counters — only after «Принять» in a banner with two equal buttons;
   «Отказаться» really turns the counters off. Do not install Google Analytics and foreign pixels at all — this is no
   longer only a cookie question but a transfer of data abroad, and under a strict interpretation also collection into a
@@ -96,7 +96,7 @@
   read it.
 - **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#counters-only-after-consent).
 
-### Р8 · Footer and business details · important
+### Р8 · Footer and business details · важно
 - **What.** Links to the documents and a contact email are visible from any page. If you sell — business details
   («реквизиты»): sole proprietor («ИП») and company — name («наименование»), ОГРН or ОГРНИП, address; self-employed
   («самозанятый») — full name («ФИО»), «плательщик НПД», ИНН **[спорно: ст. 9 ЗоЗПП прямо
@@ -106,7 +106,7 @@
 - **How to fix.** rkn-fixer puts placeholders `{{ИНН}}`, `{{ОГРНИП}}`; you fill in the numbers. **The agent does not
   make up business details and does not ask for a passport.**
 
-### Р9 · Notification to РКН of personal data processing · critical
+### Р9 · Notification to РКН of personal data processing · критично
 - **What.** The notification («уведомление об обработке ПД») is filed before processing starts, that is, before
   registration opens. pd.rkn.gov.ru, login via Госуслуги. Entry into the register takes up to 30 days. The purposes are
   listed **each separately** (the form under Приказ РКН № 180 requires information on each purpose). Something changed
@@ -121,7 +121,7 @@
 - **How to fix.** **Only you file it.** rkn-docs prepares a draft of the fields without your ФИО, ИНН and passport —
   [template](../templates/rkn-notice-fields.md).
 
-### Р10 · Domain .ru, .рф, .su · critical
+### Р10 · Domain .ru, .рф, .su · критично
 - **What.** From 01.09.2026 the domain administrator («администратор домена») confirms their identity via Госуслуги
   (ЕСИА) in the registrar's account (569-ФЗ от 29.12.2025). Without confirmation registrars do not let you renew the
   domain or change the registrar, the administrator or DNS. According to reviews, the transition period lasts until the
@@ -133,7 +133,7 @@
 - **How to check.** Human: registrar account → domain → administrator → «подтверждён через Госуслуги».
 - **How to fix.** Only you. The agent only reminds you.
 
-### Р11 · Recommendations based on user actions · critical
+### Р11 · Recommendations based on user actions · критично
 - **What.** A site, app or bot picks materials, products or people for people from Russia based on their behaviour: a
   «Для вас» feed, «Вам может понравиться», «Похожие» based on viewing history, a personal selection in an email. These
   are recommendation technologies («рекомендательные технологии») (ст. 10.2-2 149-ФЗ, from 01.10.2023). Three things are
@@ -156,7 +156,7 @@
 - **How to check.** Agent: looks in the code for output based on a specific user's history — `recommend`, `for_you`,
   `similar`, `personaliz`, view and click events with `user_id` by which the feed is then sorted, vector search by
   profile. Found — looks on the site for the rules page, the label next to the block, the owner's email and name
-  (footer — [Р8](#р8--footer-and-business-details--important)).
+  (footer — [Р8](#р8--footer-and-business-details--важно)).
 - **How to fix.** rkn-docs — a draft from the template
   [recommendation-rules.md](../templates/recommendation-rules.md); rkn-fixer — a link to the rules in the footer and the
   label «Подобрано по вашим действиям» next to the block.

@@ -6,7 +6,7 @@
 > first payment.
 > Fines with amounts — [../fines.md](../fines.md).
 
-### О1 · Public offer · critical
+### О1 · Public offer · критично
 - **What.** The public offer («оферта») — wherever you take money: subject, price, how payment and the service are
   made, the subscription and how to cancel it, refunds, company details («реквизиты»). The person accepts it with a
   checkbox or by paying.
@@ -14,7 +14,7 @@
 - **How to fix.** rkn-docs — from the [template](../templates/terms-offer.md). Company details are placeholders; you
   fill in the numbers yourself.
 
-### О2 · Cancellation and refund · important
+### О2 · Cancellation and refund · важно
 - **What.** The person may refuse the service at any time and pay only for what they have already received. You must
   not write «возврата нет» or «возврат только 14 дней».
 - **Law.** ЗоЗПП ст. 32, ГК РФ ст. 782. Terms that infringe consumer rights («условия, ущемляющие права
@@ -22,7 +22,7 @@
 - **[спорно]** Как считать «уже полученное» в цифровой подписке (по дням, по открытым материалам) — решай с юристом.
 - **How to fix.** rkn-docs — [cancellation and refund rules («правила отказа и возврата»)](../templates/refund-rules.md).
 
-### О3 · Subscription auto-renewal · critical
+### О3 · Subscription auto-renewal · критично
 - **What the law requires.** From 01.03.2026 (376-ФЗ от 15.10.2025, п. 4.2 ст. 16.1 ЗоЗПП): if the person has
   withdrawn the saved payment details («сохранённые реквизиты») — including by deleting the card in their account —
   you must not charge them. The withdrawal must be accepted, including in electronic form.
@@ -35,7 +35,7 @@
   Whether your payment provider has recurring payments for your legal form (for example, for the self-employed
   («самозанятые»)) — ask its support.
 
-### О4 · No pre-ticked paid options · important
+### О4 · No pre-ticked paid options · важно
 - **What.** The person turns on everything paid themselves: add-ons, «продлить автоматически», insurance, extended
   plans.
 - **Law.** ЗоЗПП п. 3.1 ст. 16 — the ban on automatic consent marks («запрет автоматических отметок о согласии»).
@@ -43,7 +43,7 @@
 - **How to check.** Script (`Р5` — pre-ticked checkboxes) + the agent looks at the payment screen.
 - **How to fix.** rkn-fixer: remove `checked` / `defaultChecked`; the default state is off.
 
-### О5 · Receipts · important
+### О5 · Receipts · важно
 - **Self-employed** («самозанятый») — a receipt («чек») from «Мой налог» for every payment (422-ФЗ, ст. 14): for a card
   payment or a transfer — at the moment of settlement, for other non-cash payments — by the 9th of the following
   month. For a violation — a fine of 20% of the amount, 100% if repeated (ст. 129.13 НК РФ). Many payment providers
@@ -53,15 +53,15 @@
 - **Who.** You connect it yourself. The agent checks that the code has no payments that bypass the payment provider
   with receipts.
 
-### О6 · Cryptocurrency · critical
+### О6 · Cryptocurrency · критично
 - **What.** You must not accept digital currency («цифровая валюта») as payment for your goods and services in the
   RF. Now this is 282-ФЗ от 04.08.2026 «О цифровых валютах и цифровых правах» (from 01.09.2026, some of the payment
   rules — from 01.07.2027, according to reviews); ст. 14 259-ФЗ is no longer in force. Telegram Stars → TON is a
-  separate question, item [Т10](8-telegram.md#т10--money-in-the-bot--critical).
+  separate question, item [Т10](8-telegram.md#т10--money-in-the-bot--критично).
 - **How to check.** Script (`О6`): crypto payment providers, TON Connect, USDT.
 - **How to fix.** Remove crypto payments; the decision is yours, with a lawyer.
 
-### О7 · Russian language · important
+### О7 · Russian language · важно
 - **What.** From 01.03.2026 (168-ФЗ от 24.06.2025, ст. 10.1 ЗоЗПП) information for the consumer («информация для
   потребителя») is in Russian. A foreign word is allowed only if an equivalent Russian one stands next to it,
   identical in content and design (according to reviews). On 28.02.2026 Роспотребнадзор clarified that this applies
@@ -72,7 +72,7 @@
   translation — no).
 - **How to fix.** rkn-fixer: translate the labels; the English goes next to them, in the same font.
 
-**Income promises** on a landing page are advertising: item [РК5](3-ads.md#рк5--no-income-promises--important).
+**Income promises** on a landing page are advertising: item [РК5](3-ads.md#рк5--no-income-promises--важно).
 
 **You sell physical goods** (not services and not a subscription) — the new Правила продажи товаров (Rules for the
 Sale of Goods) also apply (постановление Правительства № 657 от 30.05.2026, from 01.09.2026, replaced № 2463).

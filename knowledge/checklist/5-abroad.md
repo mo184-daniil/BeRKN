@@ -4,7 +4,7 @@
 > 02.12.2026.
 > Not legal advice. Fines — [../fines.md](../fines.md).
 
-### З1 · Database with Russians' data — in Russia · critical
+### З1 · Database with Russians' data — in Russia · критично
 - **What.** From 01.07.2025 (ч. 5 ст. 18 152-ФЗ as supplemented, in the wording of 23-ФЗ of 28.02.2025) recording,
   systematisation, accumulation, storage, clarification and retrieval («запись, систематизация, накопление, хранение,
   уточнение и извлечение») of data of citizens of Russia «с использованием баз данных, находящихся за пределами» РФ
@@ -34,14 +34,14 @@
 - **How to fix.** You choose and pay for the provider. Moving is a separate task: rkn-fixer prepares a migration plan
   and script only after «ок», and checks that nothing was lost.
 
-### З2 · Copies and backups · important
+### З2 · Copies and backups · важно
 - **[спорно]** Whether you may keep a copy of a Russian database abroad. Earlier the answer was: primary recording in
   Russia, the copy is formalised as a cross-border transfer («трансграничная передача»). After 23-ФЗ the safe answer is
   stricter: backups and replicas — also in Russia.
 - **How to check.** Agent: where backups are written (S3, Backblaze, Google Drive), replicas, logs with personal data
   («ПД») (Sentry, Datadog).
 
-### З3 · All foreign data recipients · critical
+### З3 · All foreign data recipients · критично
 - **What.** Data goes abroad if it is received by an AI API, function hosting, an email mailing service, SMS,
   analytics, an error service, a foreign payment provider, a file storage. This is cross-border transfer
   («трансграничная передача») (ст. 12 152-ФЗ; definition — п. 11 ст. 3). Each such service is a row in the data map
@@ -51,7 +51,7 @@
 - **How to fix.** For each flow, three options: remove the data from the flow → move to a Russian provider → formalise
   the transfer (legal basis («основание»), policy, notification — З4).
 
-### З4 · Notification of cross-border transfer · critical
+### З4 · Notification of cross-border transfer · критично
 - **What.** The notification («уведомление о трансграничной передаче») is filed with РКН **before** the transfer starts
   (ч. 3 ст. 12): countries, recipients, what data and why. To countries that are not on the list «с адекватной защитой»
   (with adequate protection), the transfer starts no earlier than 10 working days after filing; РКН may ban or restrict
@@ -65,7 +65,7 @@
 - **Who.** You file it yourself on pd.rkn.gov.ru. rkn-docs prepares a draft of the fields
   ([template](../templates/rkn-notice-fields.md)).
 
-### З5 · Assignment to processors · important
+### З5 · Assignment to processors · важно
 - **What.** Hosting, a cloud database, an email service, a payment provider, an AI API process data under your
   assignment («поручение»). Under ч. 3 ст. 6 152-ФЗ, an assignment is a contract with mandatory content: list of
   actions, purposes, confidentiality, the requirements of ст. 19, notification of incidents. Standard data processing
@@ -73,7 +73,7 @@
 - **What to do.** With Russian providers, look for a contract or public offer («оферта») with an assignment to process
   personal data («поручение на обработку ПД»). Processors — into the policy.
 
-### З6 · No Google Analytics or foreign pixels · critical
+### З6 · No Google Analytics or foreign pixels · критично
 - **What.** Google Analytics, Google Tag Manager with GA, Meta, TikTok pixels, Hotjar, Microsoft Clarity send visitor
   data to foreign servers. This is a transfer abroad (ст. 12) — without a notification and a legal basis («основание»)
   it is a violation. Whether the counter itself is also "collection into a foreign database" («сбором в зарубежную
@@ -83,7 +83,7 @@
 - **How to fix.** rkn-fixer removes the counter code; replacement — Яндекс Метрика behind the banner (Р7) or your own
   server.
 
-### З7 · Messages to customers via foreign messengers and email · important
+### З7 · Messages to customers via foreign messengers and email · важно
 - **What.** A notification to the **owner** «пришла оплата 990 ₽, ссылка» — there is nothing to transfer. A message to
   a **customer** via Telegram, WhatsApp or foreign email is already a transfer of personal data («ПД»): the recipient
   itself (chat_id, number, email) is personal data. РКН names the lack of personal data localisation («локализация ПД»)
@@ -94,7 +94,7 @@
 - **How to fix.** The recipient — into the data map, the policy and the notification (З4); where possible — a Russian
   mailing service.
 
-### З8 · Customer data outside the code: spreadsheets, forms, CRM · critical
+### З8 · Customer data outside the code: spreadsheets, forms, CRM · критично
 - **What.** The service's database may be in Russia, while the customer list lies next to it: in a Google Sheet, on
   Drive, in Notion, Airtable, a foreign CRM, in an export for the accountant or for a mailing. Names, phones and emails
   of Russians there are the same data as in З1, and the rule is the same: not in a foreign database. Google Forms on

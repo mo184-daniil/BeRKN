@@ -6,7 +6,7 @@
 > Technical protection is checked by BeSecurity; here — what the law requires. Laws as of 02.12.2026.
 > Not legal advice. Fines — [../fines.md](../fines.md).
 
-### У1 · No open dumps, `.env`, `.git`, databases without protection · critical
+### У1 · No open dumps, `.env`, `.git`, databases without protection · критично
 - **What.** `/backup.zip`, `/db.sql`, `/dump.sql`, `/.env`, `/.git/config` are not served by the site; the database
   cannot be read with a public key from the browser; there are no keys with access to the data in the repository.
 - **Fine.** A leak («утечка») — 13.11 ч. 12–14 (sole proprietor («ИП») and legal entity («юрлицо») from 3 to 15 млн ₽
@@ -20,7 +20,7 @@
 - **How to fix.** Closing the address and reissuing the keys — BeSecurity. If the file was open and had personal data
   («ПД») in it — this is already an incident («инцидент»): У2.
 
-### У2 · Leak plan · critical
+### У2 · Leak plan · критично
 - **What.** One page in advance: who closes the hole, who reissues the keys, who writes what to РКН.
   - **24 hours** — the first notification to РКН about the incident («инцидент») that occurred: what happened, presumed
     causes and harm, measures taken, contact.
@@ -32,7 +32,7 @@
   fine for the leak itself.
 - **How to fix.** rkn-docs — from the [template](../templates/leak-plan.md). You file the notification.
 
-### У3 · Retention periods and deletion · important
+### У3 · Retention periods and deletion · важно
 - **What.** Every field in the data map has a retention period («срок хранения»). Once the purpose is achieved (account
   deleted, contract performed) — the data is destroyed («уничтожаются») within 30 days (ч. 4 ст. 21 152-ФЗ). Consent
   withdrawn («отзыв согласия») — also 30 days (ч. 5 ст. 21), unless there is another legal basis («основание»). Logs
@@ -42,12 +42,12 @@
 - **How to fix.** rkn-fixer: a button or address for a deletion request, a cleanup job by retention period — after
   «ок».
 
-### У4 · You do not collect unnecessary data · nice to have
+### У4 · You do not collect unnecessary data · желательно
 - **What.** Fewer fields — a smaller leak, a shorter policy, a simpler notification. Do not ask for phone, date of
   birth, city if they are not needed for the service. Do not write users' emails, tokens and texts to the logs.
 - **How to check.** Agent: fields in the data map without a clear purpose — candidates for removal.
 
-### У5 · You do not buy or keep other people's databases · critical
+### У5 · You do not buy or keep other people's databases · критично
 - **What.** From 11.12.2024 ст. 272.1 УК РФ (421-ФЗ of 30.11.2024) is in force: illegal use, transfer, collection and
   storage of computer information with personal data («ПД») obtained illegally. ч. 1 — up to 4 years; with
   cross-border transfer («трансграничная передача») (ч. 4) — up to 8 years; creating a resource for illegal storage
