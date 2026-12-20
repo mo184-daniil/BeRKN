@@ -1,32 +1,33 @@
-# Форматы файлов в проекте пользователя
+# File formats in the user's project
 
-> Всё, что пишет BeRKN, лежит в папке `.berkn/` в корне **текущей рабочей копии** — там, где открыт агент
-> (`git rev-parse --show-toplevel`; без git — текущая папка). Секретов там нет, но есть карта данных и найденные
-> дыры, поэтому в git папка не попадает: создавая её, сразу положи `.berkn/.gitignore` с одной строкой `*` (папка
-> игнорирует сама себя; скрипт с `--out .berkn/…` делает это сам). Репозиторий от этого не меняется, и это
-> работает в git worktree. Другие варианты — по желанию человека: строка `.berkn/` в `.git/info/exclude`
-> (локально, только у него) или в `.gitignore` проекта (правка репозитория — только с «да»).
-> **Git worktree** (отдельная рабочая копия, в её корне `.git` — файл): `.berkn/` создаётся в worktree, а не в
-> главной копии — сессия из worktree туда писать не может. Скажи человеку, где лежит отчёт и что при удалении
-> worktree папка пропадёт; продолжать — в той же копии.
-> Формат фиксированный и короткий: следующий этап читает только нужное.
+> Everything BeRKN writes lives in the `.berkn/` folder at the root of the **current working copy** — where the agent
+> is open (`git rev-parse --show-toplevel`; without git — the current folder). There are no secrets there, but there
+> is the data map and the holes found, so the folder must not get into git: when you create it, immediately put
+> `.berkn/.gitignore` in it with one line `*` (the folder ignores itself; the script with `--out .berkn/…` does this
+> itself). The repository does not change because of this, and it works in a git worktree. Other options — only if
+> the person wants them: the line `.berkn/` in `.git/info/exclude` (local, only for them) or in the project's
+> `.gitignore` (an edit of the repository — only with «да»).
+> **Git worktree** (a separate working copy; in its root `.git` is a file): `.berkn/` is created in the worktree, not
+> in the main copy — a session from a worktree cannot write there. Tell the person where the report lives and that
+> the folder disappears when the worktree is deleted; continue in the same copy.
+> The format is fixed and short: the next stage reads only what it needs.
 
 ```
 .berkn/
-  .gitignore            одна строка «*»: папка не попадает в git
-  ignore                свои исключения для скрипта (по желанию): шаблон на строку, # — комментарий
-  state.md              где остановились — первым читает любой этап
-  scan-<ГГГГ-ММ-ДД>.md  вывод скрипта (этап 0); все сайты — в одном запуске (--url на каждый)
-  scan-<ГГГГ-ММ-ДД>-<домен>.md   если сайты запускались по отдельности: свой файл на каждый, не затирать
-  scan-<ГГГГ-ММ-ДД>-recheck.md   повторный запуск на этапе 5
-  report-<ГГГГ-ММ-ДД>.md отчёт аудита (этап 1), дополняется на этапе 5
-  plan.md               план и отметки (этапы 3–5)
-  drafts/               черновики документов (этап 4, rkn-docs); <шаблон>-pravki.md — правки к готовому документу
+  .gitignore            one line «*»: the folder does not get into git
+  ignore                your own exclusions for the script (optional): one pattern per line, # — comment
+  state.md              where we stopped — any stage reads it first
+  scan-<ГГГГ-ММ-ДД>.md  script output (stage 0); all sites in one run (--url for each)
+  scan-<ГГГГ-ММ-ДД>-<домен>.md   if sites were run separately: its own file for each, do not overwrite
+  scan-<ГГГГ-ММ-ДД>-recheck.md   repeat run at stage 5
+  report-<ГГГГ-ММ-ДД>.md audit report (stage 1), extended at stage 5
+  plan.md               plan and marks (stages 3–5)
+  drafts/               document drafts (stage 4, rkn-docs); <шаблон>-pravki.md — edits to a finished document
 ```
 
-Кто пишет: отчёт и `state.md` — главная сессия (агент `rkn-auditor` файлов не пишет, а возвращает их текст:
-сабагенту запись отчётов бывает запрещена). `rkn-docs` и `rkn-fixer` пишут черновики, правки и отметки сами; запись
-запрещена — возвращают текст, и его записывает главная сессия.
+Who writes: the report and `state.md` — the main session (the `rkn-auditor` agent does not write files, it returns
+their text: a subagent is sometimes forbidden to write reports). `rkn-docs` and `rkn-fixer` write drafts, edits and
+marks themselves; if writing is forbidden, they return the text and the main session writes it.
 
 ## state.md
 
@@ -44,10 +45,11 @@
 - Следующий шаг: одна строка
 ```
 
-«Со слов владельца» — ответы на то, чего не видно из кода (страна базы, таблицы с клиентами, поданные уведомления): одна строка на пункт,
-как написал человек, с датой. По ней пункт получает «✓ со слов владельца» (или ✗, если ответ — «за рубежом»), а
-черновики — вариант ✓ ([правило 8](templates/README.md#правила)). «Выложено» — правки этапа 4 уже на рабочем сайте:
-до этого повторная проверка смотрит только код.
+«Со слов владельца» (the owner's words) — answers to what is not visible from the code (the country of the database,
+spreadsheets with customers, notifications already filed): one line per item, as the person wrote it, with a date.
+Through it the item gets «✓ со слов владельца» (or ✗, if the answer is «за рубежом»), and the drafts get the ✓ variant
+([rule 8](templates/README.md#правила)). «Выложено» (deployed) — the stage 4 edits are already on the live site:
+until then the recheck looks only at the code.
 
 ## report-<дата>.md
 
@@ -118,16 +120,16 @@
 её снимает повторная проверка после выкладки.
 ```
 
-Правила нумерации плана:
-- Три отдельных счёта: **А1, А2…** — строки агента (`код` и `документы`), **С1, С2…** — то, что делаешь сам,
-  **Ю1, Ю2…** — решения юриста. Так «ок А1, А3» всегда значит строки, которые агент может сделать.
-  Буква С («сам»), а не Т: Т1–Т12 — пункты Telegram в чек-листе, их легко перепутать.
-- Строка «код + ты» делится на две: часть агента — строка А, твоя часть — строка С; в заметке — «после С2».
-- Номер строки не меняется до конца плана. Новая строка получает следующий номер своей буквы.
-- В поле «Одобрено» записывается ответ человека как есть: «ок» или «ок А1, А3».
+Plan numbering rules:
+- Three separate counts: **А1, А2…** — the agent's rows (`код` and `документы`), **С1, С2…** — what you do yourself,
+  **Ю1, Ю2…** — the lawyer's decisions. This way «ок А1, А3» always means rows the agent can do.
+  The letter С («сам»), not Т: Т1–Т12 are the Telegram items in the checklist, they are easy to mix up.
+- A «код + ты» row is split into two: the agent's part is an А row, your part is a С row; in the note — «после С2».
+- A row number does not change until the end of the plan. A new row gets the next number of its letter.
+- The «Одобрено» field records the person's answer as is: «ок» or «ок А1, А3».
 
-Правила для всех этапов:
-- Не ставь ✓ по умолчанию. Не нашёл — ✗ или «?», а не «наверное, есть».
-- Сумма штрафа — только из [fines.md](fines.md), со ссылкой на статью.
-- Пометки [спорно] и [не проверено] передаются как есть, не выдаются за факт.
-- Никаких ФИО, ИНН, паспортов, ключей и строк из базы в файлах `.berkn/`.
+Rules for all stages:
+- Do not put ✓ by default. Not found — ✗ or «?», not «probably there».
+- The fine amount — only from [fines.md](fines.md), with a link to the article.
+- The marks [спорно] and [не проверено] are passed on as they are, not presented as fact.
+- No full names, ИНН, passports, keys or database rows in the `.berkn/` files.
