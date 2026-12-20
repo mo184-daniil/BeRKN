@@ -1,71 +1,82 @@
-# О · До приёма оплаты
+# О · Before you take payments
 
-> Берёшь деньги с людей — на тебя действует Закон о защите прав потребителей (ЗоЗПП). Нормы на 02.12.2026.
-> Не юридическая консультация: оферту и правила возврата покажи юристу до первой оплаты.
-> Штрафы с суммами — [../fines.md](../fines.md).
+> You take money from people — the Закон о защите прав потребителей (ЗоЗПП, Consumer Protection Law) applies to you.
+> Laws as of 02.12.2026.
+> Not legal advice: show the public offer («оферта») and the refund rules («правила возврата») to a lawyer before the
+> first payment.
+> Fines with amounts — [../fines.md](../fines.md).
 
-### О1 · Оферта · критично
-- **Что.** Везде, где берёшь деньги: предмет, цена, порядок оплаты и оказания услуги, подписка и как её отменить,
-  возврат, реквизиты. Человек принимает её галочкой или оплатой.
-- **Норма.** ГК РФ ст. 435–438.
-- **Как исправить.** rkn-docs — по [шаблону](../templates/terms-offer.md). Реквизиты — плейсхолдеры, цифры
-  вписываешь ты.
+### О1 · Public offer · critical
+- **What.** The public offer («оферта») — wherever you take money: subject, price, how payment and the service are
+  made, the subscription and how to cancel it, refunds, company details («реквизиты»). The person accepts it with a
+  checkbox or by paying.
+- **Law.** ГК РФ ст. 435–438.
+- **How to fix.** rkn-docs — from the [template](../templates/terms-offer.md). Company details are placeholders; you
+  fill in the numbers yourself.
 
-### О2 · Отказ и возврат · важно
-- **Что.** Человек может отказаться от услуги в любой момент и заплатить только за то, что уже получил. Писать
-  «возврата нет» или «возврат только 14 дней» нельзя.
-- **Норма.** ЗоЗПП ст. 32, ГК РФ ст. 782. Условия, ущемляющие права потребителя, — 14.8 ч. 2: ИП 1–2 тыс. ₽,
-  юрлицо 10–20 тыс. ₽.
+### О2 · Cancellation and refund · important
+- **What.** The person may refuse the service at any time and pay only for what they have already received. You must
+  not write «возврата нет» or «возврат только 14 дней».
+- **Law.** ЗоЗПП ст. 32, ГК РФ ст. 782. Terms that infringe consumer rights («условия, ущемляющие права
+  потребителя») — 14.8 ч. 2: sole proprietor («ИП») 1–2 тыс. ₽, legal entity («юрлицо») 10–20 тыс. ₽.
 - **[спорно]** Как считать «уже полученное» в цифровой подписке (по дням, по открытым материалам) — решай с юристом.
-- **Как исправить.** rkn-docs — [правила отказа и возврата](../templates/refund-rules.md).
+- **How to fix.** rkn-docs — [cancellation and refund rules («правила отказа и возврата»)](../templates/refund-rules.md).
 
-### О3 · Автопродление подписки · критично
-- **Что закон требует.** С 01.03.2026 (376-ФЗ от 15.10.2025, п. 4.2 ст. 16.1 ЗоЗПП): если человек отказался от
-  сохранённых реквизитов — в том числе удалил карту в личном кабинете, — списывать с них нельзя. Отказ должен
-  приниматься, в том числе в электронной форме.
-- **Чего закон не требует.** «Явного согласия на автопродление» и уведомления перед списанием в 376-ФЗ нет. Это
-  хорошая практика, а не норма.
-- **Как проверить.** Скрипт находит автоплатежи (`О3`). Агент: есть кнопка «Отменить подписку» и «Удалить карту» в
-  кабинете; после нажатия код действительно не создаёт следующее списание (отвязывает способ оплаты у платёжки).
-- **Как исправить.** rkn-fixer по [../fix-patterns.md](../fix-patterns.md#cancelling-a-subscription-and-deleting-a-card).
-  Есть ли автоплатежи у твоей платёжки для твоей формы (например, для самозанятых) — уточни у её поддержки.
+### О3 · Subscription auto-renewal · critical
+- **What the law requires.** From 01.03.2026 (376-ФЗ от 15.10.2025, п. 4.2 ст. 16.1 ЗоЗПП): if the person has
+  withdrawn the saved payment details («сохранённые реквизиты») — including by deleting the card in their account —
+  you must not charge them. The withdrawal must be accepted, including in electronic form.
+- **What the law does not require.** Explicit consent to auto-renewal («явное согласие на автопродление») and a notice
+  before the charge are not in 376-ФЗ. This is good practice, not a legal rule.
+- **How to check.** The script finds recurring payments (`О3`). Agent: the account has the buttons «Отменить подписку»
+  and «Удалить карту»; after a click the code really does not create the next charge (it unlinks the payment method
+  at the payment provider).
+- **How to fix.** rkn-fixer per [../fix-patterns.md](../fix-patterns.md#cancelling-a-subscription-and-deleting-a-card).
+  Whether your payment provider has recurring payments for your legal form (for example, for the self-employed
+  («самозанятые»)) — ask its support.
 
-### О4 · Без заранее отмеченных платных опций · важно
-- **Что.** Всё платное человек включает сам: допы, «продлить автоматически», страховки, расширенные тарифы.
-- **Норма.** ЗоЗПП п. 3.1 ст. 16 — запрет автоматических отметок о согласии. Штраф 14.8 ч. 2.1: должностное лицо
-  50–150 тыс. ₽, юрлицо 200–500 тыс. ₽.
-- **Как проверить.** Скрипт (`Р5` — заранее отмеченные галочки) + агент смотрит экран оплаты.
-- **Как исправить.** rkn-fixer: убрать `checked` / `defaultChecked`, состояние по умолчанию — выключено.
+### О4 · No pre-ticked paid options · important
+- **What.** The person turns on everything paid themselves: add-ons, «продлить автоматически», insurance, extended
+  plans.
+- **Law.** ЗоЗПП п. 3.1 ст. 16 — the ban on automatic consent marks («запрет автоматических отметок о согласии»).
+  Fine 14.8 ч. 2.1: official («должностное лицо») 50–150 тыс. ₽, legal entity («юрлицо») 200–500 тыс. ₽.
+- **How to check.** Script (`Р5` — pre-ticked checkboxes) + the agent looks at the payment screen.
+- **How to fix.** rkn-fixer: remove `checked` / `defaultChecked`; the default state is off.
 
-### О5 · Чеки · важно
-- **Самозанятый** — чек из «Мой налог» на каждую оплату (422-ФЗ, ст. 14): при оплате картой или переводом — в
-  момент расчёта, при прочих безналичных — до 9-го числа следующего месяца. За нарушение — штраф 20% суммы,
-  повторно 100% (ст. 129.13 НК РФ). Многие платёжки пробивают чек сами, если разрешить их в «Мой налог» → Партнёры.
-  Лимит дохода — 2,4 млн ₽ в год.
-- **ИП и компания** — онлайн-касса, обычно облачная от платёжки (54-ФЗ) **[не проверено]**.
-- **Кто.** Подключаешь сам. Агент проверяет, что в коде нет оплаты мимо платёжки с чеками.
+### О5 · Receipts · important
+- **Self-employed** («самозанятый») — a receipt («чек») from «Мой налог» for every payment (422-ФЗ, ст. 14): for a card
+  payment or a transfer — at the moment of settlement, for other non-cash payments — by the 9th of the following
+  month. For a violation — a fine of 20% of the amount, 100% if repeated (ст. 129.13 НК РФ). Many payment providers
+  issue the receipt themselves if you authorize them in «Мой налог» → Партнёры. Income limit — 2,4 млн ₽ a year.
+- **Sole proprietor («ИП») and company** — an online cash register («онлайн-касса»), usually a cloud one from the
+  payment provider (54-ФЗ) **[не проверено]**.
+- **Who.** You connect it yourself. The agent checks that the code has no payments that bypass the payment provider
+  with receipts.
 
-### О6 · Криптовалюта · критично
-- **Что.** Принимать цифровую валюту в оплату своих товаров и услуг в РФ нельзя. Сейчас это 282-ФЗ от 04.08.2026
-  «О цифровых валютах и цифровых правах» (с 01.09.2026, часть норм о платежах — с 01.07.2027, по обзорам); ст. 14
-  259-ФЗ утратила силу. Telegram Stars → TON — отдельный вопрос, пункт [Т10](8-telegram.md#т10--money-in-the-bot--critical).
-- **Как проверить.** Скрипт (`О6`): криптоплатёжки, TON Connect, USDT.
-- **Как исправить.** Убрать оплату криптовалютой; решение — твоё, с юристом.
+### О6 · Cryptocurrency · critical
+- **What.** You must not accept digital currency («цифровая валюта») as payment for your goods and services in the
+  RF. Now this is 282-ФЗ от 04.08.2026 «О цифровых валютах и цифровых правах» (from 01.09.2026, some of the payment
+  rules — from 01.07.2027, according to reviews); ст. 14 259-ФЗ is no longer in force. Telegram Stars → TON is a
+  separate question, item [Т10](8-telegram.md#т10--money-in-the-bot--critical).
+- **How to check.** Script (`О6`): crypto payment providers, TON Connect, USDT.
+- **How to fix.** Remove crypto payments; the decision is yours, with a lawyer.
 
-### О7 · Русский язык · важно
-- **Что.** С 01.03.2026 (168-ФЗ от 24.06.2025, ст. 10.1 ЗоЗПП) информация для потребителя — на русском. Иностранное
-  слово допустимо, только если рядом стоит равнозначное русское, идентичное по содержанию и оформлению (по обзорам).
-  28.02.2026 Роспотребнадзор разъяснил, что это касается и сайтов; фирменные наименования, товарные знаки и знаки
-  обслуживания — исключение. Латиница в домене допустима.
+### О7 · Russian language · important
+- **What.** From 01.03.2026 (168-ФЗ от 24.06.2025, ст. 10.1 ЗоЗПП) information for the consumer («информация для
+  потребителя») is in Russian. A foreign word is allowed only if an equivalent Russian one stands next to it,
+  identical in content and design (according to reviews). On 28.02.2026 Роспотребнадзор clarified that this applies
+  to websites too; company names («фирменные наименования»), trademarks («товарные знаки») and service marks («знаки
+  обслуживания») are an exception. Latin letters in the domain are allowed.
 - **[спорно]** Как быть с англоязычной версией для иностранцев — решай с юристом.
-- **Как проверить.** Агент: кнопки, тарифы, экран оплаты, письма — на русском («Pro», «Upgrade» без перевода — нет).
-- **Как исправить.** rkn-fixer: перевод подписей, английский — рядом и тем же шрифтом.
+- **How to check.** Agent: buttons, plans, the payment screen, emails — in Russian («Pro», «Upgrade» without a
+  translation — no).
+- **How to fix.** rkn-fixer: translate the labels; the English goes next to them, in the same font.
 
-**Обещания дохода** на лендинге — это реклама: пункт [РК5](3-ads.md#рк5--нет-обещаний-дохода--важно).
+**Income promises** on a landing page are advertising: item [РК5](3-ads.md#рк5--нет-обещаний-дохода--важно).
 
-**Продаёшь физические товары** (не услуги и не подписку) — действуют ещё и новые Правила продажи товаров
-(постановление Правительства № 657 от 30.05.2026, с 01.09.2026, заменили № 2463). По обзорам, при продаже через
-сайт покупателю сообщают, как направить претензию. Товар с обязательным сертификатом или декларацией — в карточке
-активная ссылка на запись в реестре Росаккредитации или ЕАЭС, а не файл (546-ФЗ, с 01.09.2026); суммы штрафов в
-обзорах расходятся. Первоисточники здесь не открывали **[не проверено]**: карточки товаров — не основная область
-BeRKN, покажи их юристу.
+**You sell physical goods** (not services and not a subscription) — the new Правила продажи товаров (Rules for the
+Sale of Goods) also apply (постановление Правительства № 657 от 30.05.2026, from 01.09.2026, replaced № 2463).
+According to reviews, when selling through a website the buyer is told how to send a claim («претензия»). A product
+with a mandatory certificate or declaration — the product card has an active link to the entry in the Росаккредитация
+or ЕАЭС register, not a file (546-ФЗ, from 01.09.2026); fine amounts differ between reviews. Первоисточники здесь не
+открывали **[не проверено]**: карточки товаров — не основная область BeRKN, покажи их юристу.

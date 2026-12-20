@@ -79,8 +79,8 @@
 - **Cryptocurrency.** Receiving cryptocurrency for your own goods and services in Russia is prohibited (282-ФЗ of
   04.08.2026, from 01.09.2026, according to reviews). The «Stars → TON» chain is **high risk**: show it to a lawyer
   before launching anything paid.
-- **Receipts and subscription.** Self-employed («самозанятый»): a receipt in «Мой налог» for every payment ([О5](2-payment.md#о5--чеки--важно)).
-  Subscription — auto-renewal rules under 376-ФЗ ([О3](2-payment.md#о3--автопродление-подписки--критично)).
+- **Receipts and subscription.** Self-employed («самозанятый»): a receipt in «Мой налог» for every payment ([О5](2-payment.md#о5--receipts--important)).
+  Subscription — auto-renewal rules under 376-ФЗ ([О3](2-payment.md#о3--subscription-auto-renewal--critical)).
 
 ### Т11 · Analytics counters in a Mini App · important
 - **What.** A Mini App is a web page: Метрика (Yandex Metrica) — only after consent **[спорно]**, Google Analytics and
