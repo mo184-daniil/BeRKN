@@ -1,4 +1,4 @@
-"""rkn_scan.py по коду: маленькие проекты-заготовки в tests/fixtures/, запуск отдельным процессом, проверка --out."""
+"""rkn_scan.py on code: small fixture projects in tests/fixtures/, run as a separate process, the --out file is checked."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ GATED = "но сервер выбирает способы входа по до�
 
 
 class Counters(unittest.TestCase):
-    """Метрика и GA; «function Ym(» — не счётчик; «7. Файлы cookie» в политике — не баннер."""
+    """Metrica and GA; «function Ym(» is not a counter; «7. Файлы cookie» in the policy is not a banner."""
 
     @classmethod
     def setUpClass(cls):
@@ -40,15 +40,15 @@ class Counters(unittest.TestCase):
     def test_cookie_banner_only_on_real_banner(self):
         self.assertEqual(self.s.wheres(fid="Р7", mark="i", title="Баннер cookie"),
                          {line_of("counters", "index.html", "cookie-note")})
-        self.assertEqual(self.s.find(where="public/privacy.html"), [])  # «7. Файлы cookie» в тексте политики
+        self.assertEqual(self.s.find(where="public/privacy.html"), [])  # «7. Файлы cookie» in the policy text
 
     def test_doc_page_counted(self):
         self.assertIn("Страницы документов (файлы страниц и маршруты): 1 (public/privacy.html)", self.s.md)
-        self.assertEqual(self.s.find(fid="Р2"), [])  # ссылка /privacy.html ведёт на существующую страницу
+        self.assertEqual(self.s.find(fid="Р2"), [])  # the link /privacy.html leads to an existing page
 
 
 class Forms(unittest.TestCase):
-    """Форма заявки без галочки — «!»; с галочкой, вход с паролем и поиск — не находка."""
+    """A request form without a checkbox is «!»; with a checkbox, password login and search are not findings."""
 
     @classmethod
     def setUpClass(cls):
@@ -71,7 +71,7 @@ class Forms(unittest.TestCase):
 
 
 class Login(unittest.TestCase):
-    """Видимая кнопка Google/Telegram — ✗; спрятанная (class="hide", hidden, display:none) — «!»."""
+    """A visible Google/Telegram button is ✗; a hidden one (class="hide", hidden, display:none) is «!»."""
 
     @classmethod
     def setUpClass(cls):
@@ -80,7 +80,7 @@ class Login(unittest.TestCase):
     def test_visible_buttons_are_bad(self):
         self.assertEqual(self.s.wheres(fid="В1", mark="✗"),
                          {line_of("login", "public/index.html", "/auth/google"),
-                          line_of("login", "public/mixed.html", "?v=2")})  # в строке есть и видимая кнопка
+                          line_of("login", "public/mixed.html", "?v=2")})  # the line also has a visible button
         self.assertEqual(self.s.wheres(fid="В3", mark="✗"),
                          {line_of("login", "public/index.html", "telegram-widget.js")})
 
@@ -94,7 +94,7 @@ class Login(unittest.TestCase):
 
 
 class Gates(unittest.TestCase):
-    """Условие по домену у входа понижает только вход; условие у базы вход и крипту не трогает."""
+    """A domain condition on login lowers only the login; a condition on the database does not touch login or crypto."""
 
     def test_login_gate_downgrades_only_login(self):
         s = scan_fixture("gates")
@@ -107,7 +107,7 @@ class Gates(unittest.TestCase):
         self.assertEqual(s.wheres(fid="З1", mark="i", title="Условия по региону у базы"),
                          {line_of("gates", "server/db.ts", 'country === "ru"')})
         self.assertEqual(s.wheres(fid="О6", mark="✗"), {line_of("gates", "server/crypto.ts", "nowpayments")})
-        self.assertIn("не у оплаты", s.md)  # почему крипта осталась ✗
+        self.assertIn("не у оплаты", s.md)  # why crypto stayed ✗
 
     def test_db_gate_elsewhere_keeps_login_bad(self):
         s = scan_fixture("gate_db_only")
@@ -117,14 +117,14 @@ class Gates(unittest.TestCase):
         self.assertEqual(s.wheres(fid="З1", mark="i"), {line_of("gate_db_only", "db.py", 'region == "ru"')})
 
     def test_gate_near_in_same_file(self):
-        s = scan_fixture("gate_near")  # о чём условие, по соседним строкам не понять, но оно в 30 строках от кнопки
+        s = scan_fixture("gate_near")  # what the condition is about cannot be told from neighbouring lines, but it is within 30 lines of the button
         self.assertEqual(s.find(fid="В1", mark="✗"), [])
         self.assertEqual(s.wheres(fid="В1", mark="!", title=GATED),
                          {line_of("gate_near", "app.js", "accounts.google.com")})
 
 
 class Abroad(unittest.TestCase):
-    """Зарубежные получатели и ложные совпадения, которые уже чинили."""
+    """Foreign recipients and false matches that were already fixed."""
 
     @classmethod
     def setUpClass(cls):
@@ -141,9 +141,9 @@ class Abroad(unittest.TestCase):
                          {line_of("abroad", "mailer.py", "import smtplib")})
 
     def test_false_positives_stay_fixed(self):
-        self.assertEqual(self.s.find(where="ui.js"), [])  # scrollbar — не rollbar
+        self.assertEqual(self.s.find(where="ui.js"), [])  # scrollbar is not rollbar
         self.assertEqual(self.s.find(title="сервис ошибок"), [])
-        self.assertEqual(self.s.find(where="prompts.py"), [])  # слово WhatsApp в промпте — не отправка
+        self.assertEqual(self.s.find(where="prompts.py"), [])  # the word WhatsApp in a prompt is not a send
         self.assertEqual(self.s.find(title="мессенджер"), [])
 
     def test_notify_bot_is_not_product_bot(self):
@@ -156,7 +156,7 @@ class Abroad(unittest.TestCase):
 
 
 class OutsideCode(unittest.TestCase):
-    """З8: форма зарубежного сервиса — ✗; таблица, диск или CRM — «!»; названия в тексте и Google Документ — нет."""
+    """З8: a foreign service form is ✗; a spreadsheet, drive or CRM is «!»; names in text and a Google Doc are not findings."""
 
     FORM, TABLE = "Форма зарубежного сервиса", "Зарубежная таблица, диск или CRM"
 
@@ -174,14 +174,14 @@ class OutsideCode(unittest.TestCase):
                          {line_of("outside_code", "leads.js", "auth/spreadsheets"),
                           line_of("outside_code", "leads.js", "google.sheets("),
                           line_of("outside_code", "crm.py", "import gspread"),
-                          line_of("outside_code", "crm.py", "api.hubapi.com")})  # строка-комментарий про Zapier — нет
+                          line_of("outside_code", "crm.py", "api.hubapi.com")})  # a comment line about Zapier is not a finding
 
     def test_names_docs_and_maps_are_not_findings(self):
         self.assertEqual(self.s.find(fid="З8", where="clean.html"), [])
 
 
 class DocPages(unittest.TestCase):
-    """Страницы документов по русским адресам: /konfidencialnost, /soglasie, /oferta."""
+    """Document pages at Russian-style addresses: /konfidencialnost, /soglasie, /oferta."""
 
     @classmethod
     def setUpClass(cls):
@@ -219,7 +219,7 @@ class Cli(unittest.TestCase):
         self.assertEqual(proc.md, "")
 
     def test_findings_are_not_an_error(self):
-        self.assertEqual(scan_fixture("login").code, 0)  # находки есть, код выхода — 0
+        self.assertEqual(scan_fixture("login").code, 0)  # there are findings, the exit code is 0
 
 
 if __name__ == "__main__":
