@@ -72,7 +72,7 @@
   translation — no).
 - **How to fix.** rkn-fixer: translate the labels; the English goes next to them, in the same font.
 
-**Income promises** on a landing page are advertising: item [РК5](3-ads.md#рк5--нет-обещаний-дохода--важно).
+**Income promises** on a landing page are advertising: item [РК5](3-ads.md#рк5--no-income-promises--important).
 
 **You sell physical goods** (not services and not a subscription) — the new Правила продажи товаров (Rules for the
 Sale of Goods) also apply (постановление Правительства № 657 от 30.05.2026, from 01.09.2026, replaced № 2463).

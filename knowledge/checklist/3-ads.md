@@ -1,72 +1,81 @@
-# РК · Реклама
+# РК · Advertising
 
-> Закон о рекламе (38-ФЗ) и КоАП ст. 14.3. Нормы на 02.12.2026. Не юридическая консультация.
-> Подробный разбор с таблицей «реклама или нет» — [../ad-law.md](../ad-law.md). Штрафы — [../fines.md](../fines.md).
+> Закон о рекламе (38-ФЗ, Advertising Law) and КоАП ст. 14.3. Laws as of 02.12.2026. Not legal advice.
+> A detailed breakdown with an "advertising or not" table — [../ad-law.md](../ad-law.md). Fines — [../fines.md](../fines.md).
 
-### РК1 · Что у тебя реклама, а что нет · важно
-- **Что.** Реклама — информация для неопределённого круга лиц, которая продвигает товар (ст. 3 38-ФЗ). Оплата в
-  определении не упоминается: реклама бывает бесплатной и своей. Информационный пост о своём продукте на своём сайте —
-  обычно не реклама (письмо ФАС от 09.04.2025 № АК/32908/25). Промокод, акция, «покупайте», закреп с оффером — уже
-  реклама.
+### РК1 · What is advertising for you and what is not · important
+- **What.** Advertising («реклама») is information for an unlimited circle of persons («неопределённый круг лиц») that
+  promotes a product (ст. 3 38-ФЗ). Payment is not mentioned in the definition: advertising can be free and your own.
+  An informational post about your own product on your own site is usually not advertising (письмо ФАС от 09.04.2025
+  № АК/32908/25). A promo code, a sale, «покупайте», a pinned post with an offer — already advertising.
 - **[не проверено]** Считается ли Telegram-канал или блог на vc.ru «своим ресурсом» — прямых разъяснений ФАС нет;
   правило для сайта переносят по аналогии. Вопрос к юристу.
-- **Как проверить.** Агент: проходит по лендингу, рассылкам, постам из [../ad-law.md](../ad-law.md#what-counts-as-advertising).
+- **How to check.** Agent: goes through the landing page, mailings and posts using [../ad-law.md](../ad-law.md#what-counts-as-advertising).
 
-### РК2 · Маркировка · критично
-- **Что.** Если пост — реклама: пометка «Реклама» и рекламодатель — ФИО или название, ИНН (ст. 18.1 ч. 16);
-  идентификатор erid от оператора рекламных данных (ОРД) — **до** публикации (ч. 17); отчёт в ЕРИР через ОРД.
-  Своя реклама от маркировки не освобождает: в ОРД заводится «договор саморекламы» (в Adfox он создаётся
-  автоматически), договора с контрагентом нет.
-- **Норма и штраф.** Без erid — 14.3 ч. 16: гражданин 30–100 тыс. ₽, ИП и должностное лицо 100–200 тыс. ₽, юрлицо
-  200–500 тыс. ₽. Не передал сведения в ЕРИР — 14.3 ч. 15.
-- **Кто.** Получаешь erid и ведёшь ОРД сам. Агент проверяет, что в тексте есть пометка и erid.
+### РК2 · Labeling · critical
+- **What.** If a post is advertising: the label «Реклама» and the advertiser («рекламодатель») — full name («ФИО») or
+  company name, ИНН (ст. 18.1 ч. 16); the erid identifier from the advertising data operator («оператор рекламных
+  данных», ОРД) — **before** publication (ч. 17); a report to ЕРИР through the ОРД. Your own advertising is not exempt
+  from labeling («маркировка»): in the ОРД you set up a self-advertising contract («договор саморекламы») (in Adfox it
+  is created automatically); there is no contract with a counterparty.
+- **Law and fine.** Without erid — 14.3 ч. 16: citizen («гражданин») 30–100 тыс. ₽, sole proprietor («ИП») and
+  official («должностное лицо») 100–200 тыс. ₽, legal entity («юрлицо») 200–500 тыс. ₽. Did not send the information
+  to ЕРИР — 14.3 ч. 15.
+- **Who.** You get the erid and handle the ОРД yourself. The agent checks that the text has the label and the erid.
 
-### РК3 · Реклама в Telegram, YouTube, Instagram · критично
-- **Что.** С 01.09.2025 действует ч. 10.7 ст. 5 38-ФЗ: нельзя размещать рекламу на ресурсах, доступ к которым
-  ограничен, и на ресурсах запрещённых организаций.
-  - **Instagram, Facebook** — любая реклама запрещена, в том числе своя; erid её не легализует.
-  - **Telegram, YouTube** — 05–06.03.2026 ФАС заявила, что реклама там незаконна, и возбудила первые дела.
-    25.03.2026 ФАС пообещала **не применять ответственность до 31.12.2026**. Это пресс-релиз, а не норма.
-    Продление на 2027 год обсуждают (09.11.2026 — сообщения со ссылкой на анонимный источник), официального решения
-    на 08.12.2026 нет: в ноябре ФАС напоминала, что мораторий кончается 31.12.2026. Следи за сайтом ФАС.
-  - С 01.01.2027 отвечают и рекламодатель (ты), и канал: 14.3 ч. 1 — гражданин 2–2,5 тыс. ₽, ИП и должностное лицо
-    4–20 тыс. ₽, юрлицо 100–500 тыс. ₽. Маркировка нужна в любом случае.
-- **Что делать.** Посевы в Telegram как основной канал — под риском с января. Не покупай рекламу в Telegram на
-  2027 год без юриста. На VPN и Instagram послабление не распространялось.
+### РК3 · Advertising on Telegram, YouTube, Instagram · critical
+- **What.** From 01.09.2025 ч. 10.7 ст. 5 38-ФЗ is in force: you must not place advertising on resources to which
+  access is restricted («ресурсы, доступ к которым ограничен») and on resources of banned organizations
+  («запрещённые организации»).
+  - **Instagram, Facebook** — any advertising is banned, including your own; an erid does not make it legal.
+  - **Telegram, YouTube** — on 05–06.03.2026 ФАС stated that advertising there is illegal and opened the first cases.
+    On 25.03.2026 ФАС promised **not to apply liability until 31.12.2026**. This is a press release, not a legal rule.
+    An extension to 2027 is being discussed (09.11.2026 — reports citing an anonymous source); as of 08.12.2026 there
+    is no official decision: in November ФАС reminded that the moratorium ends on 31.12.2026. Watch the ФАС website.
+  - From 01.01.2027 both the advertiser («рекламодатель», you) and the channel are liable: 14.3 ч. 1 — citizen
+    («гражданин») 2–2,5 тыс. ₽, sole proprietor («ИП») and official («должностное лицо») 4–20 тыс. ₽, legal entity
+    («юрлицо») 100–500 тыс. ₽. Labeling («маркировка») is needed in any case.
+- **What to do.** Paid posts in Telegram as your main channel are at risk from January. Do not buy Telegram
+  advertising for 2027 without a lawyer. The relief did not cover VPN and Instagram.
 
-### РК4 · Каналы от 10 тыс. подписчиков · важно
-- **Что.** Страница или канал с аудиторией больше 10 тыс. должны быть в перечне РКН (ст. 10.6 149-ФЗ, 303-ФЗ от
-  08.08.2024). Сведения подают с 01.11.2024; запрет рекламы на незарегистрированных и штрафы — с 01.01.2025
-  (ч. 10.6 ст. 5 38-ФЗ). Отвечать может и рекламодатель.
-- **Что делать.** Покупаешь рекламу или взаимопиар — проверь канал в перечне. Твой канал перерос 10 тыс. — внеси
-  его. Гейт «подпишись на канал» быстро выводит канал за этот порог.
+### РК4 · Channels with 10k+ subscribers · important
+- **What.** A page or channel with an audience of more than 10 thousand must be in the РКН list («перечень РКН»)
+  (ст. 10.6 149-ФЗ, 303-ФЗ от 08.08.2024). The information is submitted from 01.11.2024; the ban on advertising on
+  unregistered ones and the fines — from 01.01.2025 (ч. 10.6 ст. 5 38-ФЗ). The advertiser («рекламодатель») can be
+  liable too.
+- **What to do.** You buy advertising or cross-promotion — check the channel in the list. Your channel has grown past
+  10 thousand — add it to the list. A «подпишись на канал» gate quickly pushes a channel past this threshold.
 
-### РК5 · Нет обещаний дохода · важно
-- **Что.** «После курса будешь зарабатывать от 100 тысяч» — признак недостоверной рекламы (ч. 3 ст. 5 38-ФЗ).
-  Штраф 14.3 ч. 1. Решения ФАС именно по онлайн-курсам не нашлось.
-- **Как проверить.** Скрипт (`РК5`), агент читает лендинг, описание бота, рекламные тексты.
-- **Как исправить.** Убрать цифры дохода или заменить на проверяемые факты о продукте. Тексты меняешь ты или rkn-fixer
-  после «ок».
+### РК5 · No income promises · important
+- **What.** «После курса будешь зарабатывать от 100 тысяч» is a sign of false advertising («недостоверная реклама»)
+  (ч. 3 ст. 5 38-ФЗ). Fine 14.3 ч. 1. No ФАС decision specifically on online courses was found.
+- **How to check.** Script (`РК5`); the agent reads the landing page, the bot description, the ad texts.
+- **How to fix.** Remove the income figures or replace them with verifiable facts about the product. The texts are
+  changed by you, or by rkn-fixer after «ок».
 
-### РК6 · Нет рекламы VPN · важно
-- **Что.** Реклама VPN и способов обхода блокировок — 14.3 ч. 18: гражданин 50–80 тыс. ₽, должностное лицо
-  80–150 тыс. ₽, юрлицо 200–500 тыс. ₽. Статьи про ИИ-сервисы, недоступные из РФ, не должны советовать конкретный VPN.
-- **Как проверить.** Скрипт (`РК6`) находит упоминания; агент решает, реклама ли это.
+### РК6 · No VPN advertising · important
+- **What.** Advertising of VPNs and of ways to bypass blocking («способы обхода блокировок») — 14.3 ч. 18: citizen
+  («гражданин») 50–80 тыс. ₽, official («должностное лицо») 80–150 тыс. ₽, legal entity («юрлицо») 200–500 тыс. ₽.
+  Articles about AI services that are unavailable from the RF must not recommend a specific VPN.
+- **How to check.** The script (`РК6`) finds mentions; the agent decides whether it is advertising.
 
-### РК7 · Отзывы и «лучший» · важно
-- **Что.** Выдуманный «независимый» отзыв о своём продукте — признаки недостоверной рекламы (ст. 5 38-ФЗ, 14.3).
-  Отзыв, порочащий конкурента, — недобросовестная конкуренция (гл. 2.1 135-ФЗ; 14.33 ч. 1: должностное лицо
-  12–20 тыс. ₽, юрлицо 100–500 тыс. ₽). «Лучший», «№1» — только с конкретным критерием и подтверждением (Пленум ВАС
-  № 58, п. 29). Специального закона о фейковых отзывах на 02.12.2026 нет: законопроект анонсировали 19.03.2026, на
-  26.09.2026 в Думу не внесён.
-- **Как проверить.** Агент: отзывы на сайте — от реальных людей с их согласием.
+### РК7 · Reviews and «лучший» · important
+- **What.** An invented "independent" review of your own product — signs of false advertising («недостоверная
+  реклама») (ст. 5 38-ФЗ, 14.3). A review that discredits a competitor — unfair competition («недобросовестная
+  конкуренция») (гл. 2.1 135-ФЗ; 14.33 ч. 1: official («должностное лицо») 12–20 тыс. ₽, legal entity («юрлицо»)
+  100–500 тыс. ₽). «Лучший», «№1» — only with a specific criterion and proof (Пленум ВАС № 58, п. 29). There is no
+  special law on fake reviews as of 02.12.2026: a bill was announced on 19.03.2026; as of 26.09.2026 it has not been
+  submitted to the Duma.
+- **How to check.** Agent: reviews on the site come from real people, with their consent.
 
-### РК8 · Ресурсы иноагентов · желательно
-- **Что.** Реклама на ресурсах иноагентов запрещена (ч. 10.5 ст. 5 38-ФЗ). Проверь площадку до покупки.
+### РК8 · Foreign agents' resources · nice to have
+- **What.** Advertising on resources of foreign agents («иноагенты») is banned (ч. 10.5 ст. 5 38-ФЗ). Check the
+  platform before buying.
 
-### РК9 · Сбор 3% · желательно
-- **Что.** С 01.04.2025 (ст. 18.2 38-ФЗ) платят распространители и посредники рекламы. Основателя, который пишет о
-  своём продукте у себя, почти не касается. Продаёшь рекламу в своём канале или берёшь бартер — касается
-  (позиция eLama; официально **[не проверено]**).
+### РК9 · The 3% levy · nice to have
+- **What.** From 01.04.2025 (ст. 18.2 38-ФЗ) the levy («сбор») is paid by advertising distributors («распространители
+  рекламы») and intermediaries («посредники»). It almost never touches a founder who writes about their own product on
+  their own resources. You sell advertising in your channel or take barter — it does (the eLama position; officially
+  **[не проверено]**).
 
-**Рассылки** (письма, SMS, сообщения бота с рекламой) — пункт [Р6](1-registration.md#р6--согласие-на-рекламные-рассылки--важно).
+**Mailings** (emails, SMS, bot messages with advertising) — item [Р6](1-registration.md#р6--согласие-на-рекламные-рассылки--важно).

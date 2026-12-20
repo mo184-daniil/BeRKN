@@ -66,12 +66,12 @@
   group [В](4-login.md).
 
 ### Т9 · Channel and bot advertising · critical
-- **Advertising in Telegram** — the ФАС moratorium on fines only until 31.12.2026: [РК3](3-ads.md#рк3--реклама-в-telegram-youtube-instagram--критично).
-  If you buy paid placements («посевы») anyway — erid and ЕРИР ([РК2](3-ads.md#рк2--маркировка--критично)).
-- **A channel with 10k+ subscribers** — onto the РКН list ([РК4](3-ads.md#рк4--каналы-от-10-тыс-подписчиков--важно)).
+- **Advertising in Telegram** — the ФАС moratorium on fines only until 31.12.2026: [РК3](3-ads.md#рк3--advertising-on-telegram-youtube-instagram--critical).
+  If you buy paid placements («посевы») anyway — erid and ЕРИР ([РК2](3-ads.md#рк2--labeling--critical)).
+- **A channel with 10k+ subscribers** — onto the РКН list ([РК4](3-ads.md#рк4--channels-with-10k-subscribers--important)).
 - **Posts about your own bot in your own channel** — whether labeling («маркировка») is needed: ФАС has no official
   position **[не проверено]**.
-- **Do not promise income** in the bot description ([РК5](3-ads.md#рк5--нет-обещаний-дохода--важно)) and do not advertise VPNs ([РК6](3-ads.md#рк6--нет-рекламы-vpn--важно)).
+- **Do not promise income** in the bot description ([РК5](3-ads.md#рк5--no-income-promises--important)) and do not advertise VPNs ([РК6](3-ads.md#рк6--no-vpn-advertising--important)).
 
 ### Т10 · Money in the bot · critical
 - **Telegram Stars.** Under Telegram's rules, digital goods and services in a bot are sold only for Stars (Bot
