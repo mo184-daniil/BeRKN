@@ -1,39 +1,39 @@
-# Чужие части и их лицензии
+# Third-party parts and their licenses
 
-> Скиллы, агенты и чек-лист BeRKN написаны заново по-русски под наш конвейер и нормы на 02.12.2026. Из открытых
-> репозиториев взяты идеи и отдельные правила — только из репозиториев под MIT; они пересказаны, а не
-> скопированы. В комментарии в начале каждого агента сказано, что откуда взято. Лицензии сверены 02.12.2026 по
-> файлу LICENSE в корне каждого репозитория.
+> The BeRKN skills, agents and checklist were written anew in Russian for our pipeline and the norms as of 02.12.2026. From open
+> repositories we took ideas and individual rules — only from repositories under MIT; they are retold, not
+> copied. The comment at the start of each agent says what was taken from where. Licenses were checked on 02.12.2026 against the
+> LICENSE file in the root of each repository.
 
-## Что откуда взято
+## What was taken from where
 
-| Источник | Файлы | Лицензия, правообладатель | Куда в BeRKN | Что взято |
+| Source | Files | License, copyright holder | Where in BeRKN | What was taken |
 |---|---|---|---|---|
-| [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | `engineering/engineering-privacy-engineer.md` | MIT, (c) 2025 AgentLand Contributors | `agents/rkn-auditor.md`, `knowledge/data-map.md` | Карта данных: поле → хранилище → цель → основание → срок → удаление |
-| [imnadsa/152fz-data-audit-skill](https://github.com/imnadsa/152fz-data-audit-skill) | `skills/data-privacy-audit` | MIT, (c) 2026 imnadsa | `agents/rkn-auditor.md`, `skills/berkn-audit` | Проверять по факту; все внешние адреса; шаг про ИИ и ФИО; мессенджеры; три варианта на поток; «что уже сделано правильно» |
-| [duduev/rkn-compliance](https://github.com/duduev/rkn-compliance) | `skills/compliance/ru-website-legal-compliance` | MIT, (c) 2026 duduev | `agents/rkn-auditor.md`, `agents/rkn-docs.md`, `skills/berkn-audit` | Счётчик в layout без проверки согласия; согласие пишется, но не читается; не выдумывать реквизиты; «штраф × вероятность» |
+| [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | `engineering/engineering-privacy-engineer.md` | MIT, (c) 2025 AgentLand Contributors | `agents/rkn-auditor.md`, `knowledge/data-map.md` | Data map: field → storage → purpose → basis → term → deletion |
+| [imnadsa/152fz-data-audit-skill](https://github.com/imnadsa/152fz-data-audit-skill) | `skills/data-privacy-audit` | MIT, (c) 2026 imnadsa | `agents/rkn-auditor.md`, `skills/berkn-audit` | Check by fact; all external addresses; a step about AI and full names; messengers; three options per flow; "what is already done right" |
+| [duduev/rkn-compliance](https://github.com/duduev/rkn-compliance) | `skills/compliance/ru-website-legal-compliance` | MIT, (c) 2026 duduev | `agents/rkn-auditor.md`, `agents/rkn-docs.md`, `skills/berkn-audit` | Counter in the layout without a consent check; consent is written but not read; do not invent requisites; "fine × probability" |
 
-## Если хочешь поставить их отдельно
+## If you want to install them separately
 
-Оба RKN-скилла хорошие, но их лучшие части уже внутри `rkn-auditor`. Перед установкой любого чужого скилла прочитай
-его файлы: у скилла с доступом к терминалу те же права, что у тебя.
+Both RKN skills are good, but their best parts are already inside `rkn-auditor`. Before installing any third-party skill, read
+its files: a skill with terminal access has the same rights as you.
 
-| Скилл | Наша оценка (из 5) | Как поставить | Зачем |
+| Skill | Our rating (out of 5) | How to install | Why |
 |---|---|---|---|
-| [152fz-data-audit-skill](https://github.com/imnadsa/152fz-data-audit-skill) → `skills/data-privacy-audit` | 5 | скопировать папку скилла в `.claude/skills/` | Второй взгляд на карту данных |
-| [rkn-compliance](https://github.com/duduev/rkn-compliance) → `ru-website-legal-compliance` | 4 | `npx skills add duduev/rkn-compliance` | Второй взгляд на сайт и документы |
+| [152fz-data-audit-skill](https://github.com/imnadsa/152fz-data-audit-skill) → `skills/data-privacy-audit` | 5 | copy the skill folder into `.claude/skills/` | A second look at the data map |
+| [rkn-compliance](https://github.com/duduev/rkn-compliance) → `ru-website-legal-compliance` | 4 | `npx skills add duduev/rkn-compliance` | A second look at the site and documents |
 
-## Только ссылки, без заимствования текста
+## Links only, no text borrowed
 
-| Источник | Лицензия | Почему не взяли |
+| Source | License | Why not taken |
 |---|---|---|
-| [contains-studio/agents](https://github.com/contains-studio/agents) → `legal-compliance-checker` | нет лицензии | Заброшен с 07.2025; без лицензии текст переносить нельзя |
-| [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) → `legal-advisor` | не сверяли: текст не брали | В шаблоне отчёта — готовые цифры, агент будет их повторять |
-| Рилсы из [SOURCES.md](SOURCES.md) | нет лицензии | Только темы, пересказ и ссылки; расшифровок нет |
+| [contains-studio/agents](https://github.com/contains-studio/agents) → `legal-compliance-checker` | no license | Abandoned since 07.2025; without a license the text cannot be carried over |
+| [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) → `legal-advisor` | not checked: text not taken | The report template has ready-made numbers, the agent would repeat them |
+| Reels from [SOURCES.md](SOURCES.md) | no license | Only topics, retelling and links; no transcripts |
 
-## Текст лицензии MIT
+## MIT license text
 
-Одинаков для всех источников из первой таблицы, отличается только строка правообладателя:
+The same for all sources in the first table, only the copyright holder line differs:
 
 ```
 Copyright (c) 2025 AgentLand Contributors
