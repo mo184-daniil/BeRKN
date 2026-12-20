@@ -1,43 +1,43 @@
 #!/usr/bin/env python3
-"""BeRKN · rkn_scan.py — бесплатная проверка проекта по закону РФ без ИИ и без токенов.
+"""BeRKN · rkn_scan.py — a free check of a project against Russian law, without AI and without tokens.
 
-Ищет в коде места, которые важны для закона о персональных данных, рекламе и входе на сайт:
-кнопки входа через Google / Apple / Telegram, счётчики, зарубежные базы и сервисы, формы и таблицы
-зарубежных сервисов (Google Forms, Google Таблицы, Notion, CRM), вызовы ИИ-API,
-заранее отмеченные галочки, формы без галочки согласия, страницы документов, рекламу и партнёрские ссылки,
-автоплатежи, криптовалюту, обещания дохода. Каждая находка — с ID пункта чек-листа BeRKN
+Searches the code for places that matter for the personal data law, advertising and site login:
+login buttons through Google / Apple / Telegram, counters, foreign databases and services, forms and tables
+of foreign services (Google Forms, Google Таблицы, Notion, CRM), AI API calls,
+pre-checked checkboxes, forms without a consent checkbox, document pages, advertising and affiliate links,
+auto-payments, cryptocurrency, income promises. Every finding comes with the ID of a BeRKN checklist item
 (knowledge/checklist/INDEX.md).
 
-Скрипт находит места, а не выносит вердикт: вывод делает агент-аудитор или человек.
-Файлы .env, ключи и другие секреты скрипт не открывает. Только стандартная библиотека Python 3.10+.
+The script finds places, it does not give a verdict: the conclusion is drawn by the auditor agent or a person.
+The script does not open .env files, keys and other secrets. Python 3.10+ standard library only.
 
-Что НЕ сканируется по умолчанию (иначе треть находок — ложные): папки документации, тестов и заметок
-(docs, tests, __tests__, e2e, fixtures, examples, stories, notes …), служебные папки с точкой (.github,
-.planning …; кроме .well-known), сгенерированное (output, logs, tmp), файлы данных .json/.xml/.csv больше 200 КБ,
-файлы тестов (*.test.*, *.spec.*,
-test_*.py) и заметки — .md, .mdx и .txt вне папок со страницами (pages, content, app, blog, public …) и без
-front matter. Папка docs с index.html внутри — это сайт, её сканируем. Свои исключения — флаг --exclude
-(можно несколько раз) или файл .berkn/ignore в корне проекта: по одному шаблону на строку, # — комментарий.
-Шаблон без «/» и «*» — имя папки или файла в любом месте («drafts», «SEO.md»), иначе путь от корня
-(«content/old/*», «*.draft.md»). Вернуть всё как было — --no-default-excludes. Что пропущено — в начале вывода.
+NOT scanned by default (otherwise a third of findings are false): documentation, test and notes folders
+(docs, tests, __tests__, e2e, fixtures, examples, stories, notes ...), dot service folders (.github,
+.planning ...; except .well-known), generated files (output, logs, tmp), .json/.xml/.csv data files over 200 KB,
+test files (*.test.*, *.spec.*,
+test_*.py) and notes: .md, .mdx and .txt outside page folders (pages, content, app, blog, public ...) and without
+front matter. A docs folder with an index.html inside is a site, so it is scanned. Your own exclusions: the --exclude flag
+(can be repeated) or the .berkn/ignore file in the project root: one pattern per line, # is a comment.
+A pattern without "/" and "*" is a folder or file name anywhere («drafts», «SEO.md»), otherwise a path from the root
+(«content/old/*», «*.draft.md»). To restore everything as it was: --no-default-excludes. What was skipped is at the start of the output.
 
-Комментарии и докстроки (#, //, /* */, тройные кавычки в Python) находками не считаются: это не код.
-Нашлись условия по домену или стране (на .ru — только российское) у входа — вход через Google и Telegram
-понижается с ✗ до «!» (проверь глазами); условия у оплаты — так же крипта. Условие у другой функции (база
-по региону, статистика) вход не понижает: оно к нему не относится. Места условий идут отдельной находкой.
+Comments and docstrings (#, //, /* */, triple quotes in Python) are not counted as findings: they are not code.
+If login has a condition by domain or country (on .ru only the Russian one), login through Google and Telegram
+is downgraded from ✗ to «!» (check by eye); the same for crypto at payment. A condition at another function (database
+by region, statistics) does not downgrade login: it is not about it. The places of conditions are a separate finding.
 
-Видно не всё: страницы документов, которые собирает код сервера (маршрут /legal/[slug], app.get('/:page')),
-скрипт помечает как «динамический маршрут» — проверь их на сайте (--url). Сайт-SPA без JavaScript пустой:
-ссылки, формы и счётчики на нём скрипт не увидит и так и пишет — «не видно без JS» (счётчики он ищет ещё и
-в своих JS-файлах главной). Кнопка входа, спрятанная в разметке (class="hide", hidden, display:none), — не ✗:
-показывает ли её JavaScript, видно только на странице входа.
+Not everything is visible: document pages built by server code (route /legal/[slug], app.get('/:page')) are
+marked by the script as «динамический маршрут», so check them on the site (--url). An SPA site without JavaScript is empty:
+links, forms and counters on it are not seen by the script, and it says so: «не видно без JS» (it also looks for counters
+in the home page's own JS files). A login button hidden in the markup (class="hide", hidden, display:none) is not ✗:
+whether JavaScript shows it can be seen only on the login page.
 
-С сайтом — только чтение: GET и HEAD, без входа и форм. Сайтов несколько (.ru и .com) — --url несколько раз
-в одном запуске: код сканируется один раз. Отдельная публичная страница или публичный адрес API — --page.
+With a site it is read-only: GET and HEAD, no login and no forms. Several sites (.ru and .com): --url several times
+in one run, the code is scanned once. A separate public page or a public API address: --page.
 
-Кодировку UTF-8 и вывод без задержки скрипт включает сам (PYTHONIOENCODING и python -u не нужны); ход работы
-печатает в stderr строками «· …» (в PowerShell 5.1 не добавляй 2>&1 — строки станут красными, хотя всё в
-порядке). Код выхода — 0 и при находках: находка — не ошибка скрипта; 2 — неверные аргументы.
+The script turns on UTF-8 and unbuffered output itself (PYTHONIOENCODING and python -u are not needed); it prints
+progress to stderr as lines «· …» (in PowerShell 5.1 do not add 2>&1, the lines would turn red although everything is
+fine). Exit code is 0 even with findings: a finding is not a script error; 2 means wrong arguments.
 """
 
 from __future__ import annotations
@@ -71,24 +71,24 @@ SKIP_FILES = {
     "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock", "poetry.lock",
     "Cargo.lock", "composer.lock", "Gemfile.lock", "go.sum", "uv.lock", "Pipfile.lock",
 }
-# Не сканируем по умолчанию: это не страницы и не код, который видит пользователь. На первом настоящем
-# проекте документация, тесты и заметки дали ~65 ложных находок из 209.
+# Not scanned by default: these are not pages and not code a user sees. On the first real
+# project, docs, tests and notes gave ~65 false findings out of 209.
 DEFAULT_EXCLUDE_DIRS = {
     "docs", "doc", "documentation", "wiki", "tests", "test", "__tests__", "spec", "specs", "e2e", "cypress",
     "playwright", "fixtures", "__fixtures__", "__mocks__", "mocks", "examples", "example", "stories", "storybook",
     ".storybook", "notes", "journal", "diary", "drafts", "archive", ".github", ".planning", "planning",
     "заметки", "дневник", "документация", "черновики", "архив",
-    # сгенерированное и рабочее: результаты, логи, временные файлы
+    # generated and working files: results, logs, temp files
     "output", "outputs", "logs", "log", "tmp", "temp", "generated", "__generated__", "__snapshots__", "snapshots",
 }
 DATA_EXT = {".json", ".xml", ".txt", ".csv", ".yaml", ".yml"}
-MAX_DATA_BYTES = 200_000  # .json больше 200 КБ — выгрузка данных, а не код и не настройки
+MAX_DATA_BYTES = 200_000  # .json over 200 KB is a data dump, not code and not settings
 TEST_FILE_RX = re.compile(r"\.(test|spec|stories|e2e|cy)\.\w+$|^test_.*\.py$|_test\.(py|go|js|ts)$|\.snap$", re.I)
 NOTE_EXT = {".md", ".mdx", ".txt"}
-# Папки, где .md и .txt — это страницы сайта, а не заметки.
+# Folders where .md and .txt are site pages, not notes.
 CONTENT_DIRS = {"pages", "content", "app", "routes", "posts", "_posts", "blog", "articles", "public", "static",
                 "site", "www", "html", "legal", "_pages", "templates", "views"}
-# Секретные файлы: не открываем вообще.
+# Secret files: never opened at all.
 SECRET_NAME = re.compile(
     r"(^\.env)|(\.(pem|key|p12|pfx|keystore|jks|der|asc|gpg|kdbx)$)|(^id_(rsa|dsa|ecdsa|ed25519))"
     r"|secret|credential|(^\.npmrc$)|(^\.pypirc$)|(^\.netrc$)|(^\.htpasswd$)|(^service[-_]?account.*\.json$)",
@@ -104,9 +104,9 @@ CONTENT_EXT = {".md", ".mdx", ".html", ".htm", ".tsx", ".jsx", ".vue", ".svelte"
                ".liquid", ".hbs", ".ejs", ".njk", ".twig", ".erb", ".txt", ".php", ".py"}
 MAX_FILE_BYTES = 1_000_000
 
-# kind: bad — скорее всего нарушение; review — проверить глазами; info — для карты данных
+# kind: bad = most likely a violation; review = check by eye; info = for the data map
 RULES: list[dict] = [
-    # --- Вход (КоАП 13.55)
+    # --- Login (КоАП 13.55)
     {"id": "В1", "kind": "bad", "title": "Вход через иностранный сервис (Google, Apple, GitHub и т. п.)",
      "re": r"provider\s*:\s*['\"](google|apple|github|gitlab|facebook|twitter|discord|azure|linkedin|slack"
            r"|spotify|twitch|bitbucket|notion|figma|zoom)['\"]"
@@ -129,9 +129,9 @@ RULES: list[dict] = [
      "re": r"id\.vk\.(com|ru)|@vkid/sdk|oauth\.vk\.(com|ru)|login\.vk\.(com|ru)|oauth\.yandex\.(ru|com)"
            r"|passport\.yandex|YaAuthSuggest|yandex-id|esia\.gosuslugi\.ru|ЕСИА|Госуслуг",
      "flags": 0, "note": "Разрешённые способы — хорошо. Проверь, что иностранных рядом нет."},
-    # --- Счётчики и cookie
+    # --- Counters and cookies
     {"id": "Р7", "kind": "review", "title": "Российский счётчик (Метрика, VK) — грузится ли только после согласия?",
-     # ym( — только строчными и с номером счётчика: «function Ym(e)» в сборке — не Метрика
+     # ym( only lowercase and with a counter number: «function Ym(e)» in a bundle is not Metrika
      "re": r"mc\.yandex\.(ru|com)|(?-i:\bym\(\s*(?:\d|[\w.]*(?:id|ID|Id|counter|COUNTER)))|yandex[-_]?metri[ck]a"
            r"|top-fwz1\.mail\.ru|\b_tmr\b|vk\.com/rtrg|top\.mail\.ru|counter\.yadro\.ru|liveinternet\.ru",
      "flags": re.IGNORECASE, "note": "Счётчик — только после «Принять» в баннере [спорно: прямой нормы нет]."},
@@ -148,9 +148,9 @@ RULES: list[dict] = [
      "re": r"cookie[-_ ]?(consent|banner)|CookieConsent|cookieconsent|react-cookie-consent|vanilla-cookieconsent"
            r"|\bklaro\b|onetrust|cookiebot|согласие на (использование )?(файлов )?cookie"
            r"|мы используем (файлы )?cookie|we use cookies",
-     "flags": re.IGNORECASE, "no_doc_pages": True,  # «7. Файлы cookie» в тексте политики — не баннер
+     "flags": re.IGNORECASE, "no_doc_pages": True,  # «7. Файлы cookie» in the policy text is not a banner
      "note": "Баннер есть. Проверь, что счётчики ждут «Принять»."},
-    # --- Базы и сервисы за рубежом
+    # --- Databases and services abroad
     {"id": "З1", "kind": "bad", "title": "База или бэкенд у зарубежного провайдера",
      "re": r"supabase\.co\b|@supabase/|firebaseio\.com|firebaseapp\.com|firebase/(app|firestore|database|auth)"
            r"|firebase_admin|\bfirestore\b|neon\.tech|@neondatabase|planetscale|psdb\.cloud|mongodb\+srv|mongodb\.net"
@@ -166,7 +166,7 @@ RULES: list[dict] = [
            r"|vkcloud|mcs\.mail\.ru|hb\.bizmrg\.com|\bcloud\.ru\b|sbercloud|\breg\.ru\b|beget|firstvds|ruvds",
      "flags": re.IGNORECASE, "note": "Хорошо для базы. Сверь регион в панели провайдера."},
     {"id": "З3", "kind": "review", "title": "Зарубежная почта, SMS или мессенджер",
-     # Не просто «sendgrid» и «whatsapp»: это слова в промптах и в регулярке поиска ключей, а не отправка
+     # Not bare «sendgrid» and «whatsapp»: those are words in prompts and in the key-search regex, not sending
      "re": r"api\.sendgrid\.com|smtp\.sendgrid\.net|@sendgrid/|import sendgrid|from sendgrid|sendgrid_api_key"
            r"|api\.mailgun|mailgun\.org|resend\.com|from ['\"]resend['\"]|postmarkapp|mailchimp|mandrillapp"
            r"|sparkpost|\bbrevo\b|sendinblue|mailjet|@aws-sdk/client-ses|email-smtp\.[\w-]+\.amazonaws\.com"
@@ -201,8 +201,8 @@ RULES: list[dict] = [
      "re": r"unisender|sendsay|dashamail|notisend|smtp\.yandex\.ru|smtp\.mail\.ru|mailganer|sms\.ru|smsc\.ru"
            r"|smsaero|devino|exolve",
      "flags": re.IGNORECASE, "note": "Хорошо. Это обработчик по поручению — назови его в политике."},
-    # --- Данные клиентов в чужих формах, таблицах и CRM. Только адреса и вызовы: слова «Notion» и «Typeform» в
-    # тексте и ссылки на Google Документ — не находка. Airtable уже ловит З1.
+    # --- Customer data in third-party forms, tables and CRM. Only addresses and calls: the words «Notion» and «Typeform» in
+    # text and links to a Google Document are not a finding. Airtable is already caught by З1.
     {"id": "З8", "kind": "bad", "title": "Форма зарубежного сервиса (Google Forms, Typeform, Formspree …)",
      "re": r"docs\.google\.com/forms|\bforms\.gle/|\btypeform\.com/to/|embed\.typeform\.com|@typeform/embed"
            r"|\btally\.so/(?:r|embed|forms|widgets)\b|\bjotform\.com/(?:jsform|form|\d)|hsforms\.(?:net|com)"
@@ -222,7 +222,7 @@ RULES: list[dict] = [
      "flags": re.IGNORECASE,
      "note": "Что туда уходит? Имена, телефоны, почты клиентов — данные россиян за рубежом (З8) [спорно: считать ли "
              "один файл базой]. Только цены, тексты сайта или твои цифры — передавать нечего."},
-    # --- ИИ
+    # --- AI
     {"id": "ИИ1", "kind": "review", "title": "Вызов зарубежного ИИ-API",
      "re": r"api\.openai\.com|from openai import|import openai\b|require\(\s*['\"]openai['\"]\s*\)|from ['\"]openai['\"]"
            r"|@anthropic-ai/sdk|api\.anthropic\.com|import anthropic\b|from anthropic import"
@@ -231,7 +231,7 @@ RULES: list[dict] = [
            r"|api\.deepseek\.com|api\.together\.xyz|api\.replicate\.com|replicate\.com/v1|api\.x\.ai"
            r"|api\.perplexity\.ai|api\.cohere|cohere-ai|api\.elevenlabs\.io|api\.fireworks\.ai"
            r"|@ai-sdk/(openai|anthropic|google|mistral|groq|xai|deepseek)"
-           # расшифровка речи и генерация: голос человека — тоже ПД
+           # speech transcription and generation: a person's voice is personal data too
            r"|api\.deepgram\.com|@deepgram/sdk|\bfrom deepgram import|api\.assemblyai\.com|\bimport assemblyai\b"
            r"|asr\.api\.speechmatics\.com|speechmatics\.com/v\d|api\.soniox\.com|gladia\.io|api\.rev\.ai"
            r"|fal\.run|queue\.fal\.run|@fal-ai/|api\.stability\.ai|api\.runwayml\.com|api\.lumalabs\.ai"
@@ -241,7 +241,7 @@ RULES: list[dict] = [
     {"id": "ИИ4", "kind": "info", "title": "Российская модель (YandexGPT, GigaChat)",
      "re": r"llm\.api\.cloud\.yandex\.net|foundationModels|yandexgpt|gigachat|ngw\.devices\.sberbank\.ru",
      "flags": re.IGNORECASE, "note": "Передачи за рубеж нет, но провайдер — обработчик по поручению."},
-    # --- Оплата
+    # --- Payment
     {"id": "О3", "kind": "review", "title": "Автоплатежи / подписка с повторным списанием",
      "re": r"save_payment_method|\brecurrent\b|\brebill|\bautopay|auto_?renew|recurring|payment_method_id"
            r"|subscription_id|cancel_?subscription",
@@ -262,7 +262,7 @@ RULES: list[dict] = [
      "note": "Принимать криптовалюту за свои товары и услуги в РФ нельзя (282-ФЗ от 04.08.2026, по обзорам)."},
     # --- Telegram
     {"id": "Т1", "kind": "info", "title": "Это Telegram-бот или Mini App",
-     # Не любой api.telegram.org: бот ошибок владельцу и вход через бота — ещё не продукт-бот
+     # Not any api.telegram.org: an error bot to the owner and login via a bot are not yet a bot product
      "re": r"\btelegraf\b|\bgrammy\b|\baiogram\b|python-telegram-bot|\btelebot\b|node-telegram-bot-api"
            r"|telegram-web-app\.js|@twa-dev|@telegram-apps|@tma\.js|initDataUnsafe|WebApp\.initData|setWebhook"
            r"|web_app_data",
@@ -276,7 +276,7 @@ RULES: list[dict] = [
      "re": r"['\"]XTR['\"]|currency\s*[:=]\s*['\"]XTR|sendInvoice|createInvoiceLink|answerPreCheckoutQuery"
            r"|successful_payment",
      "flags": 0, "note": "Stars выводят в TON — вопрос к юристу до запуска платного."},
-    # --- Реклама и тексты
+    # --- Advertising and texts
     {"id": "РК5", "kind": "review", "title": "Обещание дохода в тексте",
      "re": r"зарабат\w*\s+(от|до|по)\s+\d|доход\w*\s+(от|до)\s+\d|гарантир\w*\s+(доход|заработ|прибыл)"
            r"|пассивн\w+\s+доход|\bearn\s+(up to\s+)?\$\d|make\s+\$\d",
@@ -297,7 +297,7 @@ RULES: list[dict] = [
     {"id": "РК2", "kind": "info", "title": "Маркировка рекламы (erid)",
      "re": r"\berid\b|Реклама\.\s*ИНН|\bОРД\b",
      "flags": 0, "note": "Есть маркировка — проверь, что erid получен до публикации."},
-    # --- Документы, реквизиты, согласия
+    # --- Documents, requisites, consents
     {"id": "Р8", "kind": "info", "title": "Реквизиты на сайте (ИНН, ОГРН, НПД)",
      "re": r"\bИНН\b|\bОГРНИП\b|\bОГРН\b|плательщик\w* НПД|налог\w* на профессиональный доход",
      "flags": 0, "exts": CONTENT_EXT, "note": "Реквизиты нашлись. Проверь, что это не выдуманные цифры."},
@@ -313,10 +313,10 @@ RULES: list[dict] = [
      "flags": re.IGNORECASE, "note": "По достижении цели данные уничтожают в течение 30 дней (ч. 4 ст. 21 152-ФЗ)."},
 ]
 
-# Скорость: регулярка с IGNORECASE и сотней вариантов медленно идёт по каждой строке. Поэтому для каждого правила
-# заранее берём слова, без которых совпадения не бывает («api.openai.com», «yookassa»), и сначала ищем их простым
-# поиском подстроки в файле (это в десятки раз быстрее). Нет ни одного — правило к файлу не применяем.
-try:  # внутренний разборщик регулярок: в 3.11+ — re._parser, в 3.10 — sre_parse
+# Speed: a regex with IGNORECASE and a hundred variants is slow on every line. So for each rule we first take
+# the words without which no match is possible («api.openai.com», «yookassa») and search for them with a plain
+# substring search in the file (tens of times faster). If none is present, the rule is not applied to the file.
+try:  # internal regex parser: re._parser in 3.11+, sre_parse in 3.10
     import re._parser as _sre_parse  # type: ignore[import-not-found]
     from re import _constants as _sre_c  # type: ignore[attr-defined]
 except ImportError:  # pragma: no cover
@@ -331,7 +331,7 @@ except ImportError:  # pragma: no cover
 
 
 def _required(sub) -> frozenset[str] | None:
-    """Строки, хотя бы одна из которых есть в любом совпадении; None — гарантии нет."""
+    """Strings at least one of which is in any match; None means no guarantee."""
     best: frozenset[str] | None = None
     run: list[str] = []
 
@@ -345,7 +345,7 @@ def _required(sub) -> frozenset[str] | None:
             take(frozenset(["".join(run).lower()]))
             run.clear()
 
-    def pure(s) -> str | None:  # подшаблон из одних букв — строка
+    def pure(s) -> str | None:  # subpattern of letters only is a string
         chars = [chr(a) for o, a in s.data if o == _sre_c.LITERAL]
         return "".join(chars) if len(chars) == len(s.data) else None
 
@@ -354,7 +354,7 @@ def _required(sub) -> frozenset[str] | None:
         if op == _sre_c.LITERAL:
             run.append(chr(av))
             continue
-        if op == _sre_c.BRANCH and run:  # «\.(?:ru|su)» — разборщик выносит общую точку: склеиваем обратно
+        if op == _sre_c.BRANCH and run:  # «\.(?:ru|su)»: the parser factors out the common dot, so we glue it back
             alts = [pure(b) for b in av[1]]
             if all(a is not None for a in alts):
                 take(frozenset(("".join(run) + a).lower() for a in alts))
@@ -374,12 +374,12 @@ def _required(sub) -> frozenset[str] | None:
 
 
 def anchors(pattern: str, flags: int = 0) -> frozenset[str] | None:
-    """Слова-якоря правила (строчными) или None, если их не вывести — тогда правило проверяется всегда."""
+    """Anchor words of a rule (lowercase), or None if they cannot be derived; then the rule is always checked."""
     if _sre_parse is None:
         return None
     try:
         req = _required(_sre_parse.parse(pattern, flags))
-    except Exception:  # noqa: BLE001 — разборщик внутренний и может меняться между версиями Python
+    except Exception:  # noqa: BLE001 - the parser is internal and may change between Python versions
         return None
     return req if req and min(map(len, req)) >= 3 else None
 
@@ -398,15 +398,15 @@ DOC_WORD_RX = re.compile(rf"({DOC_WORDS})", re.IGNORECASE)
 DOC_LINK_RX = re.compile(
     r"href\s*=\s*\{?\s*['\"`]([^'\"`]*(privacy|policy|politika|personal|konfidenc|polzovatel|oferta|offer|terms"
     r"|agreement|soglashenie|soglasie|consent|refund|vozvrat|usloviya|rekvizit)[^'\"`]*)['\"`]", re.IGNORECASE)
-# Маршрут документа в коде: Express / Flask / Django / react-router / vue-router. Адрес — со слэшем в начале
-# ('/privacy') или в конце ('privacy/' у Django): form.get("consent_terms") — не маршрут.
+# Document route in code: Express / Flask / Django / react-router / vue-router. The address has a slash at the start
+# ('/privacy') or at the end ('privacy/' in Django): form.get("consent_terms") is not a route.
 DOC_ROUTE_RX = re.compile(
     r"(?:\.(?:get|route|all)\s*\(|@\w+\.(?:get|route)\s*\(|\b(?:re_)?path\s*\(|\bpath\s*[:=]\s*\{?)"
     rf"\s*['\"`]\^?(?:/(?:[\w-]+/)*(?:{DOC_WORDS})[\w-]*/?|(?:[\w-]+/)*(?:{DOC_WORDS})[\w-]*/)\$?['\"`]",
     re.IGNORECASE)
 PAGE_EXT = {".tsx", ".jsx", ".ts", ".js", ".mdx", ".md", ".vue", ".svelte", ".astro", ".html", ".htm", ".php",
             ".liquid", ".hbs", ".ejs", ".njk", ".twig", ".erb"}
-# Папки с кодом, а не со страницами: lib/consents.ts — не страница политики.
+# Code folders, not page folders: lib/consents.ts is not a policy page.
 NOT_PAGE_DIRS = {"lib", "libs", "utils", "util", "helpers", "components", "hooks", "api", "server", "services",
                  "models", "migrations", "scripts", "tests", "test", "__tests__", "types", "store", "actions",
                  "config", "supabase", "prisma", "db", "styles"}
@@ -414,7 +414,7 @@ ROUTE_DIRS = {"pages", "routes", "views", "templates", "public", "static", "cont
 
 
 def is_doc_page(rel: str) -> bool:
-    """Файл страницы документа: роут или страница сайта, а не любой файл со словом «consent»."""
+    """A document page file: a route or a site page, not any file with the word «consent»."""
     parts = rel.split("/")
     stem, ext = os.path.splitext(parts[-1])
     if ext.lower() not in PAGE_EXT:
@@ -423,32 +423,32 @@ def is_doc_page(rel: str) -> bool:
     dirs = [d.lower() for d in parts[:-1]]
     if any(d in NOT_PAGE_DIRS for d in dirs):
         return False
-    segs = [d for d in dirs if not (d.startswith("(") and d.endswith(")"))]  # (группы) Next не входят в адрес
+    segs = [d for d in dirs if not (d.startswith("(") and d.endswith(")"))]  # Next (groups) are not part of the address
     if "app" in segs and not any(d in ROUTE_DIRS for d in segs):
-        # Next App Router: страница — только app/**/<документ>/page.*
+        # Next App Router: a page is only app/**/<document>/page.*
         return stem == "page" and any(DOC_WORD_RX.search(d) for d in segs[segs.index("app") + 1:])
     if stem in {"page", "+page", "index", "_index"}:
         return bool(segs) and any(d in ROUTE_DIRS for d in segs) and bool(DOC_WORD_RX.search(segs[-1]))
     if DOC_WORD_RX.search(stem):
         if any(d in ROUTE_DIRS for d in segs):
             return True  # pages/privacy.tsx, routes/legal.privacy.tsx, public/terms.html, templates/privacy.html
-        # Готовая страница или шаблон страницы (HTML, PHP, Markdown, шаблонизаторы) с документом в имени —
-        # страница документа в любой папке, кроме папок с кодом: web/pravo/ru/konfidencialnost.html
+        # A ready page or page template (HTML, PHP, Markdown, template engines) with a document in the name -
+        # a document page in any folder except code folders: web/pravo/ru/konfidencialnost.html
         return ext.lower() not in {".tsx", ".jsx", ".ts", ".js", ".vue", ".svelte", ".astro"}
     return False
 
 
-# Динамические страницы документов: /legal/[slug], pages/[slug].tsx, routes/legal.$slug.tsx, app.get('/legal/:slug').
-# Адреса таких страниц собирает код сервера — файла privacy.tsx нет, и это не ошибка.
+# Dynamic document pages: /legal/[slug], pages/[slug].tsx, routes/legal.$slug.tsx, app.get('/legal/:slug').
+# The server code builds the addresses of such pages: there is no privacy.tsx file, and that is not an error.
 DYN_SEG_RX = re.compile(r"^(?:\[\[?(?:\.\.\.)?[\w-]+\]\]?|\$[\w-]*|:[\w-]+|\{[\w-]+\})$")
 DOC_CONTAINER_RX = re.compile(rf"({DOC_WORDS})|legal|^docs?$|documents?|dokument|^info$|pravov|yurid", re.IGNORECASE)
 ROUTE_ROOTS = {"app", "pages", "routes"}
 SERVER_DYN_RX = re.compile(
     r"(?:\.(?:get|route|all)\s*\(|@\w+\.(?:get|route)\s*\(|\b(?:re_)?path\s*\()\s*['\"`]\^?(/?(?:[\w-]+/)*)"
     r"(?::\w+\??|\{\w+(?::\w+)?\}|<(?:\w+:)?\w+>|\(\?P<\w+>[^)]*\))/?\$?['\"`]", re.IGNORECASE)
-# Адрес документа строкой в коде (не в ссылке): карта страниц, список slug'ов, router.push('/privacy').
+# Document address as a string in code (not in a link): page map, slug list, router.push('/privacy').
 QUOTED_SLUG_RX = re.compile(rf"['\"`]/?((?:[\w-]+/)*[\w-]*(?:{DOC_WORDS})[\w-]*)['\"`]", re.IGNORECASE)
-# Сервер сам выбирает что-то по домену или стране: на .ru — только российское.
+# The server itself picks something by domain or country: on .ru only the Russian one.
 GATE_RX = re.compile(
     r"endsWith\(\s*['\"`]\.(?:ru|su|рф|xn--p1ai)['\"`]"
     r"|\b(?:host|hostname|domain|origin|домен|хост)\w*\s*(?:===?|!==?)\s*['\"`][\w.-]+\.(?:ru|su|рф|com|net|io|app)['\"`]"
@@ -456,13 +456,13 @@ GATE_RX = re.compile(
     r"|\b(?:isRu|isRussia|isRussian|isRuDomain|ruDomain|RU_DOMAIN|onlyRussian)\b"
     r"|\b\w*(?:region|market|country|side|zone|сторон|регион|стран)\w*\s*(?:===?|!==?)\s*['\"`]ru['\"`]",
     re.IGNORECASE)
-# Условие именно про вход: набор способов входа по домену («site.ru|email,vk,yandex»), providers_for(host).
+# The condition is specifically about login: a set of login methods by domain («site.ru|email,vk,yandex»), providers_for(host).
 AUTH_GATE_RX = re.compile(
     r"\b(?:auth|login|signin|sign_in|oauth)_?(?:providers|methods)\w*\s*[:=(]|\bproviders_?for\w*\s*\("
     r"|\ballowed_?(?:auth_?|login_?)?providers\b"
     r"|['\"`][\w.*-]+(?:\.ru|\.su|\.рф)\s*[|:=]\s*(?:[\w-]+\s*,\s*)*(?:email|vk|yandex|phone|sms|esia|gosuslugi"
     r"|google|telegram|apple|github)\b", re.IGNORECASE)
-# О чём условие — по строкам рядом (±5): вход, оплата или база. Условие у другой функции вход не понижает.
+# What the condition is about is judged by nearby lines (±5): login, payment or database. A condition at another function does not downgrade login.
 GATE_CTX = {
     "login": re.compile(r"oauth|login|log_in|signin|sign_in|sign-in|\bauth|provider|вход|войти|авториз|vkid"
                         r"|yandex_?id|(?:google|telegram|apple|github)\w*(?:btn|button|кнопк)", re.IGNORECASE),
@@ -471,22 +471,22 @@ GATE_CTX = {
     "db": re.compile(r"database|\bdb\b|_db\b|\bdb\.|session_?for|sessionru|sessionlocal|engine|storage|bucket"
                      r"|\bs3\b|postgres|mysql|mongo|база|баз[уые]\b|хранилищ|склад", re.IGNORECASE),
 }
-GATE_NEAR = 30  # строк: условие в том же файле рядом с находкой — относится к ней
-# Письма через свой SMTP: чей сервер, видно только в .env.
+GATE_NEAR = 30  # lines: a condition in the same file near a finding applies to it
+# Mail through your own SMTP: whose server it is can be seen only in .env.
 SMTP_RX = re.compile(r"\bsmtplib\b|\baiosmtplib\b|nodemailer|\bsmtp_?host\b|\b(?:EMAIL|MAIL)_HOST\b|PHPMailer"
                      r"|\bSMTP\(", re.IGNORECASE)
 
 
-# Комментарий — не код: «# вход через Google — только на .com» нарушением не считаем.
+# A comment is not code: «# вход через Google — только на .com» is not counted as a violation.
 COMMENT_RX = re.compile(r"^\s*(?:#(?![!{])|//|/\*|\*(?!\*)|<!--|--\s|;)")
 MD_COMMENT_RX = re.compile(r"^\s*<!--")
-# Параметр маршрута-«ловушки» в корне, который похож на адрес страницы: '/:slug', '/{page}', '<path:path>'.
+# Parameter of a «trap» route at the root that looks like a page address: '/:slug', '/{page}', '<path:path>'.
 PAGE_PARAM = {"slug", "page", "pages", "path", "doc", "docs", "document", "name", "file", "splat", "rest",
               "catchall", "all", "pagename", "page_slug", "doc_slug", "permalink"}
 
 
 def dyn_route(rel: str) -> str | None:
-    """Адрес-префикс динамической страницы документа ('/legal/') или '/' для страницы-«ловушки» в корне."""
+    """Address prefix of a dynamic document page ('/legal/') or '/' for a «trap» page at the root."""
     parts = rel.split("/")
     stem, ext = os.path.splitext(parts[-1])
     if ext.lower() not in PAGE_EXT:
@@ -495,14 +495,14 @@ def dyn_route(rel: str) -> str | None:
     roots = [i for i, p in enumerate(low) if p in ROUTE_ROOTS]
     if not roots:
         return None
-    r = roots[-1]  # app/routes у Remix, src/routes у SvelteKit — берём последний корень
+    r = roots[-1]  # app/routes in Remix, src/routes in SvelteKit: take the last root
     dirs = [p for p in parts[r + 1:-1] if not (p.startswith("(") and p.endswith(")")) and not p.startswith("@")]
     if any(d.lower() in NOT_PAGE_DIRS for d in dirs):
         return None
     if stem.lower() in {"page", "+page", "route", "index", "_index"}:
         segs = dirs
     elif low[r] == "app":
-        return None  # в App Router страница — только page.*
+        return None  # in App Router a page is only page.*
     else:
         segs = dirs + [stem]
     if low[r] == "routes":
@@ -512,17 +512,17 @@ def dyn_route(rel: str) -> str | None:
         return None
     last = segs[-1]
     if not (DYN_SEG_RX.match(last) or (ext.lower() == ".vue" and last.startswith("_") and len(last) > 1)):
-        return None  # динамический — только последний кусок: /[locale]/privacy — обычная страница
+        return None  # dynamic: only the last segment counts: /[locale]/privacy is an ordinary page
     static = [x for x in segs[:-1] if not DYN_SEG_RX.match(x)]  # /[locale]/legal/[slug] → /legal/
     if static and not any(DOC_CONTAINER_RX.search(x) for x in static):
         return None
     return "/" + "/".join(static) + ("/" if static else "")
 
 
-# Формы, которые собирают персональные данные, и галочка согласия рядом.
+# Forms that collect personal data, and a consent checkbox next to them.
 FORM_EXT = {".tsx", ".jsx", ".js", ".ts", ".vue", ".svelte", ".astro", ".html", ".htm", ".php", ".erb", ".ejs",
             ".hbs", ".njk", ".twig", ".liquid"}
-# Разметка: здесь кнопка входа может быть спрятана (class="hide", hidden, display:none) — как на странице сайта.
+# Markup: a login button may be hidden here (class="hide", hidden, display:none), as on a site page.
 MARKUP_EXT = FORM_EXT - {".js", ".ts"}
 FORM_BLOCK_RX = re.compile(r"<(form|Form)\b.*?</\1\s*>", re.S)
 FIELD_START_RX = re.compile(r"<(?:input|Input|TextField|TextInput|textarea|Textarea)\b")
@@ -545,14 +545,14 @@ SIGNUP_RX = re.compile(r"регистр|sign ?up|register|создать акк�
 
 
 def pd_fields(block: str) -> list[tuple[int, str]]:
-    """(позиция, имя поля) для полей, которые собирают почту, телефон или имя."""
+    """(position, field name) for fields that collect email, phone or name."""
     out = []
     for m in FIELD_START_RX.finditer(block):
         end = TAG_END_RX.search(block, m.end())
         tag = block[m.start(): end.start() if end else m.end() + 400]
         hit = PD_ATTR_RX.search(tag)
         if not hit or SEARCH_FIELD_RX.search(tag):
-            continue  # поле поиска «Поиск: имя, почта» данные не собирает
+            continue  # a search field «Поиск: имя, почта» does not collect data
         name = re.search(r"name\s*=\s*\{?\s*['\"]([^'\"]+)['\"]", tag)
         label = name.group(1) if name else (re.search(r"type\s*=\s*['\"](\w+)", tag) or hit).group(0)[:30]
         if name and hit.group(1) and NOT_PD_NAME_RX.search(name.group(1)):
@@ -561,7 +561,7 @@ def pd_fields(block: str) -> list[tuple[int, str]]:
     return out
 
 
-# Без тега <form> форма — это блок с id/class: formLogin, formReg, signup-box. По ним видно, вход это или регистрация.
+# Without a <form> tag a form is a block with an id/class: formLogin, formReg, signup-box. They show whether it is login or registration.
 CTX_ATTR_RX = re.compile(r"\b(?:id|class|className|name|data-[\w-]+)\s*=\s*\{?\s*['\"`]([^'\"`]*)['\"`]")
 CTX_LOGIN_RX = re.compile(r"login|log-in|signin|sign-in|sign_in|vhod|voiti|auth(?!or)", re.IGNORECASE)
 CTX_SIGNUP_RX = re.compile(r"(?-i:[rR]eg(?![a-z]))|register|registr|signup|sign-up|sign_up|zayav|subscri|contact"
@@ -570,7 +570,7 @@ PASSWORD_RX = re.compile(r"type\s*=\s*['\"]password")
 
 
 def field_kind(text: str, pos: int, end: int) -> str | None:
-    """«login» или «signup» по последнему id/class перед полем (и у самого поля); None — не видно."""
+    """«login» or «signup» by the last id/class before the field (and on the field itself); None if not visible."""
     kind = None
     for m in CTX_ATTR_RX.finditer(text, max(0, pos - 2000), end):
         v = m.group(1)
@@ -582,13 +582,13 @@ def field_kind(text: str, pos: int, end: int) -> str | None:
 
 
 def forms_without_consent(text: str, rel: str) -> list[dict]:
-    """Эвристика Р5: форма собирает почту, телефон или имя, а галочки согласия в ней не видно."""
+    """Heuristic Р5: a form collects email, phone or name, and no consent checkbox is visible in it."""
     if re.search(r"(^|/)[^/]*(login|signin|sign-in)[^/]*(/|$)", rel, re.IGNORECASE):
         return []
     blocks = [(m.start(), m.group(0)) for m in FORM_BLOCK_RX.finditer(text)]
     whole = False
     if not blocks and re.search(r"<button\b|type\s*=\s*['\"]submit|onSubmit", text):
-        blocks, whole = [(0, text)], True  # форма собрана без тега <form>: смотрим весь файл, но по каждому полю
+        blocks, whole = [(0, text)], True  # the form is built without a <form> tag: look at the whole file, but per field
     out = []
     for start, block in blocks:
         fields = pd_fields(block)
@@ -601,7 +601,7 @@ def forms_without_consent(text: str, rel: str) -> list[dict]:
                 end = end.end() if end else pos + 400
                 near = block[max(0, pos - 1500): pos + 1500]
                 if field_kind(block, pos, end) == "login" and PASSWORD_RX.search(block[max(0, pos - 800): pos + 800]):
-                    continue  # поле формы входа: данные уже собраны при регистрации
+                    continue  # login form field: the data was already collected at registration
                 if CHECKBOX_RX.search(near) and CONSENT_WORD_RX.search(near):
                     continue
                 keep.append((pos, name))
@@ -610,7 +610,7 @@ def forms_without_consent(text: str, rel: str) -> list[dict]:
                 continue
         else:
             if PASSWORD_RX.search(block) and LOGIN_RX.search(block) and not SIGNUP_RX.search(block):
-                continue  # форма входа: данные уже собраны при регистрации
+                continue  # login form: the data was already collected at registration
             if CHECKBOX_RX.search(block) and CONSENT_WORD_RX.search(block):
                 continue
         line = text.count("\n", 0, start + fields[0][0]) + 1
@@ -628,19 +628,19 @@ TOKEN_RX = re.compile(r"[A-Za-z0-9_\-]{28,}")
 
 
 def progress(text: str) -> None:
-    """Ход работы — в stderr, чтобы не мешать отчёту в stdout."""
+    """Progress goes to stderr so it does not get in the way of the report in stdout."""
     print(f"· {text}", file=sys.stderr)
 
 
 def mask(text: str) -> str:
-    """Обрезает строку и маскирует длинные токены, похожие на ключи."""
+    """Truncates a line and masks long tokens that look like keys."""
     text = re.sub(r"\s+", " ", text.strip())
     text = TOKEN_RX.sub(lambda m: m.group(0)[:4] + "…", text)
     return text[:140] + ("…" if len(text) > 140 else "")
 
 
 def load_ignore(root: str) -> list[str]:
-    """Шаблоны из .berkn/ignore: по одному на строку, # — комментарий."""
+    """Patterns from .berkn/ignore: one per line, # is a comment."""
     path = os.path.join(root, ".berkn", "ignore")
     try:
         with open(path, encoding="utf-8") as fh:
@@ -650,7 +650,7 @@ def load_ignore(root: str) -> list[str]:
 
 
 def matches(rel: str, pattern: str) -> bool:
-    """Шаблон без «/» и «*» — имя папки или файла в любом месте пути; иначе — путь от корня (fnmatch)."""
+    """A pattern without «/» and «*» is a folder or file name anywhere in the path; otherwise a path from the root (fnmatch)."""
     pat = pattern.strip().replace("\\", "/").strip("/")
     if not pat:
         return False
@@ -668,7 +668,7 @@ def has_front_matter(path: str) -> bool:
 
 
 def iter_files(root: str, user_ex: list[str], defaults: bool, skipped: dict):
-    """Файлы для сканирования. Что и почему пропущено — в skipped (печатается в начале отчёта)."""
+    """Files to scan. What was skipped and why is in skipped (printed at the start of the report)."""
     for dirpath, dirnames, filenames in os.walk(root):
         rel_dir = os.path.relpath(dirpath, root).replace("\\", "/")
         rel_dir = "" if rel_dir == "." else rel_dir + "/"
@@ -680,11 +680,11 @@ def iter_files(root: str, user_ex: list[str], defaults: bool, skipped: dict):
             if any(matches(rel, p) for p in user_ex):
                 skipped["dirs"].append(rel + "/ (--exclude)")
                 continue
-            if defaults and d.startswith(".") and d != ".well-known":  # .gstack, .planning, .remotion — служебное
+            if defaults and d.startswith(".") and d != ".well-known":  # .gstack, .planning, .remotion are service folders
                 skipped["dirs"].append(rel + "/")
                 continue
             if defaults and d.lower() in DEFAULT_EXCLUDE_DIRS \
-                    and not os.path.isfile(os.path.join(dirpath, d, "index.html")):  # docs/ с index.html — сайт
+                    and not os.path.isfile(os.path.join(dirpath, d, "index.html")):  # docs/ with index.html is a site
                 skipped["dirs"].append(rel + "/")
                 continue
             keep.append(d)
@@ -726,7 +726,7 @@ TAG_END_RX = re.compile(r"(?<![=\-])>")
 
 
 def checkbox_tag(lines: list[str], i: int, pos: int) -> str:
-    """Текст одного тега с галочкой: от «<» до «>», даже если тег разбит на несколько строк."""
+    """Text of one tag with a checkbox: from «<» to «>», even if the tag is split across several lines."""
     line = lines[i]
     start = line.rfind("<", 0, pos + 1)
     if start >= 0:
@@ -749,14 +749,14 @@ def is_prechecked(window: str) -> bool:
     for m in CHECKED_RX.finditer(window):
         before = window[:m.start()]
         if before.count("{") > before.count("}"):
-            continue  # внутри JS-выражения: className={checked ? …}, {checked && …} — это переменная, не атрибут
+            continue  # inside a JS expression: className={checked ? …}, {checked && …} is a variable, not an attribute
         rest = window[m.end():].lstrip()
         if not rest.startswith("="):
             if m.group(1) == "initial":
                 continue
             if rest and rest[0] not in "/>" and not re.match(r"[A-Za-z_:@-]", rest):
-                continue  # дальше оператор (? && || ) , ;) — это выражение, а не атрибут без значения
-            return True  # атрибут без значения: checked / defaultChecked
+                continue  # next comes an operator (? && || ) , ;): it is an expression, not an attribute without a value
+            return True  # attribute without a value: checked / defaultChecked
         val = rest[1:].lstrip()
         if re.match(r"(\{\s*true\s*\}|\"(true|checked)?\"|'(true|checked)?'|True\b|true\b)", val):
             return True
@@ -768,7 +768,7 @@ def _rx_anchors(*rxs: re.Pattern) -> frozenset[str] | None:
     return None if any(p is None for p in parts) else frozenset().union(*parts)
 
 
-# Те же слова-якоря для построчных проверок: ссылки и маршруты документов, условия по домену, галочки, SMTP.
+# The same anchor words for line-by-line checks: document links and routes, conditions by domain, checkboxes, SMTP.
 LINE_ANCHORS = {"link": _rx_anchors(DOC_LINK_RX), "route": _rx_anchors(DOC_ROUTE_RX),
                 "dyn": _rx_anchors(SERVER_DYN_RX), "slug": _rx_anchors(QUOTED_SLUG_RX),
                 "gate": _rx_anchors(GATE_RX, AUTH_GATE_RX), "cb": _rx_anchors(CHECKBOX_RX), "smtp": _rx_anchors(SMTP_RX)}
@@ -780,8 +780,8 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
     stats = {"files": 0, "doc_files": [], "doc_routes": [], "doc_links": 0, "doc_links_missing": [],
              "doc_dynamic": [], "doc_links_dynamic": [], "gates": [], "skipped": skipped,
              "excludes": list(user_ex or []), "defaults": defaults}
-    linked: dict[str, str] = {}  # адрес документа из ссылки → где ссылка
-    mentioned: dict[str, str] = {}  # slug документа, упомянутый строкой в коде (не в ссылке) → где
+    linked: dict[str, str] = {}  # document address from a link -> where the link is
+    mentioned: dict[str, str] = {}  # document slug mentioned as a string in code (not in a link) -> where
     for path, ext in iter_files(root, user_ex or [], defaults, skipped):
         rel = os.path.relpath(path, root).replace("\\", "/")
         if stats["files"] and stats["files"] % 500 == 0:
@@ -799,11 +799,11 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             continue
         lines = [ln[:-1] if ln.endswith("\r") else ln for ln in text.split("\n")]
         stats["files"] += 1
-        in_doc = in_str = False  # Python: внутри докстроки / внутри многострочной строки
+        in_doc = in_str = False  # Python: inside a docstring / inside a multiline string
         if ext in FORM_EXT:
             findings += forms_without_consent(text, rel)
-        # Сначала дешёвый поиск слов-якорей в файле, потом регулярка один раз по всему файлу — только для правил,
-        # чьи слова нашлись. Совпадение относим к строке, где оно началось.
+        # First a cheap search for anchor words in the file, then the regex once over the whole file, only for rules
+        # whose words were found. A match is attributed to the line where it started.
         low = text.lower()
         active = [r for r in RULES if (not r.get("exts") or ext in r["exts"])
                   and not (doc_page and r.get("no_doc_pages")) and may_match(r["anchors"], low)]
@@ -815,19 +815,19 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             starts.append(pos)
             pos += len(ln) + 1
         hits: dict[int, list[dict]] = {}
-        hidden: set[tuple[int, str]] = set()  # (строка, правило): кнопка входа в разметке, но спрятана
+        hidden: set[tuple[int, str]] = set()  # (line, rule): a login button is in the markup but hidden
         for rule in active:
             last = -1
             markup = rule["id"] in {"В1", "В3"} and ext in MARKUP_EXT
             for m in rule["rx"].finditer(text):
                 i = bisect.bisect_right(starts, m.start()) - 1
-                if i != last and m.start() - starts[i] < 2000:  # в очень длинной строке смотрим только начало
+                if i != last and m.start() - starts[i] < 2000:  # in a very long line look only at the start
                     hits.setdefault(i, []).append(rule)
                     last = i
                     if markup and hidden_at(text, m.start()):
                         hidden.add((i, rule["title"]))
                 elif i == last and (i, rule["title"]) in hidden and not hidden_at(text, m.start()):
-                    hidden.discard((i, rule["title"]))  # в той же строке есть и видимая кнопка
+                    hidden.discard((i, rule["title"]))  # the same line also has a visible button
         for i, line in enumerate(lines):
             if len(line) > 2000:
                 line = line[:2000]
@@ -848,7 +848,7 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             else:
                 comment = bool(COMMENT_RX.match(line))
             for rule in ([] if comment else hits.get(i, ())):
-                if (i, rule["title"]) in hidden:  # как на сайте: спрятанная кнопка — «!», а не ✗
+                if (i, rule["title"]) in hidden:  # as on the site: a hidden button is «!», not ✗
                     findings.append({"id": rule["id"], "kind": "review", "title": hidden_title(rule),
                                      "where": f"{rel}:{i + 1}", "snippet": mask(line), "note": HIDDEN_NOTE})
                     continue
@@ -867,7 +867,7 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             if sm:
                 static = [x for x in sm.group(1).strip("/").split("/") if x]
                 param = set(re.findall(r"\w+", line[sm.end(1):sm.end()].lower()))
-                # '/{project_id}' в роутере с префиксом — не ловушка в корне; '/:slug' и '/{page}' — похоже на неё
+                # '/{project_id}' in a router with a prefix is not a root trap; '/:slug' and '/{page}' look like one
                 if (static and any(DOC_CONTAINER_RX.search(x) for x in static)) or (not static and param & PAGE_PARAM):
                     stats["doc_dynamic"].append(("/" + "/".join(static) + ("/" if static else ""), f"{rel}:{i + 1}"))
             for qm in (QUOTED_SLUG_RX.finditer(line) if has["slug"] else ()):
@@ -876,7 +876,7 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
             if has["gate"] and not comment:
                 auth_gate = bool(AUTH_GATE_RX.search(line))
                 if auth_gate or GATE_RX.search(line):
-                    # о чём условие — по соседним строкам; набор способов входа по домену — точно про вход
+                    # what the condition is about is judged by neighboring lines; a set of login methods by domain is certainly about login
                     ctx = "\n".join(lines[max(0, i - 5): i + 6])
                     topics = {t for t, rx in GATE_CTX.items() if rx.search(ctx)}
                     if auth_gate:
@@ -895,8 +895,8 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
                                 "опция отмечена заранее — О4. Бесплатная опция (тема, «запомнить меня») — не "
                                 "нарушение: так и отметь в отчёте."})
     stats["skipped_secret"] = skipped["secret"]
-    stats["doc_hrefs"] = sorted(h for h in linked if h != "/")  # их же проверит --url на сайте
-    # Ссылка на документ есть, а страницы или маршрута с таким адресом в коде нет.
+    stats["doc_hrefs"] = sorted(h for h in linked if h != "/")  # the same will be checked by --url on the site
+    # A document link exists, but there is no page or route with that address in code.
     known = " ".join(stats["doc_files"] + stats["doc_routes"]).lower()
     prefixes = sorted({p for p, _ in stats["doc_dynamic"] if p != "/"}, key=len, reverse=True)
     catch_all = next((w for p, w in stats["doc_dynamic"] if p == "/"), None)
@@ -934,7 +934,7 @@ def scan_code(root: str, user_ex: list[str] | None = None, defaults: bool = True
     return dedupe(findings), stats
 
 
-# Иностранный вход (или крипта), но сервер сам выбирает, что показать, по домену или стране.
+# Foreign login (or crypto), but the server itself picks what to show by domain or country.
 GATED = {"В1": ("login", "Вход через иностранный сервис"), "В3": ("login", "Вход через Telegram"),
          "О6": ("pay", "Криптовалюта в оплате")}
 GATE_INFO = {"login": ("В1", "Условия по домену или стране у входа (выбирают способы входа)",
@@ -952,8 +952,8 @@ def _loc(where: str) -> tuple[str, int | None]:
 
 
 def apply_gates(findings: list[dict], stats: dict | None) -> list[dict]:
-    """Понижает ✗ у входа и крипты до «!», только если условие по домену относится к той же функции:
-    к входу (или к оплате), или стоит в том же файле рядом с находкой. Действует и на находки с сайта."""
+    """Downgrades ✗ at login and crypto to «!», only if the domain condition belongs to the same function:
+    to login (or payment), or stands in the same file near the finding. Also acts on findings from the site."""
     gates = (stats or {}).get("gates") or []
     if not gates:
         return findings
@@ -1000,9 +1000,9 @@ def dedupe(findings: list[dict]) -> list[dict]:
     return out
 
 
-# ---------------------------------------------------------------- сайт (--url)
+# ---------------------------------------------------------------- site (--url)
 class Site:
-    """Запросы к одному сайту: только GET и HEAD, без входа и форм. Сайт трижды подряд не ответил — дальше не ждём."""
+    """Requests to one site: only GET and HEAD, no login and no forms. If the site did not answer three times in a row, we stop waiting."""
 
     def __init__(self, base: str):
         self.base = base
@@ -1015,7 +1015,7 @@ class Site:
             return {"status": 0, "type": "", "length": "", "url": url, "body": "", "error": "пропущено"}
         headers = {"User-Agent": USER_AGENT}
         if rng:
-            headers["Range"] = "bytes=0-0"  # нужен только ответ сервера, не содержимое
+            headers["Range"] = "bytes=0-0"  # only the server response is needed, not the content
         req = urllib.request.Request(url, method=method, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -1029,7 +1029,7 @@ class Site:
             self.fails = 0
             return {"status": e.code, "type": e.headers.get("Content-Type", "") if e.headers else "", "length": "",
                     "url": url, "body": ""}
-        except Exception as e:  # noqa: BLE001 — сеть, SSL, таймаут
+        except Exception as e:  # noqa: BLE001 - network, SSL, timeout
             self.fails += 1
             if self.fails >= 3:
                 self.gave_up = True
@@ -1037,7 +1037,7 @@ class Site:
             return {"status": 0, "type": "", "length": "", "url": url, "body": "", "error": str(e)[:120]}
 
     def head(self, url: str) -> dict:
-        """HEAD, а если сервер его не принимает (405, 501 — так отвечает, например, FastAPI) — GET без чтения тела."""
+        """HEAD, and if the server does not accept it (405, 501, as FastAPI does, for example), GET without reading the body."""
         r = self.http(url, method="HEAD")
         if r["status"] in (405, 501):
             r = self.http(url, method="GET", limit=0, rng=True)
@@ -1069,7 +1069,7 @@ def visible_text(html: str) -> str:
 
 
 def tag_hidden(tag: str) -> bool:
-    """Тег спрятан: class="hide|hidden|d-none …", атрибут hidden или style="display:none"."""
+    """The tag is hidden: class="hide|hidden|d-none ...", the hidden attribute or style="display:none"."""
     cls = re.search(r"\bclass(?:Name)?\s*=\s*['\"]([^'\"]*)['\"]", tag, re.I)
     if cls and HIDE_CLASSES & set(cls.group(1).lower().split()):
         return True
@@ -1080,10 +1080,10 @@ def tag_hidden(tag: str) -> bool:
 
 
 def hidden_at(html: str, pos: int) -> bool:
-    """Совпадение внутри спрятанного тега или внутри спрятанного родителя (до трёх уровней вверх)."""
+    """A match inside a hidden tag or inside a hidden parent (up to three levels up)."""
     lt, gt = html.rfind("<", 0, pos), html.rfind(">", 0, pos)
     tags = []
-    if lt > gt:  # совпадение — в атрибутах тега (title="Войти через Google")
+    if lt > gt:  # the match is in the tag's attributes (title="Войти через Google")
         end = html.find(">", pos)
         tags.append(html[lt: end + 1 if end >= 0 else pos + 300])
     upto = lt if lt > gt else pos
@@ -1091,7 +1091,7 @@ def hidden_at(html: str, pos: int) -> bool:
         if len(tags) >= 4:
             break
         if m.group(1).lower() in VOID_TAGS or re.search(rf"</{re.escape(m.group(1))}\s*>", html[m.end():upto], re.I):
-            continue  # тег без пары (<img>, <input>) или уже закрыт — он сосед, а не родитель
+            continue  # a tag without a pair (<img>, <input>) or already closed is a sibling, not a parent
         tags.append(m.group(0))
     return any(tag_hidden(t) for t in tags)
 
@@ -1106,7 +1106,7 @@ def hidden_title(rule: dict) -> str:
 
 
 def login_on_page(rule: dict, html: str, where: str, extra: str = "") -> dict | None:
-    """В1/В3 на странице: видимая кнопка — как в правиле; только спрятанные в разметке — «проверь глазами»."""
+    """В1/В3 on the page: a visible button is as in the rule; only those hidden in the markup are «проверь глазами»."""
     hidden = None
     for m in rule["rx"].finditer(html):
         snip = mask(html[max(0, m.start() - 40): m.end() + 40])
@@ -1129,7 +1129,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
     meta = {"base": base, "spa": False, "opened": False}
     progress(f"сайт: главная {base}/")
     home = site.http(base + "/")
-    if home.get("error") and not site.gave_up:  # медленный сайт: ещё раз, ждём дольше
+    if home.get("error") and not site.gave_up:  # slow site: once more, wait longer
         progress(f"сайт: {base} не ответил за 10 с — пробую ещё раз (до 30 с)")
         home = site.http(base + "/", timeout=30)
     if home.get("error") or not home["status"]:
@@ -1139,7 +1139,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
     meta["opened"] = True
     html = home["body"]
     meta["spa"] = spa = bool(SPA_RX.search(html)) and len(visible_text(html)) < 400
-    # Свои JS-файлы главной: у SPA счётчики живут там, а не в HTML.
+    # The home page's own JS files: in an SPA the counters live there, not in HTML.
     host = urllib.parse.urlsplit(base).netloc
     js = []
     for src in re.findall(r"<script\b[^>]*\bsrc=['\"]([^'\"]+)['\"]", html, re.I):
@@ -1195,12 +1195,12 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
         out.append({"id": "Р2", "kind": "info" if links else "review", "title": "Ссылки на документы на главной",
                     "where": base + "/", "snippet": f"найдено ссылок: {links}",
                     "note": "Политика и соглашение — ссылки в подвале и у каждой формы."})
-    # Сайт, который на любой адрес отвечает 200 (так часто делают SPA), «подтверждает» и несуществующие документы.
+    # A site that answers 200 to any address (SPAs often do) «confirms» nonexistent documents too.
     junk = "/berkn-check-" + "".join(random.choices(string.ascii_lowercase + string.digits, k=8))
     time.sleep(0.3)
     soft404 = ok(site.head(base + junk))
     meta["soft404"] = soft404
-    # Адреса документов: стандартные + ссылки на документы из кода и с главной (только этого сайта).
+    # Document addresses: standard ones + document links from code and from the home page (this site only).
     paths: list[str] = []
     for href in DOC_PATHS + list(doc_paths or []) + home_links:
         u = urllib.parse.urlsplit(urllib.parse.urljoin(base + "/", href))
@@ -1208,7 +1208,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
             paths.append(u.path)
     paths = paths[:MAX_DOC_PATHS]
     progress(f"сайт: адреса документов ({len(paths)})" + (" — сайт отвечает 200 на любой адрес" if soft404 else ""))
-    if soft404:  # одинаковые «200» ничего не доказывают — одна строка вместо них
+    if soft404:  # identical «200»s prove nothing: one line instead of them
         out.append({"id": "Р2", "kind": "review", "title": "Адреса документов не проверить: сайт отвечает 200 на любой "
                     "адрес", "where": base + junk, "snippet": "HTTP 200 на случайный адрес",
                     "note": "Есть ли /privacy, /terms и т. п., по ответу сервера не понять: открой их в браузере или "
@@ -1232,7 +1232,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
                             "скрипт позже."})
     if not soft404 and not answered and not site.gave_up:
         out.append({"id": "Р2", "kind": "review", "title": "Ни один адрес документа не ответил 200", "where": base,
-                    "snippet": f"проверено адресов: {len(paths)}"  # не дождался ответа — это не «нет»
+                    "snippet": f"проверено адресов: {len(paths)}"  # no response received is not a «no»
                                + (f", из них не ответили (не «нет»): {', '.join(silent[:8])}" if silent else ""),
                     "note": "Возможно, документы лежат по другим адресам или их нет. Открой подвал сайта и проверь "
                             "ссылки на политику, согласие и оферту."})
@@ -1243,7 +1243,7 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
         if ok(r):
             html_like = "text/html" in r["type"].lower()
             if html_like and soft404:
-                continue  # та же заглушка SPA, что и на случайный адрес
+                continue  # the same SPA stub as for a random address
             out.append({"id": "У1", "kind": "review" if html_like else "bad",
                         "title": "Адрес отвечает 200" + (" (HTML — похоже на заглушку)" if html_like else " — ОТКРЫТ"),
                         "where": base + p, "snippet": f"HTTP {r['status']} {r['type']} {r['length']}".strip(),
@@ -1277,8 +1277,8 @@ def scan_url(base: str, doc_paths: list[str] | None = None, pages: list[str] | N
     return out, meta
 
 
-# ---------------------------------------------------------------- вывод
-# «!» — не «?» из отчёта аудита: там «?» значит «не проверить отсюда», а здесь — «проверь глазами».
+# ---------------------------------------------------------------- output
+# «!» is not the «?» of the audit report: there «?» means «cannot be checked from here», and here it means «check by eye».
 KIND_MARK = {"bad": "✗", "review": "!", "info": "i"}
 KIND_ORDER = {"bad": 0, "review": 1, "info": 2}
 
@@ -1357,7 +1357,7 @@ def to_markdown(root: str | None, urls: list[str], findings: list[dict], stats: 
 
 def main(argv: list[str] | None = None) -> int:
     for stream in (sys.stdout, sys.stderr):
-        try:  # UTF-8 и построчный вывод: кириллица не ломается в Windows, прогресс виден даже в файле
+        try:  # UTF-8 and line-by-line output: Cyrillic does not break on Windows, progress is visible even in a file
             stream.reconfigure(encoding="utf-8", errors="replace", line_buffering=True)  # type: ignore[attr-defined]
         except Exception:  # noqa: BLE001
             pass
@@ -1386,7 +1386,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.page and not args.url:
         parser.error("--page работает только вместе с --url")
     for n, p in enumerate(args.page):
-        # Git Bash превращает «/api/x» в «C:/Program Files/Git/api/x» — возвращаем адрес как был
+        # Git Bash turns «/api/x» into «C:/Program Files/Git/api/x»: restore the address as it was
         msys = re.match(r"^[A-Za-z]:[\\/].*?[\\/]Git[\\/](.*)$", p)
         if msys:
             args.page[n] = p = "/" + msys.group(1).replace("\\", "/")
@@ -1434,7 +1434,7 @@ def main(argv: list[str] | None = None) -> int:
         os.makedirs(out_dir, exist_ok=True)
         ignore = os.path.join(out_dir, ".gitignore")
         if os.path.basename(out_dir) == ".berkn" and not os.path.exists(ignore):
-            with open(ignore, "w", encoding="utf-8", newline="\n") as fh:  # папка игнорирует сама себя: в git не попадёт
+            with open(ignore, "w", encoding="utf-8", newline="\n") as fh:  # the folder ignores itself: it will not get into git
                 fh.write("*\n")
         with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(result)
